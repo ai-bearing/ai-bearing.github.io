@@ -4,27 +4,29 @@ use_math: true
 title: "Resources"
 permalink: "/useful_resources.html"
 ---
-- Topics of Interest:
-  - Sofic and Hyperlinear Groups:
-    - [An Introduction to Hyperlinear and Sofic Groups](https://arxiv.org/pdf/0911.4266), Pestov and Kwiatowska
-    - [Introduction to Sofic and Hyperlinear Groups and Connes' Embedding Conjecture](https://arxiv.org/pdf/1309.2034), Capraro and Lupini
-    - [A Brief Introduction to Sofic Entropy Theory](https://arxiv.org/pdf/1711.02062), Bowen
-    - [On Sofic Groups](https://arxiv.org/pdf/math/0305352)
-  - Measured Group Theory and Cost:
-    - [A Survey of Measured Group Theory](https://arxiv.org/pdf/0901.0678)
-    - [Around the Orbit Equivalence Theory of the Free Group, Cost, and $\ell^2$-Betti Numbers](https://perso.ens-lyon.fr/gaboriau/Travaux-Publi/ME-Cost-L2-Lectures/ME-Cost-L2-lectures.pdf)
-    - [Invariants of Orbit Equivalence Relations and Baumslag–Solitar Groups](https://projecteuclid.org/journalArticle/Download?urlId=10.2748%2Ftmj%2F1404911861)
-  - Free Probability/Entropy:
-    - [Lectures on the Combinatorics of Free Probability](https://rolandspeicher.com/wp-content/uploads/2020/06/nica-speicher-book.pdf)
-    - [A Guided Tour of the Connes Embedding Problem](https://arxiv.org/pdf/2109.12682)
-    - [Introduction to Random Matrices](https://arxiv.org/pdf/1712.07903)
-    - [Strong Convergence: A Short Survey](https://arxiv.org/pdf/2510.12520)
-    - [Free Entropy](https://arxiv.org/pdf/math/0103168)
-    - [Random Matrices and Free Probability](https://jacobcampbell2.github.io/rmfp/notes/notes.pdf) Lecture Notes
+## Topics of Interest:
+- Sofic and Hyperlinear Groups:
+  - [An Introduction to Hyperlinear and Sofic Groups](https://arxiv.org/pdf/0911.4266), Pestov and Kwiatowska
+  - [Introduction to Sofic and Hyperlinear Groups and Connes' Embedding Conjecture](https://arxiv.org/pdf/1309.2034), Capraro and Lupini
+  - [A Brief Introduction to Sofic Entropy Theory](https://arxiv.org/pdf/1711.02062), Bowen
+  - [On Sofic Groups](https://arxiv.org/pdf/math/0305352)
+- Measured Group Theory and Cost:
+  - [A Survey of Measured Group Theory](https://arxiv.org/pdf/0901.0678)
+  - [Around the Orbit Equivalence Theory of the Free Group, Cost, and $\ell^2$-Betti Numbers](https://perso.ens-lyon.fr/gaboriau/Travaux-Publi/ME-Cost-L2-Lectures/ME-Cost-L2-lectures.pdf)
+  - [Invariants of Orbit Equivalence Relations and Baumslag–Solitar Groups](https://projecteuclid.org/journalArticle/Download?urlId=10.2748%2Ftmj%2F1404911861)
+- Free Probability/Entropy:
+  - [Lectures on the Combinatorics of Free Probability](https://rolandspeicher.com/wp-content/uploads/2020/06/nica-speicher-book.pdf)
+  - [A Guided Tour of the Connes Embedding Problem](https://arxiv.org/pdf/2109.12682)
+  - [Introduction to Random Matrices](https://arxiv.org/pdf/1712.07903)
+  - [Strong Convergence: A Short Survey](https://arxiv.org/pdf/2510.12520)
+  - [Free Entropy](https://arxiv.org/pdf/math/0103168)
+  - [Random Matrices and Free Probability](https://jacobcampbell2.github.io/rmfp/notes/notes.pdf) Lecture Notes
 - Neat Links:
-    - [Slick Proof of the Mazur–Ulam Theorem](https://arxiv.org/pdf/1306.2380)
-    - [Notes on Thompson's Groups](https://www.imo.universite-paris-saclay.fr/~emmanuel.breuillard/Cannon.pdf)
-    - [Open Problems in Operator Algebras](https://math.vanderbilt.edu/peters10/problems.html)
+  - [Slick Proof of the Mazur–Ulam Theorem](https://arxiv.org/pdf/1306.2380)
+  - [Notes on Thompson's Groups](https://www.imo.universite-paris-saclay.fr/~emmanuel.breuillard/Cannon.pdf)
+  - [Open Problems in Operator Algebras](https://math.vanderbilt.edu/peters10/problems.html)
+
+## Notes on Graduate Topics
 - Class Notes:
   - [Differential Topology](https://ai-bearing.github.io/Classes_and_Homework/After College/Classes/Differential Topology/differential_topology_notes.pdf)
   - [Algebra I](https://ai-bearing.github.io/Classes_and_Homework/After College/Classes/Algebra I/algebra_i_notes.pdf)
@@ -34,59 +36,62 @@ permalink: "/useful_resources.html"
   - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/real_analysis_prep.pdf)
   - [Complex Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/complex_analysis_prep.pdf)
   - [Algebra](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/algebra_prep.pdf)
+- Oral Exam Prep:
+    - [Functional Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Oral Exam Prep/functional_analysis.pdf)
+    - [Geometric Group Theory](https://ai-bearing.github.io/Classes_and_Homework/After College/ Other Notes/geometric_group_theory.pdf)
 - [Amenability in Discrete Groups](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Honors%20Thesis/Amenability%20Text/amenability.pdf)
 - [Terence Tao's Notes](https://terrytao.wordpress.com/)
 - [Keith Conrad's Notes](https://kconrad.math.uconn.edu/blurbs/)
 - [AMS Open Math Notes](https://www.ams.org/open-math-notes)
 - [Jesse Peterson's Notes](https://math.vanderbilt.edu/peters10/notes.html)
-- Personal Notes:
-  - Algebra:
-    - [Conjugation and the Sylow Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/conjugation_and_sylow_theorems.pdf)
-    - [Algebraic Geometry](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Algebraic Geometry/algebraic_geometry.pdf) (partial work-through)
-  - Von Neumann Algebras (all various levels of incomplete):
-    - [Structure of von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_structure.pdf)
-    - [Projections in von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_projections.pdf)
-    - [Completely Positive Maps](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/completely_positive_maps.pdf)
-    - [Standard Representations and Modular Theory](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/standard_representation.pdf)
-    - [Injective implies Hyperfinite](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/injective_implies_hyperfinite.pdf)
-    - [Product-Type Constructions](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/products_operator_algebras.pdf)
-  - Measure Theory/Real Analysis:
-    - [Inequalities and the $L_p$-Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/inequalities.pdf)
-    - [Egorov's Theorem and Lusin's Theorem](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/egorovs_theorem_lusins_theorem.pdf)
-    - [Three Convergence Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/three_convergence_theorems.pdf)
-    - [The Lebesgue Measure](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/lebesgue_measure.pdf)
-    - [Signed Measures and the Lebesgue–Radon–Nikodym Theorem](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/radon_nikodym.pdf)
-  - Functional Analysis/General Operator Algebras:
-    - [Extreme Points, the Krein--Milman Theorem, and Applications](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/extreme_points_krein_milman_and_stone_weierstrass.pdf)
-    - [Compact and Fredholm Operators](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/compact_and_fredholm_operators.pdf)
-    - [Functional Calculus in Banach and $C^{\ast}$-Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/continuous_functional_calculus.pdf)
-    - [Spectral Theory for Normal Operators](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/spectral_theory_normal_operators.pdf)
-    - [Positive Elements and Ideals in $C^{\ast}$-Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/positive_elements_cstar_algebras.pdf)
-    - [States and Representations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/states_and_representations.pdf)
-    - [Fixed-Point Theorems](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/fixed_point_theorems.pdf)
-    - [Generalized Limits](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Operator%20Algebras%20and%20Functional%20Analysis/Other%20Notes/banach_limits.pdf)
-  - Groups and Dynamics:
-      - [Gromov's Theorem on Groups of Polynomial Growth](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gromovs_theorem.pdf)
-      - [Measure-Preserving Actions and Ergodicity](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/ergodic_group_actions.pdf) (Incomplete)
-      - [Sofic Groups](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/sofic_groups.pdf) (Incomplete)
-      - [Amenable Equivalence Relations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/amenable_equivalence_relations.pdf) (Incomplete)
-  - Miscellaneous Analysis Notes:
-    - [Functional Analysis Exercises](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/conway_analysis_exercises.pdf)
-    - [Folland Exercise Workthrough](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/folland_solutions.pdf)
-    - [Quantum Theory for Mathematicians](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/quantum_theory_notes.pdf)
-    - [Banach Algebras and Operator Theory](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/banach_algebras_operator_theory.pdf)
-  - Topology:
-    - [Urysohn's Lemma](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/urysohns_lemma.pdf)
-    - [Compactness in Topological Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/compactness.pdf)
-- Undergraduate Class Notes:
-  - [Real Analysis II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Real II/real_2_notes.pdf)
-  - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 310/real_analysis_notes.pdf)
-  - [Complex Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Complex/complex_analysis_notes.pdf)
-  - [Partial Differential Equations](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, PDEs/pdes_notes.pdf)
-  - [Ordinary Differential Equations](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Ordinary Differential Equations/odes_notes.pdf)
-  - [Multivariable Calculus](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 212/multivariable_notes.pdf)
-  - [Mathematical Methods of Physics II](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Math Methods II/math_methods_2_notes.pdf)
-  - [Mathematical Methods of Physics I](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Math Methods/math_methods_notes.pdf)
-  - [Advanced Linear Algebra](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Advanced Linear/advanced_linear_notes.pdf)
-  - [Algebra II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Algebra II/alg_2_notes.pdf)
-  - [Set Theory and Foundations of Mathematics](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Set Theory and Foundations/set_theory_and_foundations_notes.pdf)
+- Algebra:
+  - [Conjugation and the Sylow Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/conjugation_and_sylow_theorems.pdf)
+  - [Algebraic Geometry](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Algebraic Geometry/algebraic_geometry.pdf) (partial work-through)
+- Von Neumann Algebras (all various levels of incomplete):
+  - [Structure of von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_structure.pdf)
+  - [Projections in von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_projections.pdf)
+  - [Completely Positive Maps](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/completely_positive_maps.pdf)
+  - [Standard Representations and Modular Theory](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/standard_representation.pdf)
+  - [Injective implies Hyperfinite](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/injective_implies_hyperfinite.pdf)
+  - [Product-Type Constructions](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/products_operator_algebras.pdf)
+- Measure Theory/Real Analysis:
+  - [Inequalities and the $L_p$-Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/inequalities.pdf)
+  - [Egorov's Theorem and Lusin's Theorem](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/egorovs_theorem_lusins_theorem.pdf)
+  - [Three Convergence Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/three_convergence_theorems.pdf)
+  - [The Lebesgue Measure](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/lebesgue_measure.pdf)
+  - [Signed Measures and the Lebesgue–Radon–Nikodym Theorem](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/radon_nikodym.pdf)
+- Functional Analysis/General Operator Algebras:
+  - [Extreme Points, the Krein--Milman Theorem, and Applications](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/extreme_points_krein_milman_and_stone_weierstrass.pdf)
+  - [Compact and Fredholm Operators](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/compact_and_fredholm_operators.pdf)
+  - [Functional Calculus in Banach and $C^{\ast}$-Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/continuous_functional_calculus.pdf)
+  - [Spectral Theory for Normal Operators](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/spectral_theory_normal_operators.pdf)
+  - [Positive Elements and Ideals in $C^{\ast}$-Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/positive_elements_cstar_algebras.pdf)
+  - [States and Representations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/states_and_representations.pdf)
+  - [Fixed-Point Theorems](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/fixed_point_theorems.pdf)
+  - [Generalized Limits](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Operator%20Algebras%20and%20Functional%20Analysis/Other%20Notes/banach_limits.pdf)
+- Groups and Dynamics:
+    - [Gromov's Theorem on Groups of Polynomial Growth](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gromovs_theorem.pdf)
+    - [Measure-Preserving Actions and Ergodicity](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/ergodic_group_actions.pdf) (Incomplete)
+    - [Sofic Groups](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/sofic_groups.pdf) (Incomplete)
+    - [Amenable Equivalence Relations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/amenable_equivalence_relations.pdf) (Incomplete)
+- Miscellaneous Analysis Notes:
+  - [Functional Analysis Exercises](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/conway_analysis_exercises.pdf)
+  - [Folland Exercise Workthrough](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/folland_solutions.pdf)
+  - [Quantum Theory for Mathematicians](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/quantum_theory_notes.pdf)
+  - [Banach Algebras and Operator Theory](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/banach_algebras_operator_theory.pdf)
+- Topology:
+  - [Urysohn's Lemma](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/urysohns_lemma.pdf)
+  - [Compactness in Topological Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/compactness.pdf)
+
+## Notes on Undergraduate Topics
+- [Real Analysis II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Real II/real_2_notes.pdf)
+- [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 310/real_analysis_notes.pdf)
+- [Complex Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Complex/complex_analysis_notes.pdf)
+- [Partial Differential Equations](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, PDEs/pdes_notes.pdf)
+- [Ordinary Differential Equations](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Ordinary Differential Equations/odes_notes.pdf)
+- [Multivariable Calculus](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 212/multivariable_notes.pdf)
+- [Mathematical Methods of Physics II](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Math Methods II/math_methods_2_notes.pdf)
+- [Mathematical Methods of Physics I](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Math Methods/math_methods_notes.pdf)
+- [Advanced Linear Algebra](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Advanced Linear/advanced_linear_notes.pdf)
+- [Algebra II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Algebra II/alg_2_notes.pdf)
+- [Set Theory and Foundations of Mathematics](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S1, Set Theory and Foundations/set_theory_and_foundations_notes.pdf)
