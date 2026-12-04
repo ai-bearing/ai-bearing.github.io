@@ -1,0 +1,153 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{Gaussian Actions and Gaussian Probability Spaces}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+Given a group $G$ acting on a standard probability space $\left( X,\mu \right)$ by probability measure-preserving transformations, there is a natural representation $\kappa G\to \mathcal{U}\left( L_0^2\left( X,\mu \right) \right)$ given by taking
+\begin{align*}
+  \kappa_gf(x) &= f\left( g^{-1}.x \right).
+\end{align*}
+This representation is known as the Koopman representation, and notions such as ergodicity, mixing, or compactness of the action of $G$ are expressed through the corresponding properties of the representation.
+
+However, given a representation $\pi\colon G\to \mathcal{U}\left( L^2\left( X,\mu \right) \right)$, can we extract a probability measure-preserving transformation?
+\section{Realification and Complexification}%
+Suppose $\mathscr{H}$ is a (complex) Hilbert space, and $\pi\colon G\to \mathcal{B}\left( \mathscr{H} \right)$ is a representation.
+
+Then, we may consider the realification of this representation by restriction of scalars, which yields an orthogonal representation $\pi_{\R}\colon G\to \mathcal{B}\left( \mathscr{H}_{\R} \right)$. If $\pi(s)_{\R}$ is this orthogonal operator, then we may define 
+\begin{align*}
+  \left( \pi(s)_{\R} \right)_{\C}\left( \xi + \mathfrak{i}\eta \right) &= \pi(s)_{\R}\xi + \mathfrak{i}\pi(s)_{\R}\eta,
+\end{align*}
+where we represent $\left( \xi,\eta \right)\in \mathscr{H}_{\R}\oplus \mathscr{H}_{\R}$ by $\xi + \mathfrak{i}\eta$.
+
+Our goal is to determine a simple relationship between the original representation $\pi$ and the complexification of the realification of $\pi$.
+
+Define maps $V,W\colon \mathscr{H}\to \left( \mathscr{H}_{\R} \right)_{\C}$ by
+\begin{align*}
+  V\xi &= \frac{1}{\sqrt{2}} \left( \xi + \mathfrak{i}\left( -i\xi \right) \right)\\
+  W\xi &= \frac{1}{\sqrt{2}} \left( \xi + \mathfrak{i}\left( i\xi \right) \right).
+\end{align*}
+Then, we have that $V$ is linear and $W$ is conjugate linear, with
+\begin{align*}
+  \iprod{\xi}{-i\eta}_{\mathscr{H}_{\R}} &= \iprod{i\xi}{\eta}_{\mathscr{H}_{\R}}\\
+                                         &= \re \iprod{i\xi}{\eta}\\
+                                         &= -\im \iprod{\xi}{\eta},
+\end{align*}
+and
+\begin{align*}
+  \iprod{V\xi}{V\eta}_{ \left( \mathscr{H}_{\R} \right)_{\C} } &= \iprod{\xi}{\eta}\\
+  \iprod{W\xi}{W\eta}_{\left( \mathscr{H}_{\R} \right)_{\C}} &= \overline{ \iprod{\xi}{\eta} }\\
+  \iprod{V\xi}{W\eta}_{\left( \mathscr{H}_{\R} \right)_{\C}} &= 0.
+\end{align*}
+So, we may view $V$ as an embedding of $ \mathscr{H} $ and $W$ as an embedding of the conjugate space $ \overline{\mathscr{H}} $. Then, if $\xi + i \mathfrak{\eta}\in \left( \mathscr{H}_{\R} \right)_{\C}$, we have
+\begin{align*}
+  \xi + \mathfrak{i}\eta &= \frac{1}{\sqrt{2}} V\left( \xi + i\eta \right) + \frac{1}{\sqrt{2}} W\left( \xi - i\eta \right).
+\end{align*}
+If $U$ is a unitary operator on $\mathscr{H}$, then we may write $ VU = \left( U_{\R} \right)_{\C}V $ and $W \overline{U} = \left( U_{\R} \right)_{\C}W$, where $ \overline{U} \overline{\xi} = \overline{U\xi}$  for all $ \overline{\xi}\in \overline{H} $. This gives that $ \mathscr{H}\oplus \overline{\mathscr{H}} \cong \left( \mathscr{H}_{\R} \right)_{\C} $ are isomorphic via $\left( \eta_1, \overline{\eta_2} \right) = V\eta_1 + W\eta_2$. If $\pi\colon G\to \mathcal{B}\left( \mathscr{H} \right)$ is a unitary representation, then we have that $\left( \pi_{\R} \right)_{\C}\cong \pi\oplus \overline{\pi}$.
+\section{The Symmetric Fock Space}%
+Let $\mathscr{H}$ be a real Hilbert space. The symmetric Fock space $S\left( \mathscr{H} \right)$ will be constructed as follows.
+
+Let $n\in \N$, and define an orthogonal representation $U_{\sigma}\colon \sym(n)\to \mathscr{H}^{\otimes n}$ by taking
+\begin{align*}
+  \xi_1\otimes\cdots\otimes \xi_n &\xmapsto{U_{\sigma}} \xi_{\sigma^{-1}(1)}\otimes\cdots\times \xi_{\sigma^{-1}(n)}
+\end{align*}
+on elementary tensors. The $n$th symmetric power $\mathscr{H}^{\otimes n}$ is given by the family of all $\xi\in \mathscr{H}^{\otimes n}$ such that $U_{\sigma}\xi = \xi$. The orthogonal projection operator is given by
+\begin{align*}
+  \frac{1}{n!}\sum_{\sigma\in \sym(n)} U_{\sigma},
+\end{align*}
+and we write $f_1\odot\cdots\odot f_n$ for the image of $f_1\otimes\cdots\otimes f_n$.
+
+If $\mathscr{H}^{\odot 0}$ denotes the one-dimensional Hilbert space $\R$, then the \textit{symmetric Fock space} is given by
+\begin{align*}
+  S\left( \mathscr{H} \right) &= \bigoplus_{n=0}^{\infty} \mathscr{H}^{\odot n}.
+\end{align*}
+If $U\in \mathcal{B\left( \mathscr{H} \right)}$ is orthogonal, then
+\begin{align*}
+  \xi_1\odot\cdots\odot \xi_n &\mapsto U\xi_1\odot\cdots\odot U\xi_n
+\end{align*}
+is an orthogonal operator on $\mathscr{H}^{\odot n}$, and we write $S\left( U \right) = \bigoplus_{n=0}^{\infty}U^{\odot n}$. Analogously, given some orthogonal representation $\pi\colon G\to \mathcal{B}\left( \mathscr{H} \right)$, we get the analogous orthogonal representation $S(\pi)$ on $S\left( \mathscr{H} \right)$ by taking $\bigoplus_{n=0}^{\infty}\pi^{\odot n}$.
+\begin{proposition}
+  Let $\mathscr{H}$ be a real Hilbert space. There is a canonical unitary isomorphism $S\left( \mathscr{H}_{\C} \right)\to S\left( \mathscr{H} \right)_{\C}$ conjugating $S\left( \pi_{\C} \right)$ to $S\left( \pi \right)_{\C}$ for every orthogonal representation $\pi$ of a group on $ \mathscr{H} $.
+\end{proposition}
+\begin{proof}
+  For every $n\in \N$, define a map $\left( \mathscr{H}_{\C} \right)^{\otimes n} \to \left( \mathscr{H}^{\otimes n} \right)_{\C}$ by taking
+  \begin{align*}
+    \left( x_{1,0} + \mathfrak{i}x_{1,1} \right)\otimes\cdots\times \left( x_{n,0} + \mathfrak{i}x_{n,1} \right) &\mapsto \sum_{\omega\in \Omega} i^{\left\vert \omega^{-1}(1) \right\vert} x_{1,\omega(1)}\otimes\cdots\otimes x_{n,\omega(n)}\\
+                 &
+                 &+ \mathfrak{i}\sum_{\omega\in \Omega'} i^{\left\vert \omega^{-1}(1) \right\vert-1} x_{1,\omega(1)}\otimes\cdots\otimes x_{n,\omega(n)},
+  \end{align*}
+  where $\Omega,\Omega'\subseteq \set{0,1}^{[n]}$ are such that $\Omega$ takes the value $1$ an even number of times and $\Omega'$ takes the value $1$ an odd number of times.
+
+  This descends to a unitary map on $\left( \mathscr{H}_{\C} \right)^{\odot n}\to \left( \mathscr{H}^{\odot n} \right)_{\C}$, which along with the identity operator $\C \to \C$ yields a unitary isomorphism $S\left( \mathscr{H}_{\C} \right)\to S\left( \mathscr{H} \right)_{\C}$.
+\end{proof}
+\section{Gaussian Hilbert Spaces}%
+We will let $L^2_{\R}\left( X \right)$ be the real Hilbert space of real-valued square-integrable functions (or random variables) over the probability space $\left( X,\mu \right)$.
+\begin{definition}
+  A random variable $f$ on $\left( X,\mu \right)$ is Gaussian if its distribution $f_{\ast}\mu$ satisfies
+  \begin{align*}
+    df_{\ast}\mu(x) &= \frac{1}{\sqrt{2\pi \sigma^2}} e^{- \frac{\left( x-m \right)^2}{2\sigma^2}}\:dx,
+  \end{align*}
+  or if $f$ is constant.
+\end{definition}
+If $f$ is a Gaussian random variable with mean $m$ and variance $\sigma^2$, then the characteristic function is given by 
+\begin{align*}
+  \int_{\R}^{} e^{itx}\:df_{\ast}\mu(x) &= e^{imt-\sigma^2t^2/2}.
+\end{align*}
+\begin{definition}
+  A Gaussian Hilbert Space is a closed subspace $\mathscr{H}\subseteq L^2_{\R}\left( X \right)$ such that all the elements of $ \mathscr{H} $ are centered Gaussian random variables.
+\end{definition}
+\begin{proposition}
+  Let $\set{f_1,\dots,f_n}$ be an independent family of centered Gaussian random variables. Then, the linear span of $\set{f_1,\dots,f_n}$ is a Gaussian Hilbert space.
+\end{proposition}
+\begin{proof}
+  Let $\sigma_i = \operatorname{var}\left( f_i \right)$. For each $c_1,\dots,c_n\in \R$, and
+  \begin{align*}
+    f &= \sum_{j=1}^{n}c_jf_j,
+  \end{align*}
+  then
+  \begin{align*}
+    E\left[ e^{itf} \right] &= E\left[ e^{itc_1f_1}\cdots e^{itc_nf_n} \right]\\
+                            &= \exp\left( -\frac{\left( c_1^2\sigma_1^2 + \cdots + c_n\sigma_n^2 \right)t^2}{2} \right).
+  \end{align*}
+  So, $f$ is a centered Gaussian random variable.
+\end{proof}
+\begin{proposition}
+  The set of all centered Gaussian random variables on $\left( X,\mu \right)$ is closed in $L^2_{\R}\left( X \right)$.
+\end{proposition}
+\begin{proof}
+  Suppose $\left( f_n \right)_n$ is a sequence of centered Gaussian random variables converging in $L^2_{\R}\left( X \right)$ to some function $f$. Then,
+  \begin{align*}
+    \left\vert E\left[ f_n-f \right] \right\vert &\leq \norm{f_n-f}_{L^2},
+  \end{align*}
+  so $E\left[ f \right] = 0$. In particular, $f$ is a centered random variable. The quantity $\sigma_n = E\left[ f_n^2 \right]^{1/2}$ converges to $\sigma = \norm{f}_{L^2}$, so we have
+  \begin{align*}
+    \lim_{n\to\infty} \frac{1}{\sqrt{2\pi\sigma_n^2}} \int_{\R}^{} h(x)e^{-x^2/2\sigma_n^2}\:dx &= \frac{1}{\sqrt{2\pi\sigma^2}} \int_{\R}^{} h(x)e^{-x^2/2\sigma^2}\:dx
+  \end{align*}
+  for every compactly supported continuous function. Since $L^2$ convergence is stronger than convergence in distribution, it follows that the distribution of $f$ is Gaussian with density 
+  \begin{align*}
+    df_{\ast}\mu(x) &= \frac{1}{\sqrt{2\pi\sigma^2}} e^{-x^2/2\sigma^2}.
+  \end{align*}
+
+\end{proof}
+\nocite{kerr_and_li}
+\printbibliography
+\end{document}

@@ -31,9 +31,9 @@ permalink: "/useful_resources.html"
   - [Algebra II](https://ai-bearing.github.io/Classes_and_Homework/After College/Classes/Algebra II/algebra_ii_notes.pdf)
   - [Project on Free Entropy](https://ai-bearing.github.io/Classes_and_Homework/After College/Classes/Random Matrices/Project/free_entropy.pdf)
 - Qualifier Prep:
-  - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/real_analysis_prep.pdf)
-  - [Complex Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/complex_analysis_prep.pdf)
-  - [Algebra](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/algebra_prep.pdf)
+  - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/real_analysis_prep.pdf)
+  - [Complex Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/complex_analysis_prep.pdf)
+  - [Algebra](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/algebra_prep.pdf)
 - [Amenability in Discrete Groups](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Honors%20Thesis/Amenability%20Text/amenability.pdf)
 - [Terence Tao's Notes](https://terrytao.wordpress.com/)
 - [Keith Conrad's Notes](https://kconrad.math.uconn.edu/blurbs/)

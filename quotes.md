@@ -126,3 +126,6 @@ use_math: true
 
 - "scumpy pasta, something like that"\
   *Malek Abdesselam*
+
+- "no animals were harmed in the making of this functional analysis course"\
+  *Malek Abdesselam*

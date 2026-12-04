@@ -58,7 +58,7 @@ Where possible, we will be using the measure theoretic terms for ideas from prob
   A collection of measurable functions $\set{f_i}_{i\in I}$ on $X$ is said to be independent if, for all Borel subsets $B\subseteq \R$, the sets $B_i = f_i^{-1}\left( B \right)$ are independent in $X$.
 \end{definition}
 \begin{definition}
-  If $f\colon X\rightarrow \R$ is a measurable function on a probability space $\left( X,\mu \right)$, we define the distribution of $f$ to be the pushforward measure $f_{\ast}\mu$, where for any Borel $B\subseteq \R$, we have
+  If $f\colon X\rightarrow \R$ is a measurable function on a probability space $\left( X,\mu \right)$, we define the distribution (or law) of $f$ to be the pushforward measure $f_{\ast}\mu$, where for any Borel $B\subseteq \R$, we have
   \begin{align*}
     f_{\ast}\mu\left( B \right) &= \mu \left( f^{-1}\left( B \right) \right).
   \end{align*}
@@ -83,6 +83,61 @@ Given a probability measure $\mu$ on $\R$, we define the \textit{characteristic 
 \end{definition}
 
 \subsection{Proof via Fourier Analysis}%
+For this section, we will use the definition of the Fourier transform of a measure found in \cite{folland_real_analysis}, which says that given some finite Borel measure $\mu\in M\left( \R^n \right)$, then
+\begin{align*}
+  \hat{\mu}\left( \xi \right) &= \int_{\R^n}^{} e^{-2\pi i \iprod{\xi}{x}}\:d\mu(x).
+\end{align*}
+Note that if $\mu$ and $\nu$ are measures, then $\mu\ast\nu$ is the measure defined by
+\begin{align*}
+  \int_{}^{} h\:d\left( \mu\ast\nu \right) &= \int_{}^{} \int_{}^{} h\left( x+y \right)\:d\mu(x)\:d\nu(y).
+\end{align*}
+If $\nu$ and $\mu$ are the distributions of random variables $X$ and $Y$ respectively, then the distribution of $X + Y$ is given by $\nu\ast\mu$.
+\begin{theorem}
+  Suppose $\left( \mu \right)_n\subseteq M\left( \R^n \right)$ is a family of finite measures that have bounded total variation, and $\mu\in M\left( \R^n \right)$. If $\hat{\mu}_n\to \hat{\mu}$ pointwise, then $\mu_n\to \mu$ weak*.
+\end{theorem}
+\begin{proof}
+  Suppose $f\in \mathcal{S}$ is a Schwartz function. Then, the inverse Fourier transform $\check{f}$ is also in $\mathcal{S}$, so by the Fourier inversion theorem and Fubini's theorem, we have that
+  \begin{align*}
+    \int_{}^{} f\:d\mu_k &= \int_{}^{} \int_{}^{} \check{f}(y)e^{-2\pi i \iprod{y}{x}}\:dy\:d\mu_k(x)\\
+                         &= \int_{}^{} \check{f}(y)\hat{\mu}_k(y)\:dy.
+  \end{align*}
+  Since $\check{f}$ is integrable and $\norm{\hat{\mu}_k}$ is finite, dominated convergence gives that $ \int_{}^{} f\:d\mu_k \to \int_{}^{} f\:d\mu $. Since $ \mathcal{S} $ is dense in $C_0\left( \R^n \right)$, it follows that $\left( \mu_n \right)_n\to \mu$ weak*.
+\end{proof}
+\begin{theorem}[Central Limit Theorem, Analytic Version]
+  Suppose $\lambda$ is a Borel probability measure on $\R$ such that
+  \begin{align*}
+    \int_{}^{} t^2\:d\lambda(t) &= 1\\
+    \int_{}^{} t\:d\lambda(t) &= 0.
+  \end{align*}
+  Define $\lambda^{\ast n} = \lambda\ast\cdots\ast \lambda$ where the convolution is taken $n$-fold. Let $\lambda_n$ be given by $\lambda_n(E) = \lambda^{\ast n}\left( \sqrt{n} E \right)$. Then, $\lambda_n\to \nu_{0,1}$ weak* as $n\to\infty$, where
+  \begin{align*}
+    d\nu_{0,1} &= \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}\:dx.
+  \end{align*}
+\end{theorem}
+\begin{proof}
+  By Fourier Analysis, we see that the Fourier transform $\hat{\lambda}\left( \xi \right)$ is twice differentiable with 
+  \begin{align*}
+    \hat{\lambda}(0) &= 1\\
+    \frac{d\hat{\lambda}}{d\xi}\biggr\vert_{\xi=0} &= 0\\
+    \frac{d^2\hat{\lambda}}{d\xi^2}\biggr\vert_{\xi=0} &= -4\pi ^2.
+  \end{align*}
+  By Taylor's Theorem, it follows that
+  \begin{align*}
+    \hat{\lambda}\left( \xi \right) &= 1-2\pi^2\xi^2 + o\left( \xi^2 \right),
+  \end{align*}
+  where $o(\alpha)$ means that $\frac{1}{\alpha}o(\alpha)\xrightarrow{\alpha\to 0} 0$. By the relation between convolution and multiplication, it follows that
+  \begin{align*}
+    \hat{\lambda}_n\left( \xi \right) &= \left( \hat{\lambda}\left( n^{-1/2}\xi \right) \right)^{n}\\
+                                      &= \left( 1- \frac{2\pi^2\xi^2}{n} + o\left( \frac{\xi^2}{n} \right) \right)^{n}.
+  \end{align*}
+  Since $\ln\left( 1 + z \right) = z + o(z)$, it follows that
+  \begin{align*}
+    \ln \hat{\lambda}_n\left( \xi \right) &= n\ln\left( 1 - \frac{2\pi^2\xi^2}{n} + o\left( \frac{\xi^2}{n} \right) \right)\\
+                                          &= -2\pi^2\xi^2 + n o\left( \frac{\xi^2}{n} \right)\\
+                                          &\to -2\pi^2\xi^2.
+  \end{align*}
+  Thus, we have that $\left( \hat{\lambda}_n \right)_{n}\to \hat{\nu}_{0,1}$ pointwise, so since these are all probability measures, it follows that $\lambda_n\to \nu_{0,1}$ weak*.
+\end{proof}
 
 \subsection{Proof via Moments and Partitions}%
 There is a significantly more combinatorial method to prove the central limit theorem. For this, we must show that the standard normal distribution is determined by its moments.
@@ -150,6 +205,6 @@ To understand the analogue of the normal distribution for noncommutative probabi
 \subsection{Proof using Moments and Noncrossing Partitions}%
 
 \subsection{Free Cumulants and the $R$-Transform}%
-\nocite{billingsley_probability_and_measure,lectures_combinatorics_free_probability}
+\nocite{billingsley_probability_and_measure,lectures_combinatorics_free_probability,folland_real_analysis}
 \printbibliography
 \end{document}

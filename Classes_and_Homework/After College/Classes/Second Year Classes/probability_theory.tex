@@ -211,7 +211,7 @@ We notice that $\mathcal{T}$ contains many important such events:
   \item $F_3 = \set{\lim_{k}\frac{\sum_{i=1}^{k}X_i}{k}\text{ exists}}$.
 \end{enumerate}
 The most useful fact about the tail $\sigma$-algebra for a sequence of independent random variables is the \textit{Kolmogorov Zero-One Law}, which says that tail events occur with either probability $0$ or probability $1$.
-\begin{theorem}
+\begin{theorem}[Kolmogorov Zero-One Law]
   Let $\left( X_n \right)_n$ be a sequence of independent random variables, and let $\mathcal{T}$ be the tail $\sigma$-algebra. Then,
   \begin{enumerate}[(i)]
     \item $F\in \mathcal{T}$ implies $P(F) = 0$ or $P(F) = 1$;
@@ -1099,4 +1099,253 @@ One of the main values of uniform integrability is that conditional expectations
   \end{align*}
   we get that $\left( X_n \right)_n\to X$ in probability.
 \end{proof}
+\subsection{Uniformly Integrable Martingales}%
+If $M = \left( M_n \right)_{n}$ is a uniformly integrable martingale, then $M$ is $\mathcal{L}^1$-bounded, so $M_{\infty} = \lim M_n$ exists almost surely. So, $\left( M_n \right)_n\to M_{\infty}$ in probability, meaning that $\left( M_n \right)_{n}\to M_{\infty}$ in $\mathcal{L}^1$.
+
+We claim that $M_n = E\left[ M_{\infty}|\mathcal{F}_n \right]$. For any $F\in \mathcal{F}_n$ and any $r\geq n$, the martingale property yields
+\begin{align*}
+  E\left[ M_r1_F \right] &= E\left[ M_n1_F \right].
+\end{align*}
+Yet, since
+\begin{align*}
+  \left\vert E\left[ M_r1_F \right] - E\left[ M_{\infty}1_F \right] \right\vert &\leq E\left[ \left\vert M_r-M_{\infty} \right\vert 1_F \right]\\
+                                                                                &\leq E\left[ \left\vert M_r-M_{\infty} \right\vert \right].
+\end{align*}
+So, $E\left[ M_{\infty}1_F \right] = E\left[ M_n1_F \right]$. This yields the following theorem
+\begin{theorem}
+  Let $M$ be a uniformly integrable martingale. Then, $M_{\infty} = \lim M_n$ exists almost surely and in $\mathcal{L}^1$, and $M_n = E\left[ M_{\infty}|\mathcal{F}_n \right]$.
+\end{theorem}
+\begin{theorem}[Lévy's Upward Theorem]
+  Suppose $\xi\in \mathcal{L}^1\left( \Omega,\mathcal{F},P \right)$, and $M_n = E\left[ \xi|\mathcal{F}_n \right]$. Then, $M$ is a uniformly integrable martingale with $M_n\to \eta\coloneq E\left[ \xi|\mathcal{F}_{\infty} \right]$ almost surely and in $\mathcal{L}^1$.
+\end{theorem}
+\begin{proof}
+  By the tower property, $M$ is a martingale, and we know that $M$ is UI since it is a sequence of conditional expectations. So, $M_{\infty} = \lim M_n$ exists almost surely and in $\mathcal{L}^1$. We only need to show that $M_{\infty} = \eta$ almost surely.
+
+  Without loss of generality, assume that $\xi \geq 0$. Define the measures $Q_1$ and $Q_2$ by
+  \begin{align*}
+    Q_1(F) &= E\left[ \eta1_F \right]\\
+    Q_2(F) &= E\left[ M_{\infty}1_F \right].
+  \end{align*}
+  For any $F\in \mathcal{F}_n$, then we have $E\left[ \eta 1_F \right] = E\left[ M_{\infty}1_F \right]$. So, since $Q_1$ and $Q_2$ agree on the $\pi$-system $\bigcup_{n\in \N}\mathcal{F}_n$, it follows that they agree on $\mathcal{F}_{\infty}$.
+
+  We may strictly define $M_n = \limsup M_n$, so that
+  \begin{align*}
+    F &= \set{\omega : \eta(\omega) > M_{\infty}(\omega)}\\
+      &\in \mathcal{F}_{\infty}.
+  \end{align*}
+  Since $Q_1(F) = Q_2(F)$, it follows that 
+  \begin{align*}
+    E\left[ \left( \eta-M_{\infty} \right)1_{\set{\eta > M_{\infty}}} \right] &= 0,
+  \end{align*}
+  so that $P\left( \eta > M_{\infty} \right) = 0$, and similarly $P\left( M_{\infty} > \eta \right) = 0$.
+\end{proof}
+We may use uniform integrability to re-prove the Kolmogorov Zero-One law.
+\begin{theorem}[Kolmogorov Zero-One Law]
+  Let $\left( X_n \right)_{n}$ be a sequence of independent random variables,
+  \begin{align*}
+    \mathcal{T}_n &= \sigma\left( X_{n+1},X_{n+1},\dots \right)\\
+    \mathcal{T} &= \bigcap_{n\geq 0} \mathcal{T}_n.
+  \end{align*}
+\end{theorem}
+\begin{proof}
+  Let $\mathcal{F}_n = \sigma\left( X_1,\dots,X_n \right)$. Suppose $F\in \mathcal{T}$, and $\eta = 1_F$. Since $\eta$ is bounded and $\mathcal{F}_{\infty}$-measurable, Lévy's upward theorem gives that $\eta = \lim E\left[ \eta|\mathcal{F}_n \right]$ almost surely.
+
+  However, for each $n$, $\eta$ is $\mathcal{T}_n$-measurable, so it is independent of $\mathcal{F}_n$. Thus, $E\left[ \eta|\mathcal{F}_n \right] = P(F)$ almost surely. Thus, $\eta = P(F)$ almost surely; since $\eta$ only takes values of $0$ and $1$, we get our desired result.
+\end{proof}
+\begin{theorem}[Lévy's Downward Theorem]
+  Suppose $\left( \Omega,\mathcal{F},P \right)$ is a probability space, and $\set{\mathcal{G}_{-n} : n\in \N}$ is a collection of sub-$\sigma$-algebras of $\mathcal{F}$ such that
+  \begin{align*}
+    \mathcal{G}_{-\infty} &= \bigcap_{k} \mathcal{G}_{-k},
+  \end{align*}
+  with $\mathcal{G}_{-n}\subseteq \mathcal{G}_{-\left( n-1 \right)}$.
+
+  Suppose $\gamma\in \mathcal{L}^1$, and $M_{-n} = E\left[ \gamma|\mathcal{G}_{-n} \right]$. Then, $M_{-\infty} = \lim M_{-n}$ exists almost surely and in $\mathcal{L}^1$, with $M_{-\infty} = E\left[ \gamma|\mathcal{G}_{-\infty} \right]$.
+\end{theorem}
+\begin{proof}
+  We apply the upcrossing lemma to the (finite) martingale $\left( M_k \right)_{-N\leq k \leq -1}$. So, by the forward convergence theorem, $\lim M_{-n}$ exists almost surely. By uniform integrability, $\lim M_{-n}$ exists in $\mathcal{L}^1$.
+
+  By similar reasoning as in the upward theorem, we have that $E\left[ \gamma1_G \right] = E\left[ M_{-r}1_G \right] = E\left[ M_{-\infty}1_G \right]$ for all $G\in \mathcal{G}_{-\infty}$.
+\end{proof}
+We may use the downward theorem to re-prove the Strong Law of Large Numbers.
+\begin{theorem}[Strong Law of Large Numbers]
+  Let $\left( X_n \right)_{n}$ be independent and identically distributed integrable random variables with common mean $\mu$. Write
+  \begin{align*}
+    S_n &= X_1 + \cdots + X_n.
+  \end{align*}
+  Then $\frac{S_n}{n}\to \mu$ almost surely and in $\mathcal{L}^1$.
+\end{theorem}
+\begin{proof}
+  Let $\mathcal{G}_{-n} = \sigma\left( S_n,S_{n+1},\dots \right)$, and $\mathcal{G}_{-\infty} = \bigcap \mathcal{G}_{-n}$.
+
+  Then,
+  \begin{align*}
+    E\left[ X_1|\mathcal{G}_{-n} \right] &= \frac{1}{n}S_n.
+  \end{align*}
+  So, $L = \lim \frac{S_n}{n}$ exists almost surely and in $\mathcal{L}^1$ by uniform integrability. We will define $L = \limsup \frac{S_n}{n}$.
+
+  For each $k$, we have
+  \begin{align*}
+    L &= \limsup \frac{X_{k+1} + \cdots + X_{k+n}}{n},
+  \end{align*}
+  so that $L$ is $\mathcal{T}_k$-measurable, where $\mathcal{T}_k = \sigma\left( X_{k+1},X_{k+2},\dots \right)$. By the Zero-One Law, $P\left( L =c \right) = 1$ for some constant $c$. Yet, this means
+  \begin{align*}
+    c &= E\left[ L \right]\\
+      &= \lim E\left[ \frac{S_n}{n} \right]\\
+      &= \mu.
+  \end{align*}
+\end{proof}
+Next, we prove a martingale version of Chebyshev's Inequality.
+\begin{theorem}[Doob's Submartingale Inequality]
+  Suppose $Z$ is a positive submartingale. Then, for any $c > 0$,
+  \begin{align*}
+    cP\left( \sup_{k\leq n}Z_k \geq c \right) &\leq E\left[ Z_n 1_{\set{\sup_{k\leq n}Z_n > c}} \right].
+  \end{align*}
+\end{theorem}
+\begin{proof}
+  Let $F = \set{\sup_{k\leq n}Z_k \geq c}$. We may write
+  \begin{align*}
+    F_0 &= \set{Z_0\geq c}\\
+    F_k &= \set{Z_0 < c} \cap \cdots \cap \set{Z_{k-1} < c} \cap \set{Z_k \geq c},
+  \end{align*}
+  and we have $F = F_0\cup\cdots\cup F_n$. We have $F_k\in \mathcal{F}_k$, and $Z\geq c$ on $F_k$. So,
+  \begin{align*}
+    E\left[ Z_n1_{F_k} \right] &\geq E\left[ Z_k1_{F_k} \right]\\
+                               &\geq cP\left( F_k \right).
+  \end{align*}
+  Taking the sum over $k$ yields the desired result.
+\end{proof}
+\section{The Central Limit Theorem}%
+\subsection{Characteristic Functions}%
+\begin{definition}
+  Let $X$ be a random variable. The characteristic function of $X$ is the map $\theta\mapsto E\left[ e^{i\theta X} \right]$, where $\theta \in \R$.
+\end{definition}
+If $F = F_X$ is the distribution function of $X$, and $\Lambda_X$ is the law of $X$, then
+\begin{align*}
+  \varphi\left( \theta \right) &= \int_{\R}^{} e^{i\theta x}\:dF(x)\\
+                               &= \int_{\R}^{} e^{i\theta x}\:d\Lambda_X(x).
+\end{align*}
+The characteristic function has the following properties:
+\begin{enumerate}[(i)]
+  \item $\varphi(0) = 1$;
+  \item $\left\vert \varphi(\theta) \right\vert\leq 1$;
+  \item $\theta\mapsto \varphi(\theta)$ is continuous on $\R$;
+  \item $\varphi_{-X}\left( \theta \right) = \overline{\varphi_{X}(\theta)}$:
+  \item $ \varphi_{aX + b}\left( \theta \right) = e^{ib\theta}\varphi_{X}\left( a\theta \right) $;
+  \item if $X$ and $Y$ are independent, then $\varphi_{X + Y}(\theta) = \varphi_X(\theta)\varphi_Y(\theta)$.
+\end{enumerate}
+\begin{theorem}[Lévy Inversion Formula]
+  Let $\varphi$ be the characteristic function of a random variable $X$ with law $\mu$ and distribution function $F$. Then, for any $a < b$,
+  \begin{align*}
+    \lim_{T\to\infty} \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{-i\theta a} - e^{-i\theta b}}{i\theta}\varphi\left( \theta \right)\:d\theta &= \mu\left( \left( a,b \right) \right) + \frac{1}{2}\left( \mu\left( \set{a} \right) + \mu\left( \set{b} \right) \right)\\
+                                                        &= \frac{1}{2}\left( F(b) + F\left( b^{-} \right) \right) - \frac{1}{2}\left( F\left( a \right) + F\left( a^{+} \right) \right).
+  \end{align*}
+  Moreover, if $\varphi$ is integrable, then $X$ has continuous probability density function given by
+  \begin{align*}
+    f(x) &= \frac{1}{2\pi} \int_{\R}^{} e^{-i\theta x}\varphi(\theta)\:d\theta.
+  \end{align*}
+\end{theorem}
+\begin{proof}
+  For any $u,v\in \R$ with $u\leq v$, we have that $\left\vert e^{iv}-e^{iu} \right\vert \leq \left\vert v-u \right\vert$, which emerges from the fact that
+  \begin{align*}
+    \left\vert \int_{u}^{v} ie^{it}\:dt \right\vert &\leq \int_{u}^{v} \left\vert ie^{it} \right\vert\:dt\\
+                                                    &= v-u.
+  \end{align*}
+  Let $a,b\in \R$ with $ a < b $. By Fubini's Theorem, we have for any $0 < T < \infty$, we have
+  \begin{align*}
+    \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{-i\theta a}- e^{-i\theta b}}{i\theta}\:d\theta &= \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{-i\theta a}- e^{-i\theta b}}{i\theta} \left( \int_{\R}^{} e^{i\theta x}\:d\mu(x) \right)\:d\theta\\
+                             &= \frac{1}{2\pi} \int_{\R}^{} \left( \int_{-T}^{T} \frac{e^{i\theta\left( x-a \right)}-e^{i\theta\left( x-b \right)}}{i\theta}\:d\theta \right)\:d\mu(x),
+  \end{align*}
+  assuming we are able to show that
+  \begin{align*}
+    C_T &= \frac{1}{2\pi} \int_{\R}^{} \left( \int_{-T}^{T} \left\vert \frac{e^{i\theta\left( x-a \right)}-e^{i\theta\left( x-b \right)}}{i\theta} \right\vert\:d\theta \right)\:d\mu(x)
+  \end{align*}
+  is finite. Yet, since $C_T\leq \left( b-a \right)\frac{T}{\pi}$, this is true.
+
+  Using the evenness of the cosine and the oddness of sine, we have
+  \begin{align*}
+    \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{i\theta\left( x-a \right)}-e^{i\theta\left( x-b \right)}}{i\theta}\:d\theta &= \frac{\sgn\left( x-a \right)\operatorname{Si}\left( \left\vert x-a \right\vert T \right) - \sgn\left( x-b \right) \operatorname{Si}\left( \left\vert x-b \right\vert T \right)}{\pi},\label{eq:sinc_integral_expression}\tag{$\ast$}
+  \end{align*}
+  where $\sgn$ is the sign function and
+  \begin{align*}
+    \operatorname{Si}(t) &= \int_{0}^{t} \frac{\sin(x)}{x}\:dx
+  \end{align*}
+  is the sinc integral. We have that $\lim_{t\to\infty} \operatorname{Si}(t) = \frac{\pi}{2}$ by residue theory. So, \eqref{eq:sinc_integral_expression} converges to $0$ if $x < a$ or $x > b$, converges to $\frac{1}{2}$ if $x = a$ or $x = b$, and converges to $1$ if $a < x < b$. Dominated convergence then yields the desired result.
+
+  If $\varphi$ is integrable, then we may let $T\to\infty$, so that
+  \begin{align*}
+    F(b) - F(a) &= \frac{1}{2\pi} \int_{\R}^{} \frac{e^{-i\theta a}- e^{-i\theta b}}{i\theta}\varphi(\theta)\:d\theta.
+  \end{align*}
+  Since $F$ is continuous at $a$ and $b$ by dominated convergence, it follows that $F$ has no atoms, so
+  \begin{align*}
+    f(x) &= \frac{1}{2\pi} \int_{\R}^{} e^{-i\theta x}\varphi(\theta)\:d\theta
+  \end{align*}
+  is a continuous probability density function.
+\end{proof}
+\subsection{Weak Convergence}%
+\begin{definition}
+  Let $\left( \mu_n \right)_{n}$ be a sequence in $\operatorname{Prob}\left( \R \right)$, and let $\mu\in \operatorname{Prob}\left( \R \right)$. Then, we say $\mu_n\xrightarrow{w}\mu$ if
+  \begin{align*}
+    \int_{\R}^{} h\:d\mu_n &\to \int_{\R}^{} h\:d\mu
+  \end{align*}
+  for all $h\in C^b\left( \R \right)$.
+\end{definition}
+If $F(x) = \mu\left( \left( -\infty,x \right] \right)$ is a distribution function, then we say that $\left( F_n \right)_n\xrightarrow{w}F$ if and only if $\mu_n\xrightarrow{w}\mu$. In the case that $F_n = F_{X_n}$ is the distribution function of a random variable $X_n$, then we have
+\begin{align*}
+  \int_{\R}^{} h(x)\:dF_n(x) &= E\left[ h\left( X_n \right) \right].
+\end{align*}
+\begin{theorem}[Skorokhod Representation Theorem]
+  Suppose $\left( F_n \right)_{n}$ is a sequence of distribution functions on $\R$, $F$ is a distribution function on $\R$, and $F_n(x)\to F(x)$ for all continuity points $x$ of $F$.
+
+  Then, there exists a probability space $\left( \Omega,\mathcal{F},P \right)$ and a sequence $\left( X_n \right)_{n}$ of random variables, as well as another random variable $X$ such that $F_n = F_{X_n}$, $F = F_X$, and $X_n\to X$ almost surely.
+\end{theorem}
+\begin{proof}
+  We take the standard probability space $[0,1]$ with the Borel $\sigma$-algebra and the Lebesgue measure. Write
+  \begin{align*}
+    X^{+}\left( \omega \right) &= \inf\set{z : F(z) > \omega}\\
+    X^{-}\left( \omega \right) &= \inf\set{z : F(z)\geq \omega},
+  \end{align*}
+  and define $X_n^{+},X_n^{-}$ similarly.
+
+  Fix some $\omega$, and suppose $z$ is a non-atom of $F$ with $z > X^{+}\left( \omega \right)$. Then, $F(z) > \omega$, so for large enough $n$, it follows that $F_n(z) > \omega$, so that $X_n^{+}\left( \omega \right)\leq Z$. Thus, $\limsup_{n}X_n^{+}\left( \omega \right)\leq z$. Since continuity points are dense, it follows that there is $z\searrow X^{+}\left( \omega \right)$, so that $\limsup_n X_n^{+}\left( \omega \right)\leq X^{+}\left( \omega \right)$, and analogously, $\liminf X_n^{-}\left( \omega \right) \geq X^{-}\left( \omega \right)$. Since $X_n^{+}\left( \omega \right) = X_n^{-}\left( \omega \right)$ almost surely with $X_n^{-}\leq X_n^{+}$, the result follows.
+\end{proof}
+\begin{lemma}
+  Suppose $\left( F_n \right)_{n}$ is a sequence of distribution functions on $\R$, and let $F$ be a distribution function on $\R$. Then, $F_n\xrightarrow{w}F$ if and only if $\lim_{n}F_n(x) = F(x)$ for all continuity points $x$ of $F$.
+\end{lemma}
+\begin{proof}
+  Suppose $\left( F_n \right)_{n}\xrightarrow{w}F$, $x\in \R$, and $\delta > 0$. Define $h\in C^b\left( \R \right)$ by
+  \begin{align*}
+    h(y) &= \begin{cases}
+      1 & y\leq x\\
+      1 - \frac{1}{\delta}\left( y-x \right) & x < y < x + \delta\\
+      0 & y\geq x + \delta.
+    \end{cases}
+  \end{align*}
+  Then,
+  \begin{align*}
+    \int_{\R}^{} h\:d\mu_n &\to \int_{\R}^{} h\:d\mu.
+  \end{align*}
+  Since $F_n(x)\leq \int_{}^{} h\:d\mu_n$ and $ \int_{}^{} h\:d\mu \leq F\left( x + \delta \right) $, it follows that $\limsup_{n}F_n(x)\leq F\left( x + \delta \right)$. Since $F$ is right continuous, it follows that by taking $\delta\searrow 0$, we have $\limsup_{n}F_n(x)\leq F(x)$. Analogously, working with $y\mapsto h\left( y + \delta \right)$, we have that for any $x\in \R$, we have $\liminf_{n}F_n\left( x^{-} \right) \geq f\left( x-\delta \right)$, so that $\liminf_{n}F_n\left( x^{-} \right)\geq F\left( x^{-} \right)$ for all $x\in \R$. 
+
+  The reverse direction follows directly from the Skorokhod Representation Theorem.
+\end{proof}
+If $\left( \mu_n \right)_{n} = \delta_n$, then we notice that $\mu_n$ has no subsequence that converges to a probability measure on $\R$. If we allow for $ \overline{\R} = \R\cup\set{\infty} $ to be the one-point compactification, then we do have that 
+\begin{align*}
+  \int_{}^{} h\:d\mu_n &\to \int_{}^{} h\:d\delta_{\infty}
+\end{align*}
+for all $h\in C\left( \overline{\R} \right)$.
+
+In this sense, we are able to consider $\operatorname{Prob}\left( \overline{\R} \right)$ with the probabilists' weak topology to be precisely the weak* topology on $C\left( \overline{\R} \right)$.
+\begin{lemma}[Helly--Bray Lemma]
+  Let $\left( F_n \right)_{n}$ be any sequence of distribution functions on $\R$. Then, there exists a right-continuous non-decreasing function (not necessarily a distribution) $F$ on $\R$ such that $0\leq F \leq 1$ and $\lim_{k}F_{n_k}(x) = F(x)$ for some subsequence $\left( n_k \right)_{k}$.
+\end{lemma}
+\begin{proof}
+  Take $C = \set{c_n : n\in \N}$ to be a countable dense subset of $\R$. Since $\left( F_n\left( c_1 \right) \right)_{n}$ is bounded, there is a convergent subsequence $\left( F_{n(1,j)}\left( c_1 \right) \right)\to H\left( c_1 \right)$ as $j\to\infty$. Taking consecutive subsequences and defining $n_k = n\left( k,k \right)$, then $H\left( c \right) = \lim F_{n_k}(c)$ exists for all $c\in C$.
+
+  Define $F(x) = \lim_{c\searrow x} H(c)$. Then, $F$ is right continuous.
+\end{proof}
+The function $F$ may not be a distribution function. In order to determine that such a function \textit{is} a distribution, we will need one more condition.
+\begin{definition}
+  A sequence $\left( F_n \right)_{n}$ of distribution functions is called \textit{tight} if for all $\ve > 0$, there is some $K > 0$ such that $\mu_n\left( \left[ -K,K \right] \right) = F\left( K \right) - F\left( -K^{-} \right)> 1-\ve$.
+\end{definition}
+
 \end{document}
