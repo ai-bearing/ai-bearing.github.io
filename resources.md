@@ -51,9 +51,6 @@ permalink: "/useful_resources.html"
   - [Structure of von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_structure.pdf)
   - [Projections in von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_projections.pdf)
   - [Completely Positive Maps](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/completely_positive_maps.pdf)
-  - [Standard Representations and Modular Theory](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/standard_representation.pdf)
-  - [Injective implies Hyperfinite](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/injective_implies_hyperfinite.pdf)
-  - [Product-Type Constructions](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/products_operator_algebras.pdf)
 - Measure Theory/Real Analysis:
   - [Inequalities and the $L_p$-Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/inequalities.pdf)
   - [Egorov's Theorem and Lusin's Theorem](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Analysis/egorovs_theorem_lusins_theorem.pdf)

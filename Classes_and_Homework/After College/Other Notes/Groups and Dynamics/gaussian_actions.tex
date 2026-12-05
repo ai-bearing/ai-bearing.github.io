@@ -146,8 +146,132 @@ If $f$ is a Gaussian random variable with mean $m$ and variance $\sigma^2$, then
   \begin{align*}
     df_{\ast}\mu(x) &= \frac{1}{\sqrt{2\pi\sigma^2}} e^{-x^2/2\sigma^2}.
   \end{align*}
-
 \end{proof}
+If $\nu$ is the measure on $\R$ with density
+\begin{align*}
+  d\nu &= \frac{1}{\sqrt{2\pi}} e^{-x^2/2}\:dx,
+\end{align*}
+then if $I$ is some nonempty countable set, we may use the Kolmogorov Extension Theorem to endow the measurable space $\R^I$ with its Borel $\sigma$-algebra with the $I$-fold product measure $\nu^{\otimes I}$. For each $i\in I$, the projection measure $f_i\colon \R^I\to \R$ is a Gaussian random variable, with $f_i$ independent of $f_j$ for any $i\neq j$. The closed linear span of the $f_i$ in $L^2_{\R}\left( \R^I,\nu^{\otimes I} \right)$ is then a Gaussian Hilbert space.
+
+We notice in particular that the family $\set{f_i : i\in I}$ produces the Borel $\sigma$-algebra on $\R^I$, and all the atomless standard probability spaces are isomorphic, so we immediately obtain the following result.
+\begin{proposition}
+  Let $\left( X,\mu \right)$ be an atomless standard probability space. Then, there is a Gaussian Hilbert space in $L^2_{\R}\left( X,\mu \right)$ of any prescribed nonzero countable dimension that produces the $\sigma$-algebra.
+\end{proposition}
+Let $\mathscr{H}\subseteq L^2_{\R}\left( X,\mu \right)$ be a Gaussian Hilbert space that produces the $\sigma$-algebra. We will show that there is a canonical isometric isomorphism $S\left( \mathscr{H} \right)\to L^2_{\R}\left( X,\mu \right)$.
+
+For any real Hilbert space $\mathscr{H}$ and any $\xi\in \mathscr{H}$, define
+\begin{align*}
+  \exp\left( \xi \right) &= \sum_{n=0}^{\infty}\frac{1}{\sqrt{n!}} \xi^{\odot n},
+\end{align*}
+letting $\R\ni \xi^{\odot 0} = 1$. We have that
+\begin{align*}
+  \norm{\sum_{n=0}^{\infty}\frac{1}{\sqrt{n!}}\xi^{\odot n}}_{S\left( \mathscr{H} \right)}^2 &= \sum_{n=0}^{\infty}\frac{1}{n!} \norm{\xi}^{2n}\\
+                                                                                             &< \infty,
+\end{align*}
+and
+\begin{align*}
+  \iprod{\exp\left( \xi \right)}{\exp\left( \eta \right)} &= \sum_{n=0}^{\infty} \frac{1}{n!} \iprod{\xi}{\eta}^{n}\\
+                                                          &= e^{ \iprod{\xi}{\eta} }.
+\end{align*}
+\begin{lemma}
+  The set $\set{\exp\left( \xi \right) : \xi\in \mathscr{H}}$ is total in $S\left( \mathscr{H} \right)$.
+\end{lemma}
+\begin{proof}
+  Let $n\in \N$ and $\xi_1,\dots,\xi_n\in \mathscr{H}$. Define the function $f\colon \R^n\to S\left( \mathscr{H} \right)$ by taking
+  \begin{align*}
+    f\left( t_1,\dots,t_n \right) &= \exp\left( t_1\xi_1 + \cdots + t_n\xi_n \right).
+  \end{align*}
+  Then,
+  \begin{align*}
+    \frac{\partial^{n}}{\partial t_1\cdots \partial t_n} f\left( 0,\dots,0 \right) &= \sqrt{n!}\xi_1\odot\cdots\odot \xi_n.
+  \end{align*}
+  So, $\xi_1\odot\cdots\odot \xi_n$ is contained in $ \overline{\Span}\set{\exp\left( \xi \right) : \xi\in \mathscr{H}} $. Since $\exp\left( 0 \right)$ and the simple symmetric tensors span a dense subspace of $S\left( \mathscr{H} \right)$, we get our desired result.
+\end{proof}
+We note that if $f$ is a centered Gaussian random variable with variance $\sigma^2$, then
+\begin{align*}
+  E\left[ e^{f} \right] &= \frac{1}{\sigma\sqrt{2\pi}} \int_{\R}^{} e^{x-\frac{x^2}{2\sigma^2}}\:dx\\
+                        &= e^{\sigma^2/2}\\
+                        &= e^{ \frac{1}{2}E\left[ f^2 \right] }.
+\end{align*}
+\begin{lemma}
+  Let $\left( X,\mu \right)$ be a probability space. Let $\mathscr{H}\subseteq L^2_{\R}\left( X \right)$ be a Gaussian Hilbert space that produces the $\sigma$-algebra. Let $1\leq p < \infty$. Then, the set $\set{e^f : f\in \mathscr{H}}$ is total in $L^p_{\R}\left( X \right)$.
+\end{lemma}
+\begin{proof}
+  It suffices to show that if $g\in L^q_{\R}\left( X \right)$ is such that 
+  \begin{align*}
+    \int_{X}^{} e^{f}g\:d\mu &= 0
+  \end{align*}
+  for all $f\in \mathscr{H}$, then $g = 0$. Let $f\in \mathscr{H}$ and $t\in \R$. Then, the map
+  \begin{align*}
+    H(z) &= \int_{X}^{} g(x)e^{ztf(x)}\:d\mu(x)
+  \end{align*}
+  on $\C$ is holomorphic (by dominated convergence), so since it is zero on $\R$, it follows that it is zero everywhere by the identity theorem. So,
+  \begin{align*}
+    \int_{X}^{} g(x)e^{itf(x)}\:d\mu(x) &= 0.
+  \end{align*}
+  Writing $\nu$ for the pushforward of $g\:d\mu$ under $f$, it follows that the characteristic function of $\nu$ is zero. So, $\nu$ is the zero measure, meaning that $g\:d\mu$ vanishes on the $\sigma$-algebra produced by $f$.
+
+  Since $g\in L^q_{\R}\left( X \right)$, we have that $g\in L^1_{\R}\left( X \right)$, so by dominated convergence, the collection of measurable subsets of $X$ on which $g\:d\mu$ vanishes contains $X$ and is closed under complements and increasing countable unions. By the monotone class lemma, it follows that this collection of measurable subsets is a $\sigma$-algebra. So, since $\mathscr{H}$ produces the $\sigma$-algebra of $X$, we have that $g\:d\mu$ is the zero measure, so $g = 0$.
+\end{proof}
+\begin{theorem}
+  Let $\left( X,\mu \right)$ be a probability space and $\mathscr{H}\subseteq L^2_{\R}\left( X \right)$ a Gaussian Hilbert space that produces the $\sigma$-algebra. Then, there is a unique isometric isomorphism $\varphi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( X \right)$ with $\varphi\left( \exp\left( f \right) \right) = e^{f-E\left[ f^2 \right]/2}$.
+\end{theorem}
+\begin{proof}
+  For all $f,g\in \mathscr{H}$, we have
+  \begin{align*}
+    \iprod{e^{f-E\left[ f^2 \right]/2}}{e^{g-E\left[ g^2 \right]/2}} &= E\left[ e^{\left( f+g \right)-\frac{1}{2}E\left[ f^2 + g^2 \right]} \right]\\
+                                                                     &= e^{-\frac{1}{2}E\left[ f^2 + g^2 \right]} E\left[ e^{f + g} \right]\\
+                                                                     &= e^{\frac{1}{2}E\left[ \left( f+g \right)^2 \right] - \frac{1}{2}\left( E\left[ f \right]^2 + E\left[ g \right]^2 \right)}\\
+                                                                     &= e^{E\left[ fg \right]}\\
+                                                                     &= e^{ \iprod{f}{g} }\\
+                                                                     &= \iprod{\exp(f)}{\exp(g)}.
+  \end{align*}
+  So, there is a well-defined isometric linear map from $\set{\exp\left( f \right) : f\in \mathscr{H}}$ to $L^2_{\R}\left( X \right)$ given by $\exp\left( f \right) \mapsto e^{f-\frac{1}{2}E\left[ f^2 \right]} $, and extended by linearity.
+
+  Since $\set{\exp\left( f \right) : f\in \mathscr{H}}$ is total in $S\left( \mathscr{H} \right)$, the map extends uniquely to an isometric embedding $\varphi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( X \right)$, which is then surjective since $\set{e^{f} : f\in \varphi\left( S\left( \mathscr{H} \right) \right)}$ is total.
+\end{proof}
+\section{Gaussian Actions}%
+\begin{theorem}
+  Let $\left( X,\mu \right)$ and $\left( Y,\nu \right)$ be standard probability spaces, and let $\mathscr{H}\subseteq L^2_{\R}\left( X \right)$ and $\mathscr{K}\subseteq L^2_{\R}\left( Y \right)$ be Gaussian Hilbert spaces that produce the $\sigma$-algebra. Let $\varphi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( X \right)$ and $\psi\colon S\left( \mathscr{K} \right)\to L^2_{\R}\left( Y \right)$ be the corresponding isomorphisms. Then, for every isometric isomorphism $U\colon \mathscr{H}\to \mathscr{K}$, there is a measure isomorphism $T\colon X\to Y$ such that $\psi\circ S(U)\circ \varphi^{-1}$ is the map $f\mapsto f\circ T^{-1}$. The map $T$ is unique up to null sets.
+\end{theorem}
+\begin{proof}
+  Let $U\colon \mathscr{H}\to \mathscr{K}$ be an isometric isomorphism. Let $V = \psi\circ S(U)\circ \varphi^{-1}\colon L^2_{\R}\left( X \right)\to L^2_{\R}\left( Y \right)$ be the corresponding isomorphism of the $L^2$ spaces.
+
+  Given $f,g\in \mathscr{H}$, set $h = \varphi\left( \exp(f) \right)$ and $k = \varphi\left( \exp(g) \right)$. Then,
+  \begin{align*}
+    hk &= e^{E\left[ fg \right]} e^{f + g - \frac{1}{2}E\left[ \left( f+g \right)^2 \right]}\\
+       &= e^{E\left[ fg \right]} \varphi\left( \exp\left( f+g \right) \right).
+  \end{align*}
+  So, $hk\in L^2_{\R}\left( X \right)$, and
+  \begin{align*}
+    V\left( hk \right) &= e^{E\left[ fg \right]} \psi\left( \exp\left( U\left( f+g \right) \right) \right)\\
+                       &= e^{E\left[ U\left( f \right)U\left( g \right) \right]} e^{U\left( f+g \right) - \frac{1}{2}E\left[ \left( U\left( f+g \right) \right)^2 \right]}\\
+                       &= \psi\left( \exp\left( Uf \right) \right)\psi\left( \exp\left( Ug \right) \right)\\
+                       &= V\left( h \right)V\left( k \right).
+  \end{align*}
+  Replacing $U$ by $U^{-1}$ yields $V^{-1}\left( hk \right) = V^{-1}\left( h \right)V^{-1}\left( k \right)$ whenever $h = \psi\left( \exp(f) \right) $ and $k = \psi\left( \exp(g) \right)$ for some $f,g\in \mathscr{K}$.
+
+  We claim that such a multiplicity holds on indicator functions. Let $A,B$ be measurable subsets of $X$. The linear span of the vectors of the form $e^{f}$ is dense in $L^4_{\R}\left( X \right)$, so there are sequences $\left( f_n \right)_{n}$ and $\left( g_n \right)_{n}$ in $\Span\set{e^{f} : f\in \mathscr{H}}$ such that $f_n\to 1_A$ and $g_n\to 1_B$ in $L^4$, so that $f_ng_n\to 1_A1_B$ in $L^2$. Thus, $V\left( f_n \right)V\left( g_n \right)\to V\left( 1_A1_B \right)$ in $L^2$.
+
+  Passing to a subsequence, we may assume that $\left( V\left( f_n \right) \right)_n$, $\left( V\left( g_n \right) \right)_{n}$, and $\left( V\left( f_ng_n \right) \right)_{n}$ converge pointwise a.e., so $V\left( f_n \right)V\left( g_n \right)\to V\left( 1_A \right)V\left( 1_B \right)$ and $V\left( f_ng_n \right)\to V\left( 1_A1_B \right)$ pointwise a.e., meaning that $V\left( 1_A1_B \right) = V\left( 1_A \right)V\left( 1_B \right)$. Similarly, $V^{-1}\left( 1_A1_B \right) = V^{-1}\left( 1_A \right)V^{-1}\left( 1_B \right)$.
+
+  Thus, there is a measure isomorphism $T$ from a conull subset $X'\subseteq X$ to a conull subset $Y'\subseteq Y$ such that $V$ is given by $f\mapsto f\circ T^{-1}$ mod null sets. Since $\mu$ and $\nu$ are atomless, it follows that $X' = X$ and $Y' = Y$, and we have that $T$ is unique mod null sets.
+\end{proof}
+\begin{theorem}
+  Let $\pi\colon G\to \mathcal{B}\left( \mathscr{H} \right)$ be an orthogonal representation on a separable real Hilbert space. Then, there is a unique (up to measure conjugacy) probability measure-preserving action $G\curvearrowright \left( X,\mu \right)$ such that there exists an isometric embedding $\mathscr{H}\to L^2_{\R}\left( X,\mu \right)$ and, identifying $\mathscr{H}$ with its image under the embedding:
+  \begin{enumerate}[(i)]
+    \item $\mathscr{H}$ is a Gaussian Hilbert space that produces the $\sigma$-algebra;
+    \item the corresponding isometric isomorphism $\varphi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( X,\mu \right)$ conjugates $S\left( \pi \right)$ onto the orthogonal Koopman representation of the action.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  We may take an orthonormal basis $\left( e_i \right)_{i}$ for $\mathscr{H}$ and map it to the projection maps $f_i\colon \R^{I}\to \R$ in $L^2\left( \R^{I},\nu^{\otimes I} \right)$, where $\nu$ is the Gaussian measure.
+
+  This yields an isometric isomorphism from $\mathscr{H}$ onto $ \overline{\Span}\set{f_i : i\in I} \subseteq L^2_{\R}\left( \R^{I},\nu^{\otimes I} \right)$. In particular, we may assert $\left( X,\mu \right) \coloneq \left( \R^I,\nu^{\otimes I} \right)$ and $ \mathscr{H} $  to be the Gaussian Hilbert space producing the $\sigma$-algebra. Taking both $\mathscr{H}$ and $\mathscr{K}$ to be given by $\mathscr{H}$ in the previous theorem, there is a probability measure-preserving action $G\curvearrowright \left( X,\mu \right)$ such that the isometric isomorphism $\varphi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( X \right)$ conjugates $S\left( \pi \right)$ onto the orthogonal Koopman representation, which is unique mod null sets.
+
+  Suppose $G\curvearrowright \left( Y,\nu \right)$ is another probability measure-preserving action such that we may regard $\mathscr{H}$ as a subspace of $L^2_{\R}\left( Y \right)$ via an isometric embedding such that the statements of the theorem are satisfied, and $\psi\colon S\left( \mathscr{H} \right)\to L^2_{\R}\left( Y \right)$ is the corresponding isometric isomorphism. Then, by the previous theorem, we may use the inclusions $\mathscr{H}\subseteq L^2_{\R}\left( X \right)$ and $\mathscr{H}\subseteq L^2_{\R}\left( Y \right)$ along with the identity map on $\mathscr{H}$ to yield a measure isomorphism $T\colon X\to Y$ such that $\psi\circ \varphi^{-1}$ is the map $f\mapsto f\circ T^{-1}$. The map $T$ conjugates the action of $G\curvearrowright \left( Y,\nu \right)$ onto the action $G\curvearrowright \left( X,\mu \right)$ mod null sets.
+\end{proof}
+
 \nocite{kerr_and_li}
 \printbibliography
 \end{document}
