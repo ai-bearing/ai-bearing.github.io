@@ -470,7 +470,7 @@ Consider the operator $\nabla^{\ast}\colon \R[E]\to \R[X]$ given by
 \begin{align*}
   \left( \nabla^{\ast}u \right)(x) &= \frac{1}{m(x)} \left( \sum_{\substack{e\in E\\e^+ = x}}u(e) - \sum_{\substack{e\in E \\ e^- = x}}u(e) \right).
 \end{align*}
-We claim that when $u\in L^2\left( E,r \right)$, the sum is convergent and so we may extend to $L^2\left( E,r \right)$, and that this is the adjoint operator. This emerges from seeing that, upon defining
+We claim that when $u\in L^2\left( E,r \right)$, the sum is convergent and so we may extend to $L^2\left( E,r \right)$, and that this is the adjoint operator to the discrete gradient. This emerges from seeing that, upon defining
 \begin{align*}
   \widetilde{\delta}_x\left( y \right) &= \begin{cases}
     \frac{1}{m(x)} & y = x\\
@@ -777,10 +777,10 @@ is convex and closed. By the Hilbert projection theorem, there is a unique funct
 
   So, taking an increasing sequence of finite subsets $\left( A_n \right)_{n}$ whose union is $X$, it follows that $G\left( x_0,x_0 \right)\leq \frac{m\left( x_0 \right)}{\operatorname{cap}\left( x_0 \right)} < \infty$ for arbitrary $x_0$, so that $\left( X,P \right)$ is transient.
 \end{proof}
-\begin{corollary}
+\begin{corollary}[Continuity Criterion for Recurrence]
   Suppose $\left( X,P_1 \right)$ and $\left( X,P_2 \right)$ are irreducible reversible Markov chains, and there exists $\delta > 0$ such that $D_1(f)\geq \delta D_2(f)$, where $D_1$ and $D_2$ are the respective Dirichlet norms. Then, if $\left( X,P_1 \right)$ is recurrent, so is $\left( X,P_2 \right)$.
 \end{corollary}
-\begin{corollary}
+\begin{corollary}[Continuity Criterion for Recurrence, Random Walks on Groups]
   Let $G$ be a finitely generated group, and let $\left( G,P_1 \right)$ and $\left( G,P_2 \right)$ be two irreducible random walks on $G$. Suppose there is $\delta > 0$ such that $p_1\left( g,h \right)\geq \delta p_2\left( g,h \right)$ for all $g,h\in G$. Then, if $\left( G,P_1 \right)$ is recurrent, so is $\left( G,P_2 \right)$.
 \end{corollary}
 \begin{example}
@@ -1067,7 +1067,74 @@ Then, we have
                               &= \frac{1}{2^{n}} p^{(n)}\left( g,h \right)\\
                               &> 0.
   \end{align*}
+  Thus, $\left( G, \overline{P} \right)$ is a random walk.
 
+  We will show now that $\left( G, \overline{P}^{K} \right)$ is a random walk on $G$ for all integers $K\geq 1$. We first verify irreducibility. Let $g,h\in G$ and $n_0\geq 1$ such that $ \overline{p}^{\left(n_0\right)}\left( g,h \right) > 0 $. Then,
+  \begin{align*}
+    \overline{p}^{\left( n_0+1 \right)}\left( g,h \right) &\geq p\left( g,g \right) \overline{p}^{\left( n_0 \right)}\left( g,h \right)\\
+                                                          &\geq \frac{1}{2} \overline{p}^{\left( n_0 \right)}\left( g,h \right)\\
+                                                          &> 0.
+  \end{align*}
+  Since
+  \begin{align*}
+    \left( \overline{p}^{(K)} \right)^{n} &= \overline{p}^{(nK)}
+  \end{align*}
+  for all $n\geq 1$, we must have that $ \left( \overline{p}^{(K)} \right)^{(n)}\left( g,h \right) > 0 $ when $nK\geq n_0$. So, $ \overline{P}^{K} $ is irreducible.
+
+  We will show that the second moment is finite by induction. We have already shown this holds for $ \overline{P} $, so assume it holds for $ \overline{P}^{K} $. Then, we have
+  \begin{align*}
+    \sum_{h\in G} d_Y\left( g,h \right)^2 \overline{p}^{\left( K+1 \right)} \left( g,h \right) &= \sum_{h,h'\in G} d_Y\left( g,h \right) \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right)\\
+              &\leq \sum_{h,h'\in G}\left( d_Y\left( g,h' \right) + d_Y\left( h',h \right) \right)^2 \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right)\\
+              &\leq \sum_{h,h'\in G} 2\left( d_Y\left( g,h' \right)^2 + d_Y\left( h',h \right)^2 \right) \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right)\\
+              &= 2\sum_{h,h'\in G} d_Y\left( g,h' \right)^2 \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right) + 2\sum_{h,h'\in G} d_Y\left( h',h \right)^2 \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right)\\
+              &= 2\sum_{h,h'\in G} d_Y\left( g,h' \right)^2 \overline{p}^{(K)}\left( g,h' \right) \overline{p}\left( h',h \right) + 2\sum_{h'\in G} \overline{p}^{(K)}\left( g,h' \right)\sum_{h\in G} d_Y\left( h',h \right)^2\overline{p}\left( h',h \right)\\
+              &= 2\left( \sum_{h'\in G}d_Y\left( g,h' \right)^2 \overline{p}^{(K)}\left( g,h' \right) + \sum_{h\in G}d_Y\left( g,h \right)^2 \overline{p}\left( g,h \right) \right)\\
+              &< \infty,
+  \end{align*}
+  where final equality emerges from the fact that the metric $d_Y$ is left-invariant.
+
+  Next, we observe that $\left( G, \overline{P} \right)$ is recurrent, since
+  \begin{align*}
+    \overline{P}^{n} &= \frac{1}{2^{n}} \sum_{j=0}^{n} {n\choose j} P^{j},
+  \end{align*}
+  so that
+  \begin{align*}
+    G_{ \overline{P} } \left( g,h \right) &= \sum_{n=0}^{\infty} \overline{p}^{(n)}\left( g,h \right)\\
+                                          &= \sum_{n=0}^{\infty} \frac{1}{2^{n}} \sum_{j=0}^{n} {n\choose j} p^{(j)}\left( g,h \right)\\
+                                          &= \sum_{j=0}^{\infty} p^{(j)}\left( g,h \right)\sum_{n=j}^{\infty} \frac{1}{2^{n}} {n\choose j}\\
+                                          &= 2 \sum_{j=0}^{\infty} p^{(j)}\left( g,h \right)\\
+                                          &= 2G_P\left( g,h \right).
+  \end{align*}
+  In particular, this means that $\left( G,P \right)$ is recurrent if and only if $\left( G, \overline{P} \right)$ is recurrent.
+
+  Now, let $K\geq 1$. For any $f\in \R[G]$, we have that
+  \begin{align*}
+    D_{ \overline{P}^{K} }\left( f \right) &= \frac{1}{2}\sum_{g_0,g_K\in G} \left( f\left( g_0 \right)-f\left( g_K \right) \right)^2 \overline{p}^{(K)}\left( g_0,g_K \right)\\
+                           &= \frac{1}{2}\sum_{g_0,g_1,\dots,g_K\in G} \left( f\left( g_0 \right)-f\left( g_K \right) \right)^2\overline{p}\left( g_0,g_1 \right) \overline{p}\left( g_1,g_2 \right)\cdots \overline{p}\left( g_{K-1},g_K \right)\\
+                           &\leq \frac{K}{2}\sum_{g_0,g_1,\dots,g_K\in G}\sum_{i=1}^{K} \left( f\left( g_i \right) - f\left( g_{i-1} \right) \right)^2\overline{p}\left( g_0,g_1 \right) \overline{p}\left( g_1,g_2 \right)\cdots \overline{p}\left( g_{K-1},g_K \right)\\
+                           &= \frac{K}{2}\sum_{i=1}^{K} \sum_{g_{i-1},g_i\in G} \left( f\left( g_i \right)-f\left( g_{i-1} \right) \right)^2 \overline{p}\left( g_{i-1},g_i \right)\\
+                           &= \frac{K^2}{2}D_{ \overline{P} }\left( f \right).
+  \end{align*}
+  Here, we used the Cauchy--Schwarz inequality along with the fact that $ \overline{P} $ is symmetric and stochastic. In particular, we see that $ \left( G, \overline{P} \right) $ is recurrent if and only if $ \left( G, \overline{P}^{K} \right) $ is recurrent for all $K\geq 1$, following from the continuity criterion for recurrence.
+
+  Since $\left( G, \overline{P} \right)$ is irreducible, then for every generator $y\in Y\setminus \set{e}$, there is some $k_y\in \N$ such that $ \overline{p}^{\left( k_y \right)}\left( e,y \right) > 0 $. Let 
+  \begin{align*}
+    K_0 &= \max\set{k_y : y\in Y\setminus \set{e}}\\
+    d_0 &= \min\set{ \overline{p}^{(\left( k_y \right))} : y\in Y\setminus \set{e}}.
+  \end{align*}
+  Then, we find that 
+  \begin{align*}
+    \overline{p}^{\left( K_0 \right)}\left( e,y \right) &\geq \frac{d_0}{2^{K_0}}\\
+                                                        &\geq \frac{d_0}{2^{K_0}\left\vert Y \right\vert}\\
+                                                        &= \frac{d_0}{2^{K_0}}q\left( e,y \right),
+  \end{align*}
+  where $\left( G,Q \right)$ is the simple random walk on $G$ with respect to $Y$. Since $q\left( g,h \right) = q\left( e,g^{-1}h \right) = 0$ if and only if $g^{-1}h\notin Y$, it follows that
+  \begin{align*}
+    \overline{p}^{\left( K_0 \right)}\left( g,h \right) &\geq \frac{d_0}{2^{K_0}} q\left( g,h \right)
+  \end{align*}
+  for all $g,h\in G$. Thus, $\left( G,Q \right)$ is recurrent.
+
+  This shows that (i) implies (ii). Since (ii) immediately implies (iii), we next show that (iii) implies (iv).
 \end{proof}
 \nocite{topics_in_groups_and_geometry}
 \printbibliography

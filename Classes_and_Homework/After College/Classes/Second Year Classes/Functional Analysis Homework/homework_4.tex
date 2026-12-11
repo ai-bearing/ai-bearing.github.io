@@ -16,12 +16,496 @@
 
 \fancyhf{}
 \fancyhead[R]{Avinash Iyer}
-\fancyhead[L]{Functional Analysis: Homework 4}
+\fancyhead[L]{Functional Analysis: Homeworks 4 and 5}
 \fancyfoot[C]{\thepage}
 
 \setcounter{secnumdepth}{0}
 
 \begin{document}
 \RaggedRight
+\section{Problem I}%
+Let $\left( X,\mathcal{T}_X \right)$ be a topological space which we will assume to be Hausdorff so compact subsets are closed and belong to the Borel $\sigma$-algebra $\mathcal{B}_X$. Let $S\subseteq \operatorname{Prob}\left( X \right)$ be a set of Borel probability measures on $X$. We say $S$ is \textit{tight} if for all $\ve > 0$, there exists a compact subset $K\subseteq X$ such that for all $\mu\in S$, $\mu\left( K \right)\geq 1-\ve$.
 
+Let $\left( \mu_n \right)_{n\geq 0}$ be a sequence in $\prob\left( X \right)$. We say $\left( \mu_n \right)_n$ converges weakly to $\mu$ if for all $f\in C^b\left( X,\R \right)$, we have
+\begin{align*}
+  \lim_{n\to\infty} \int_{}^{} f\:d\mu_n &= \int_{}^{} f\:d\mu.  
+\end{align*}
+We will let $\phi_{\ell}\left( x \right) = \phi\left( \frac{1}{\ell}x \right)$ for any $\ell\in \Z_{> 0}$ and $x\in \R^d$, where $\phi$ is the smooth bump function with values in $[0,1]$ defined to be $1$ on $\left[ -1,1 \right]^{d}$ and $0$ outside $\left( -2,2 \right)^{d}$.
+\begin{problem}[I.1]
+  Show that the above statement can use complex-valued $C^b$ functions instead of real-valued $C^b$ functions. Moreover, show that any for any $\mu\in \prob\left( \R^d \right)$, $\set{\mu}$ is tight in two different ways. Finally, show that if $\left( \mu_n \right)_n$ converges to $\mu$ weakly, then we have pointwise convergence of characteristic functions.
+\end{problem}
+\begin{solution}
+  We may write $f\in C^b\left( X,\C \right)$ as $f = \re\left( f \right) + i\im\left( f \right)$, so that if $\left( \mu_n \right)_n\to \mu$ weakly, then
+  \begin{align*}
+    \int_{}^{} f\:d\mu_n &= \int_{}^{} \re\left( f \right)\:d\mu_n + i \int_{}^{} \im\left( f \right)\:d\mu_n\\
+                         &\to \int_{}^{} \re\left( f \right)\:d\mu + i \int_{}^{} \im\left( f \right)\:d\mu\\
+                         &= \int_{}^{} f\:d\mu.
+  \end{align*}
+  The reverse direction holds directly from the fact that all real-valued functions are complex-valued.
+
+  Now, if $\mu\in \prob\left( \R^d \right)$, then we observe that by regularity of $\mu$, we have that
+  \begin{align*}
+    1 &= \sup_{n\in \Z_{> 0}} \mu\left( \left[ -n,n \right]^{d} \right).
+  \end{align*}
+  So, if $\ve > 0$, then there is some $n$ such that $\mu\left( \left[ -n,n \right]^{d} \right) \geq 1-\ve$. Analogously, we know that if $\mu$ is finite, then $\mu$ is locally finite, so inner regularity necessarily holds, so by the result from HW 2 Problem II, it follows that 
+  \begin{align*}
+    1 &= \sup\set{\mu\left( K \right) : K\subseteq \R^d\text{ is compact}},
+  \end{align*}
+  so that whenever $\ve > 0$, there is some $K\subseteq \R^d$ compact such that $\mu\left( K \right) \geq 1-\ve$.
+
+  Finally, suppose that $\left( \mu_n \right)_n\to \mu$ weakly. Then, since $\left\vert e^{i \iprod{\xi}{x}} \right\vert\leq 1$ for all $x,\xi\in \R^d$ and is continuous for all $x\in \R^d$, it follows by weak convergence that
+  \begin{align*}
+    \int_{}^{} e^{i \iprod{\xi}{x}}\:d\mu_n(x) &\to \int_{}^{} e^{i \iprod{\xi}{x}}\:d\mu(x),
+  \end{align*}
+  so that $\Phi_{\mu_n}\left( x \right)\to \Phi_{\mu}\left( x \right)$.
+\end{solution}
+\begin{problem}[I.2]
+  Show that if $\left( \mu_n \right)_n\to \mu$ weakly in $\prob\left( \R^d \right)$, then $\set{\mu_n : n\in \N}$ is tight.
+\end{problem}
+\begin{solution}
+  Let $\ve > 0$. By regularity, there exists $\ell $ sufficiently large such that $\mu\left( \left[ -\ell,\ell \right]^{d} \right) \geq 1-\ve$. So, we have that
+  \begin{align*}
+    \mu\left( \left[ -2\ell,2\ell \right]^{d} \right) &\geq \int_{}^{} \phi_{\ell}\:d\mu\\
+                                                      &\geq \mu\left( \left[ -\ell,\ell \right]^{d} \right)\\
+                                                      &\geq 1-\ve.
+  \end{align*}
+  In particular, there exists some $N$ sufficiently large such that for all $n\geq N$, we have
+  \begin{align*}
+    \int_{}^{} \phi_{\ell}\:d\mu_n &\geq 1-2\ve.
+  \end{align*}
+  So, since $\mu_n\left( \left[ -2\ell,2\ell \right]^{d} \right) \geq \int_{}^{} \phi_{\ell}\:d\mu_n$ for all $n$, it follows that for all $n\geq N$, we have that $\mu_n\left( \left[ -2\ell,2\ell \right]^{d} \right)\geq 1-2\ve$. Taking $\ell_k$ for each $k=1,\dots,N$ such that $\mu_k\left( \left[ -\ell_k,\ell_k \right]^{d} \right)\geq 1-2\ve$ and selecting $K = \max\set{\ell,\ell_1,\dots,\ell_N}$, then we have that $\mu_n\left( \left[ -K, K\right]^{d} \right)\geq 1-2\ve$ for all $n\in \N$, whence $\set{\mu_n : n\in \N}$ is tight.
+\end{solution}
+\begin{problem}[I.3]
+  We now begin the proof of the harder direction of Prokhorov's Theorem, which states that if $\set{\mu_n : n\in \N}$ is tight in $\prob\left( \R^d \right)$, then there exists $\mu\in \prob\left( \R^d \right)$ and a subsequence $\left( \mu_{n_k} \right)_{k}$ such that $\mu_{n_k}\to \mu$ in the weak topology.
+
+  Suppose $\left( \mu_n \right)_{n\geq 0}$ is a tight sequence. If $\sigma\colon \mathbb{S}^d\setminus \set{e_{d+1}}\to \R^d$ is the stereographic projection, define the map $\tau\colon \R^d\to \mathbb{S}^d$ by taking $x\mapsto \tau(x) = \sigma^{-1}\left( x \right)$. That is, $\tau$ is the inverse of $\sigma$ composed with the inclusion of $ \mathbb{S}^d\setminus \set{e_{d+1}} $ into $ \mathbb{S}^d $.
+
+  Let
+  \begin{align*}
+    L_n\left( g \right) &= \int_{}^{} g\:d\left( \tau_{\ast}\mu_n \right).
+  \end{align*}
+  Prove that $L_n$ is contained in the unit ball of $C\left( \mathbb{S}^d \right)^{\ast}$.
+\end{problem}
+\begin{solution}
+  We have that for all $g\in C\left( \mathbb{S}^d \right)$, that
+  \begin{align*}
+    \left\vert L_n\left( g \right) \right\vert &= \left\vert \int_{ \mathbb{S}^d }^{} g\:d\left( \tau_{\ast}\mu_n \right) \right\vert\\
+                                               &\leq \int_{ \mathbb{S}^d }^{} \left\vert g \right\vert\:d\left( \tau_{\ast}\mu_n \right)\\
+                                               &\leq \norm{g} \tau_{\ast}\mu_n\left( \mathbb{S}^d \right)\\
+                                               &\leq \norm{g}.
+  \end{align*}
+  So, $\norm{L_n}_{\op}\leq 1$ for all such $n$ since $\mu_n$ is a probability measure.
+\end{solution}
+\begin{problem}[I.4]
+  If $Z\subseteq Y$ is a subset of a separable metric space, show that $Z$ with its induced metric is also separable. Conclude that $C\left( \mathbb{S}^d \right)$ is separable.
+\end{problem}
+\begin{solution}
+  Since $Z$ is also a metric space itself with its induced metric, it suffices to show that $Z$ is second countable. If $\set{U_n : n\in \N}$ is a countable basis for the topology of $Y$, and $\iota\colon Z\to Y$ is the inclusion of $Z$ into $Y$, then we know that the topology of $Z$ has a basis given by $\set{\iota^{\ast}\left( U_n \right) : n\in \N}$ since the topology of $ Z $ itself is given by $\iota^{\ast}\left( \mathcal{T}_Y \right)$. So, $Z$ is second countable, hence separable since it is a metric space.
+
+  In particular, using the Hausdorff--Alexandroff theorem and the corresponding duality, the continuous surjection $\set{0,1}^{\N}\to \mathbb{S}^d$ induces a continuous injection $C\left( \mathbb{S}^d \right)\to C\left( \set{0,1}^{\N} \right)$. Since the latter space is separable as it features the dense subset given by the $\Q$-span of the indicators on cylinder sets, it follows that $C\left( \mathbb{S}^d \right)$ is separable.
+\end{solution}
+\begin{problem}[I.5]
+  Using the Banach--Alaoglu Theorem, show that there exists $\left( n_k \right)_{k}$ and $L$ in the unit ball of $C\left( \mathbb{S}^d \right)^{\ast}$ such that $L(g) = \lim_{k\to\infty}L_{n_k}(g)$.
+
+  Show that $L$ is a positive linear form, so by the Riesz Representation Theorem, there exists $ \widetilde{\nu} $ a finite Borel measure on $ \mathbb{S}^d  $ such that for all $g\in C\left( \mathbb{S}^d \right)$, one has
+  \begin{align*}
+    L(g) &= \int_{ \mathbb{S}^d }^{} g\:d\widetilde{\nu}.
+  \end{align*}
+  Finally, show that $ \widetilde{\nu}\left( \mathbb{S}^d \right) = 1 $.
+\end{problem}
+\begin{solution}
+  Since the unit ball of $C\left( \mathbb{S}^d \right)^{\ast}$ is compact in the weak* topology, and $ C\left( \mathbb{S}^d \right) $ is separable, so is $ C\left( \mathbb{S}^d \right)^{\ast} $, whence the sequence $\left( L_n \right)_{n}$ admits a subsequence $\left( L_{n_k} \right)_{k}\to L\in \ball\left( C\left( \mathbb{S}^d \right)^{\ast} \right)$.
+
+  We notice then that if $g\geq 0$, we have that
+  \begin{align*}
+    L_{n_k}\left( g \right) &\geq 0
+  \end{align*}
+  for all $k$, so that $L(g) = \lim_{k}L_{n_k}(g)\geq 0$. Thus, $L$ is a positive linear form. Moreover, since $L_{n_k}\left( 1 \right) = 1$ for all $k$, it follows that $L(1) = 1$. Since $L(1) = \widetilde{\nu}\left( \mathbb{S}^d \right)$, it follows that $ \widetilde{\nu}\left( \mathbb{S}^d \right) = 1 $.
+\end{solution}
+\begin{problem}[I.6]
+  Let $\nu = \widetilde{\nu}|_{ \mathbb{S}^d\setminus \set{e_{d+1}} }$ be the restriction of $ \widetilde{\nu} $ to $ \mathbb{S}^d\setminus \set{e_{d+1}} $. We will let $\mu = \sigma_{\ast}\nu$. Our goal is to show that $\mu$ is a probability measure and that $\mu_{n_k}$ converges weakly to $\mu$. Show that
+  \begin{align*}
+    L\left( \widetilde{\phi_{\ell}\circ\sigma} \right) &= \lim_{k\to\infty} \int_{ \R^d }^{} \phi_{\ell}\:d\mu_{n_k},
+  \end{align*}
+  where the tilde means extension by zero, as in the proof of Bochner's theorem from the lecture. Using the dominated convergence theorem for integration with respect to $ \widetilde{\nu} $, sho that
+  \begin{align*}
+    \lim_{\ell\to\infty} L\left( \widetilde{\phi_{\ell}\circ\sigma} \right) &= \widetilde{\nu}\left( \mathbb{S}^d\setminus \set{e_{d+1}} \right).
+  \end{align*}
+\end{problem}
+\begin{solution}
+  We observe that for all $k$, we have
+  \begin{align*}
+    \tau_{\ast}\mu_{n_k}\left( \set{e_{d+1}} \right) &= \mu_{n_k}\left( \tau^{-1}\left( \set{e_{d+1}} \right) \right)\\
+                                                     &= \mu_{n_k}\left( \emptyset \right)\\
+                                                     &= 0,
+  \end{align*}
+  where we use the fact that $e_{d+1}$ is by definition not in the range of $\tau$. So, using the abstract change of variables and the fact that $\tau^{-1} = \sigma$ on $ \mathbb{S}^{d}\setminus \set{e_{d+1}} $, we get
+  \begin{align*}
+    L\left( \widetilde{\phi_{\ell}\circ\sigma} \right) &= \int_{ \mathbb{S}^d }^{} \widetilde{\phi_{\ell}\circ\sigma}\:d\widetilde{\nu}\\
+                                                       &= \lim_{k\to\infty} \int_{ \mathbb{S}^{d} }^{} \widetilde{\phi_{\ell}\circ\sigma}\:d\left( \tau_{\ast}\mu_{n_k} \right)\\
+                                                       &= \lim_{k\to\infty} \int_{ \mathbb{S}^d\setminus \set{e_{d+1}} }^{} \phi_{\ell}\circ\sigma\:d\left( \tau_{\ast}\mu_{n_k} \right)\\
+                                                       &= \lim_{k\to\infty}\int_{ \R^d }^{} \phi_{\ell}\:d\mu_{n_k}.
+  \end{align*}
+  Since $ \widetilde{\nu} $ is a probability measure and $ \phi_{\ell} $, hence $ \widetilde{\phi_{\ell}\circ \sigma} $, is bounded, it follows by dominated convergence that
+  \begin{align*}
+    \lim_{\ell\to\infty} L\left( \widetilde{\phi_{\ell}\circ\sigma} \right) &= \lim_{\ell\to\infty} \int_{ \mathbb{S}^d }^{} \widetilde{\phi_{\ell}\circ\sigma}\:d \widetilde{\nu}\\
+                                            &= \int_{ \mathbb{S}^d }^{} \lim_{\ell\to\infty} \widetilde{\phi_{\ell}\circ\sigma}\:d\widetilde{\nu}\\
+                                            &= \int_{ \mathbb{S}^d }^{} 1_{ \mathbb{S}^d\setminus \set{e_{d+1}} }\:d\nu\\
+                                            &= \widetilde{\nu}\left( \mathbb{S}^d\setminus \set{e_{d+1}} \right).
+  \end{align*}
+\end{solution}
+\begin{problem}[I.7]
+  Let $\ve > 0$ and use the tightness hypothesis to produce $N\in \Z_{ > 0 }$ such that the compact subset $K = \left[ -N,N \right]^{d}$ satisfies $\mu_n\left( K \right)\geq 1-\ve$ for all $n\in \N$. Show that for all $\ell \geq N$, one has
+  \begin{align*}
+    1-\ve \leq \lim_{k\to\infty} \int_{\R^d}^{} \phi_{\ell}\:d\mu_{n_k} \leq 1.
+  \end{align*}
+  Deduce that $ \widetilde{\nu}\left( \set{e_{d+1}} \right) = 0 $.
+\end{problem}
+\begin{solution}
+  We immediately observe that, since $0\leq \phi_{\ell}\leq 1$, it follows that
+  \begin{align*}
+    \int_{\R^d}^{} \phi_{\ell}\:d\mu_{n_k} &\leq 1
+  \end{align*}
+  for all $k$. Meanwhile, since $\phi_{\ell}\geq 1_{\left[ -\ell,\ell \right]^{d}}$, we see that whenever $\ell\geq N$, we have that
+  \begin{align*}
+    \int_{\R^d}^{} \phi_{\ell}\:d\mu_{n_k} &\geq \int_{\R^d}^{} 1_{\left[ -\ell,\ell \right]^{d}}\:d\mu_{n_k}\\
+                                           &= \mu\left( \left[ -\ell,\ell \right]^{d} \right)\\
+                                           &\geq 1-\ve.
+  \end{align*}
+  So, we obtain these desired inequalities by letting $k\to\infty$.
+
+  Now, we observe that, since $\widetilde{\phi_{\ell}\circ\sigma}$ is an increasing sequence bounded above by $1_{ \mathbb{S}^d\setminus \set{e_{d+1}} }$, there is some sufficiently large $N$ such that whenever $\ell,k\geq N$, we have
+  \begin{align*}
+    1 &\geq \nu\left( \mathbb{S}^d\setminus \set{e_{d+1}} \right)\\
+      &\geq \int_{ \mathbb{S}^{d} }^{} \widetilde{\phi_{\ell}\circ\sigma}\:d\widetilde{\nu}\\
+      &\geq \int_{\R^d}^{} \phi_{\ell}\:d\mu_{n_k}\\
+      &\geq 1-\ve
+  \end{align*}
+  by tightness and the convergence identity of $L\left( \widetilde{\phi_{\ell}\circ\sigma} \right)$ established in I.6. So, since $\ve$ is arbitrary, it follows that $\nu\left( \mathbb{S}^d\setminus \set{e_{d+1}} \right) = 1$, meaning that $\nu$ is a probability measure on $ \mathbb{S}^d\setminus \set{e_{d+1}}\cong \R^d $.
+\end{solution}
+\begin{problem}[I.8]
+  Let $f\in C^b\left( \R^d \right)$. Show that for all $\ell\geq 1$, one has
+  \begin{align*}
+    \lim_{k\to\infty} \int_{\R^d}^{} f\phi_{\ell}\:d\mu_{n_k} &= \int_{\R^d}^{} f\phi_{\ell}\:d\mu.
+  \end{align*}
+\end{problem}
+\begin{solution}
+  Since $f\phi_{\ell}\in C_0\left( \R^d \right)$, we have that
+  \begin{align*}
+    L\left( \widetilde{f\phi_{\ell}\circ\sigma} \right) &= \int_{ \mathbb{S}^d }^{} \widetilde{f\phi_{\ell}\circ\sigma}\:d\widetilde{\nu}\\
+                                                        &= \int_{ \mathbb{S}^d\setminus \set{e_{d+1}} }^{} f\phi_{\ell}\circ\sigma\\:d\nu\\
+                                                        &= \int_{\R^d}^{} f\phi_{\ell}\:d\mu\\
+                                                        &= \lim_{k\to\infty}\int_{ \mathbb{S}^d \setminus \set{e_{d+1}}}^{} f\phi_{\ell}\circ\sigma\:d\left( \tau_{\ast}\mu_{n_k} \right)\\
+                                                        &= \lim_{k\to\infty} \int_{\R^d}^{} f\phi_{\ell}\:d\sigma_{\ast}\tau_{\ast}\mu_{n_k}\\
+                                                        &= \lim_{k\to\infty}\int_{\R^d}^{} f\phi_{\ell}\:d\mu_{n_k}.
+  \end{align*}
+\end{solution}
+\begin{problem}[I.9]
+  For any $f\in C^b\left( \R \right)$, show that
+  \begin{align*}
+    \lim_{k\to\infty} \int_{\R^d}^{} f\:d\mu_{n_k} &= \int_{\R^d}^{} f\:d\mu.
+  \end{align*}
+\end{problem}
+\begin{solution}
+  Let $K = \left[ -N,N \right]^{d}$ be such that $\mu_{n}\left( K \right)\geq 1-\ve$ for all $n\in \N$. Then, we observe that
+  \begin{align*}
+    \int_{}^{} f1_{K}\:d\mu_{n_k} &\geq \left( 1-\ve\norm{f} \right) \int_{}^{} f\:d\mu_{n_k}.
+  \end{align*}
+  So, if $\ell\geq N$, then
+  \begin{align*}
+    \int_{}^{} f\phi_{\ell}\:d\mu_{n_k} &\geq \int_{}^{} f1_K\:d\mu_{n_k}\\
+                                        &\geq \left( 1-\ve\norm{f} \right) \int_{}^{} f\:d\mu_{n_k},
+  \end{align*}
+  where $\norm{f} = \sup_{x\in \R^d}\left\vert f(x) \right\vert$. Taking limits in $k$ and then in $\ell$, we obtain that
+  \begin{align*}
+    \int_{}^{} f\:d\mu &= \lim_{\ell\to\infty} \int_{}^{} f\phi_{\ell}\:d\mu,
+  \end{align*}
+  and
+  \begin{align*}
+    \int_{}^{} f\phi_{\ell}\:d\mu &= \lim_{k\to\infty} \int_{}^{} f\phi_{\ell}\:d\mu_{n_k}\\
+                                  &\geq \left( 1-\ve\norm{f} \right) \lim_{k\to\infty}\int_{}^{} f\:d\mu_{n_k}.
+  \end{align*}
+  So, since $\ve$ is arbitrary, it follows that
+  \begin{align*}
+    \int_{}^{} f\:d\mu &\geq \lim_{k\to\infty} \int_{}^{} f\:d\mu_{n_k}.
+  \end{align*}
+  Conversely, we have that
+  \begin{align*}
+    \int_{}^{} f\phi_{\ell}\:d\mu &= \lim_{k\to\infty} \int_{}^{} f\phi_{\ell}\:d\mu_{n_k}\\
+                                  &\leq \lim_{k\to\infty}\int_{}^{} f\:d\mu_{n_k},
+  \end{align*}
+  so taking limits in $\ell$ (and using dominated convergence), we have that
+  \begin{align*}
+    \int_{}^{} f\:d\mu &\leq \lim_{k\to\infty}\int_{}^{} f\:d\mu_{n_k}.
+  \end{align*}
+\end{solution}
+\begin{problem}[I.10]
+  Let $\left( \mu_n \right)_{n}$ be a sequence in $\prob\left( \R^d \right)$. Suppose $\set{\mu_n : \in \N}$ is tight. Show that $\mu_n\xrightarrow{w} \mu\in \prob\left( \R^d \right)$ if and only if the set of weak limit points of $\set{\mu_n : n\in \N}$ is $\set{\mu}$.
+\end{problem}
+\begin{solution}
+  Suppose $\left( \mu_n \right)_{n}\xrightarrow{w}\mu$. Then, for all subsequences $\left( n_k \right)_{k}$ and all $f\in C^b\left( \R \right)$, we have that
+  \begin{align*}
+    \int_{}^{} f\:d\mu &= \lim_{n\to\infty} \int_{}^{} f\:d\mu_{n}\\
+                       &= \lim_{k\to\infty}\int_{}^{} f\:d\mu_{n_k}.
+  \end{align*}
+  Conversely, suppose that $\mu$ is the only weak limit point of $\set{\mu_n : n\in \N}$. Suppose $\left( \mu_{n_k} \right)_{k}$ is a subsequence. Then, by Prokhorov's theorem, there is a subsequence of $\left( \mu_{n_k} \right)_{k}$, which we will denote by $\left( \mu_{n_k(j)} \right)_{j}$, such that $\left( \mu_{n_k(j)} \right)_{j}\xrightarrow{w} \nu\in \prob\left( \R^d \right)$.
+
+  Since $\left( \mu_{n_k(j)} \right)_{j}$ is a subsequence of $\left( \mu_n \right)_{n}$, and $\left( \mu_n \right)_{n}$ has only $\mu$ as a limit point, it follows that $\nu = \mu$. Since all subsequences of $\left( \mu_n \right)_n$ have a subsequence that converge to $\mu$, it follows that $\left( \mu_n \right)_{n}\xrightarrow{w} \mu$.
+\end{solution}
+\section{Problem II}%
+\begin{problem}[II.1]
+  Let $\mu\in \prob\left( \R^d \right)$. Justifying Fubini's Theorem quickly, show that for all $\ell\in \Z_{> 0}$, one has
+  \begin{align*}
+    \int_{\R^d}^{} \phi_{\ell}(x)\:d\mu(x) &= \frac{1}{\left( 2\pi \right)^{d}} \int_{\R^d}^{} \hat{\phi}\left( \xi \right) \Phi_{\mu}\left( \frac{1}{\ell}\xi \right)\:d^{d}\xi.
+  \end{align*}
+\end{problem}
+\begin{solution}
+  We write
+  \begin{align*}
+    \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{\phi}\left( \xi \right) \Phi_{\mu}\left( \frac{1}{\ell}\xi \right)\:d^{d}\xi &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \int_{\R^d}^{} \hat{\phi}\left(\xi\right)e^{i \iprod{\frac{1}{\ell}\xi}{x}}\:d\mu(x)\:d^{d}\xi.
+  \end{align*}
+  Since $\left\vert e^{i \iprod{\frac{1}{\ell}\xi}{x}} \right\vert = 1$, it follows that
+  \begin{align*}
+    \int_{\R^d}^{} \int_{\R^d}^{} \left\vert \hat{\phi}(\xi) e^{i \iprod{\frac{1}{\ell}\xi}{x}} \right\vert\:d\mu(x)\:d^{d}\xi &= \int_{\R^d}^{} \left\vert \hat{\phi}\left( \xi \right) \right\vert\:d^{d}\xi\\
+                                                                                                                                                                  &< \infty,
+  \end{align*}
+  since $\hat{\phi}(\xi)$ is the Fourier transform of a Schwartz function (hence Schwartz itself). Therefore, we may swap the order of integration. Fourier inversion theorem thus yields
+  \begin{align*}
+    \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \int_{\R^d}^{} \hat{\phi}\left(\xi\right)e^{i \iprod{\frac{1}{\ell}\xi}{x}}\:d\mu(x)\:d^{d}\xi &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \int_{\R^d}^{} \hat{\phi}\left( \xi \right) e^{i \iprod{\frac{1}{\ell}\xi}{x}}\:d^{d}\xi\:d\mu(x) \\
+                       &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \int_{\R^d}^{} \hat{\phi}\left( \xi \right) e^{i \iprod{\xi}{ \frac{1}{\ell}x }}\:d^{d}\xi\:d\mu(x)\\
+                       &= \int_{\R^d}^{} \phi\left( \frac{1}{\ell}x \right)\:d\mu(x)\\
+                       &= \int_{\R^d}^{} \phi_{\ell}(x)\:d\mu(x).
+  \end{align*}
+\end{solution}
+\begin{problem}[II.2]
+  Suppose $\left( \mu_n \right)_n$ is a sequence in $\prob\left( \R^d \right)$ and $\mu\in \prob\left( \R^d \right)$ is such that $\lim_{n\to\infty} \Phi_{\mu_n}\left( \xi \right) = \Phi_{\mu}\left( \xi \right)$. Prove that for all $\ell\in \Z_{ > 0 }$, one has
+  \begin{align*}
+    \lim_{n\to\infty} \int_{\R^d}^{} \phi_{\ell}\:d\mu_n(x) &= \int_{\R^d}^{} \phi_{\ell}\left( x \right)\:d\mu(x).
+  \end{align*}
+\end{problem}
+\begin{solution}
+  Using II.1, we have
+  \begin{align*}
+    \int_{\R^d}^{} \phi_{\ell}\:d\mu_{n}(x) &= \frac{1}{\left( 2\pi \right)^{d}} \int_{\R^d}^{} \hat{\phi}\left( \xi \right) \Phi_{\mu_n}\left( \frac{1}{\ell}\xi \right)\:d^{d}\xi.
+  \end{align*}
+  Since $\Phi_{\mu_n}$ is bounded above by $1$ for each $n$ (as each is a function of positive type by Bochner's Theorem), it follows that $\left\vert \hat{\phi}\left( \xi \right)\Phi_{\mu_n}\left( \xi \right) \right\vert\leq \left\vert \hat{\phi}\left( \xi \right) \right\vert$, which is integrable. Dominated convergence then yields
+  \begin{align*}
+    \lim_{n\to\infty}\frac{1}{\left( 2\pi \right)^{d}} \int_{\R^d}^{} \hat{\phi}\left( \xi \right)\Phi_{\mu_n}\left( \frac{1}{\ell}\xi \right)\:d^{d}\xi &= \int_{\R^d}^{} \hat{\phi}\left( \xi \right) \Phi_{\mu}\left( \frac{1}{\ell}\xi \right)\:d^{d}\xi\\
+                       &= \int_{\R^d}^{} \phi_{\ell}\:d\mu(x).
+  \end{align*}
+\end{solution}
+\begin{problem}[II.3]
+  Under the hypotheses of II.2, show that $\set{\mu_n : n\in \N}$ is tight.
+\end{problem}
+\begin{solution}
+  Suppose $\ve > 0$. By an analogous method to what is used in I.2, we observe that by regularity there is some $\ell$ sufficiently large such that $\mu\left( \left[ -\ell,\ell \right]^{d} \right)\geq 1-\ve$. So,
+  \begin{align*}
+    \mu\left( \left[ -2\ell,2\ell \right]^{d} \right) &\geq \int_{}^{} \phi_{\ell}\:d\mu\\
+                                                      &\geq \mu\left( \left[ -\ell,\ell \right]^{d} \right)\\
+                                                      &\geq 1-\ve.
+  \end{align*}
+  Since
+  \begin{align*}
+    \lim_{n\to\infty}\int_{}^{} \phi_{\ell}\:d\mu_n &= \int_{}^{} \phi_{\ell}\:d\mu,
+  \end{align*}
+  it follows that there exists some $N$ sufficiently large such that for all $n\geq N$,
+  \begin{align*}
+    \int_{}^{} \phi_{\ell}\:d\mu_n &\geq 1-2\ve.
+  \end{align*}
+  Since $\mu_n\left( \left[ -2\ell,2\ell \right]^{d} \right)\geq \int_{}^{} \phi_{\ell}\:d\mu_n$, we have that $\mu_n\left( \left[ -2\ell,2\ell \right]^{d} \right)\geq 1-2\ve$. For all $k=1,\dots,N$, we may find $\ell_k$  such that $\mu_k\left( \left[ -\ell_k,\ell_k \right]^{d} \right)\geq 1-2\ve$, so if $K = \max\set{\ell,\ell_1,\dots,\ell_N}$, then $\mu_n\left( \left[ -K,K \right]^{d} \right)\geq 1-2\ve$ for all $n\in \N$, meaning that $\set{\mu_n : n\in \N}$ is tight.
+\end{solution}
+\begin{problem}[II.4]
+  With the same hypotheses again, show that for all $f\in \mathcal{S}\left( \R^d \right)$ we have that
+  \begin{align*}
+    \lim_{n\to\infty} \int_{}^{} f\:d\mu_n &= \int_{}^{} f\:d\mu.
+  \end{align*}
+\end{problem}
+\begin{solution}
+  We observe that by replacing $\phi_{\ell}(x)$ with $f(x)$ in the solution to II.1 that
+  \begin{align*}
+    \int_{\R^d}^{} f(x)\:d\mu_n(x) &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\mu_n}\left( \xi \right)\:d^{d}\xi.
+  \end{align*}
+  Since $\Phi_{\mu_n}\left( \xi \right)$ is bounded above by $1$ and $\hat{f}$ is Schwartz, we have that dominated convergence holds, meaning that
+  \begin{align*}
+    \lim_{n\to\infty} \int_{}^{} f(x)\:d\mu_n(x) &= \frac{1}{\left( 2\pi \right)^{d}}\lim_{n\to\infty} \int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\mu_n}(\xi)\:d^{d}\xi\\
+                                                 &= \frac{1}{\left( 2\pi \right)^{d}} \int_{\R^d}^{} \lim_{n\to\infty}\hat{f}\left( \xi \right)\Phi_{\mu_n}\left( \xi \right)\:d^{d}\xi\\
+                                                 &= \int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\mu}\left( \xi \right)\:d^{d}\xi\\
+                                                 &= \int_{\R^d}^{} f(x)\:d\mu(x).
+  \end{align*}
+\end{solution}
+\begin{problem}[II.5]
+  Show that the same holds for all $f\in C_c\left( \R^d \right)$.
+\end{problem}
+\begin{solution}
+  Let $\left( f_k \right)_{k}$ be a sequence of Schwartz (or compactly supported $C^{\infty}$) functions converging uniformly to $f$. Let $\ve > 0$. There exists $K$ such that for all $k\geq K$ that
+  \begin{align*}
+    \int_{}^{} \left\vert f_k-f \right\vert\:d\mu_n &\leq \norm{f_k-f}_{u}\\
+                                                    &\leq \ve,
+  \end{align*}
+  where the uniform bound doesn't depend on the $\mu_n$ (or $\mu$) since they're all probability measures. Similarly, since $f_k$ is Schwartz for each $k$, it follows that there exists $N$ such that for all $n\geq N$ that
+  \begin{align*}
+    \left\vert \int_{}^{} f_K\:d\mu_n - \int_{}^{} f_K\:d\mu \right\vert \leq \ve.
+  \end{align*}
+  Thus, for all $n\geq N$, we have that
+  \begin{align*}
+    \left\vert \int_{}^{} f\:d\mu_n - \int_{}^{} f\:d\mu \right\vert &\leq \int_{}^{} \left\vert f-f_K \right\vert\:d\mu_n + \left\vert \int_{}^{} f_K\:d\mu_n - \int_{}^{} f_K\:d\mu \right\vert + \int_{}^{} \left\vert f_K-f \right\vert\:d\mu\\
+                                                                     &\leq 3\ve.
+  \end{align*}
+\end{solution}
+\begin{problem}[II.6]
+  Show that $\mu_n\xrightarrow{w} \mu$.
+\end{problem}
+\begin{solution}
+  Suppose $f\in C^b\left( \R^d \right)$. The sequence $\left( f\phi_{\ell} \right)_{\ell}$ then converges pointwise to $f$. By tightness, we have that for sufficiently large $\ell$, we have that
+  \begin{align*}
+    \mu_n\left( \R^d\setminus \left[ -\ell,\ell \right]^{d} \right) &\leq \ve,
+  \end{align*}
+  for all $n\in \N$, and similarly for $\mu$. Let $N$ be one such sufficient $\ell$. If $N'$ is such that $\left\vert \int_{}^{} \phi_{\ell}\:d\mu_n - \int_{}^{} \phi_{\ell}\:d\mu \right\vert\leq \ve$ for all $n\geq N'$, then for all $n\geq N$, we have
+  \begin{align*}
+    \left\vert \int_{}^{} f\:d\mu_n - \int_{}^{} f\:d\mu \right\vert &\leq \int_{}^{} \left\vert f-f\phi_{\ell} \right\vert\:d\mu_n + \left\vert \int_{}^{} f\phi_{\ell}\:d\mu_n - \int_{}^{} f\phi_{\ell}\:d\mu \right\vert + \int_{}^{} \left\vert f\phi_{\ell} - f \right\vert\:d\mu\\
+                                                                     &\leq \ve\norm{f} + \norm{f} \norm{\int_{}^{} \phi_{\ell}\:d\mu_n - \int_{}^{} \phi_{\ell}\:d\mu} + \ve\norm{f}\\
+                                                                     &\leq 3\ve\norm{f}.
+  \end{align*}
+  Thus, $\left( \mu_n \right)_n\xrightarrow{w}\mu$.
+\end{solution}
+\begin{problem}[II.7]
+  Let $\left( \mu_n \right)_n$ be a sequence in $\prob\left( \R^d \right)$. Suppose that for all $\xi\in \R^d$, $\Psi\left( \xi \right) = \lim_{n\to\infty}\Phi_{\mu_n}\left( \xi \right)$ exists, and $\Psi$ is continuous at the origin. Show that there exists a unique $\mu\in \prob\left( \R^d \right)$ such that $\mu_n\xrightarrow{w}\mu$.
+\end{problem}
+\begin{solution}
+  We will show that $\Psi$ is a function of positive type. For any $z_1,\dots,z_n\in \C$ and any $\xi_1,\dots,\xi_n\in \R^d$, we have that
+  \begin{align*}
+    \sum_{i,j=1}^{n} z_i \overline{z_j} \Phi_{\mu_n}\left( \xi_i-\xi_j \right) &\geq 0,
+  \end{align*}
+  so that
+  \begin{align*}
+    \sum_{i,j=1}^{n} z_i \overline{z_j} \Psi\left( \xi_i-\xi_j \right) &\geq 0.
+  \end{align*}
+  Since $\Psi$ is continuous at $0$, it follows by Bochner's theorem that there is a unique $\mu\in \prob\left( \R^d \right)$ such that $\Psi = \Phi_{\mu}$. So, we have that for all $\xi\in \R^d$, $\lim_{n\to\infty}\Phi_{\mu_n}\left( \xi \right) = \Phi_{\mu}\left( \xi \right)$, meaning that by what we have shown in II.2--II.6, we have that $\left( \mu_n \right)_n\xrightarrow{w} \mu$.
+\end{solution}
+\begin{problem}[II.8]
+  Find an alternate proof for II.7, starting from tightness in II.3, but concluding with I.10. Namely, bypass the existence part of Bochner's theorem.
+\end{problem}
+\begin{solution}
+  Since $\set{\mu_n : n\in \N}$ is tight, there is some subsequential limit $\mu = \lim_{k}\mu_{n_k}$ in the weak topology. So, for all Schwartz functions $f$, we have by dominated convergence that
+  \begin{align*}
+    \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\mu}\left( \xi \right)\:d^{d}\xi &= \int_{}^{} f\:d\mu\\
+                   &= \lim_{k\to\infty} \int_{}^{} f\:d\mu_{n_k}
+                   &= \frac{1}{\left( 2\pi \right)^{d}}\lim_{k\to\infty} \int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\mu_{n_k}}\left( \xi \right)\:d^{d}\xi\\
+                   &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{f}\left( \xi \right)\lim_{k\to\infty}\Phi_{\mu_{n_k}}\left( \xi \right)\:d^{d}\xi\\
+                   &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{f}\left( \xi \right)\Psi\left( \xi \right)\:d^{d}\xi.
+  \end{align*}
+  Since, for any other subsequential limit $\nu = \lim_{j}\left( \mu_{n_j} \right)_{j}$, we also have that
+  \begin{align*}
+    \frac{1}{\left( 2\pi \right)^{d}} \int_{\R^d}^{} \hat{f}\left( \xi \right)\Phi_{\nu}\left( \xi \right)\:d^{d}\xi &= \frac{1}{\left( 2\pi \right)^{d}}\int_{\R^d}^{} \hat{f}\left( \xi \right)\Psi\left( \xi \right)\:d^{d}\xi,
+  \end{align*}
+  it follows that the continuous linear functionals on the Schwartz space given by 
+  \begin{align*}
+    L_1 &= \int_{\R^d}^{} \cdot \Phi_{\mu}\left( \xi \right)\:d^{d}\xi\\
+    L_2 &= \int_{\R^d}^{} \cdot \Phi_{\nu}\left( \xi \right)\:d^{d}\xi
+  \end{align*}
+  are equal. Since Schwartz space is locally convex, the linear functionals separate points, so that $\Phi_{\mu} = \Phi_{\nu}$. So, $\mu = \nu$, meaning that there there is only one subsequential limit in $\set{\mu_n : n\in \N}$, whence $\left( \mu_n \right)_n\xrightarrow{w} \mu$.
+\end{solution}
+\begin{problem}[II.9]
+  We let $d = 1$ and $\mu\in \prob\left( \R \right)$. Show that there is a probability space $\left( \Omega,\mathcal{F}, \mathbb{P} \right)$ and there are measurable maps $X_n\colon \Omega\to\ R$ such that for all $N\geq 0$, the pushforward of $ \mathbb{P} $ by $\omega\mapsto \left( X_0(\omega),\dots,X_N\left( \omega \right) \right)$ is equal to the product measure $\mu^{\otimes (N+1)}$ on $\R^{N+1}$
+\end{problem}
+\begin{solution}
+  Let $\Omega = \R^{\N}$ with the Borel $\sigma$-algebra induced by the cylinder sets. It suffices to show that the sequence of measures given by $\left( \mu^{\otimes \left( N+1 \right)} \right)_{N\geq 0}$ is coherent. For any $N\geq M$, let $\Pi_{N,M}\colon \R^N\to \R^M$ be the projection onto the first $M$ coordinates. Then, we observe that for all measurable $A\subseteq \R^M$, we have by the definition of product measure that
+  \begin{align*}
+    \left( \Pi_{N,M} \right)_{\ast}\mu^{\otimes N}\left( A \right) &= \mu^{\otimes N}\left( A\times \R^{N-M} \right)\\
+                                                                   &= \left( \int_{}^{} 1_{\R^{N-M}}\:d\mu^{\otimes \left( N-M \right)} \right)\left( \int_{}^{} 1_A\:d\mu^{\otimes M} \right)\\
+                                                                   &= \mu^{\otimes M}\left( A \right).
+  \end{align*}
+  So, there is a unique probability space $\left( \R^{\N},\mathcal{B}_{\R^{\N}}, \mathbb{P} \right)$ such that $\left( \Pi_{\infty,N} \right)_{\ast} \mathbb{P} = \mu^{\otimes N}$. We then let the maps $X_n\colon \R^{\N}\to \R$ be the corresponding projection onto the $n$th coordinate, which yields our desired result.
+\end{solution}
+\begin{problem}[II.10]
+  We now assume that $\mu$ has finite second moment. That is, $ \int_{\R}^{} x^2\:d\mu(x) < \infty $. Show that
+  \begin{align*}
+    m &= \int_{\R}^{} x\:d\mu(x)\\
+    \sigma &= \left( \int_{\R}^{} \left( x-m \right)^2\:d\mu(x) \right)^{1/2}
+  \end{align*}
+  are well-defined, and prove that
+  \begin{align*}
+    \Phi\left( \xi \right) &= 1 + im\xi + \frac{m^2 + \sigma^2}{2}\xi^2 + o\left( \xi^2 \right).
+  \end{align*}
+\end{problem}
+\begin{solution}
+  By Hölder's inequality, we have that
+  \begin{align*}
+    \int_{\R}^{} \left\vert x \right\vert\:d\mu(x) &\leq \left( \int_{\R}^{} x^2\:d\mu(x) \right)^{1/2} \left( \int_{\R}^{} 1\:d\mu \right)^{1/2}\\
+                                                   &< \infty,
+  \end{align*}
+  so that
+  \begin{align*}
+    m &= \int_{}^{} x\:d\mu(x)
+  \end{align*}
+  is well-defined. We then observe that $\left( x-m \right)^2 = x^2 - 2mx + m^2$, so that 
+  \begin{align*}
+    \sigma^2 &= \int_{\R}^{} \left( x-m \right)^2\:d\mu(x),
+  \end{align*}
+  and hence $\sigma$ is well-defined.
+
+  Write
+  \begin{align*}
+    \Phi\left( \xi \right) &= \int_{\R}^{} e^{i \xi x}\:d\mu(x).
+  \end{align*}
+  Since
+  \begin{align*}
+    \left\vert \pd{}{x}\left( e^{i \xi x} \right) \right\vert &= \left\vert i\xi e^{i \xi x} \right\vert\\
+                                                              &= \left\vert \xi \right\vert,
+  \end{align*}
+  and $g\left( \xi \right) = \left\vert \xi \right\vert$ is integrable by the assumption that $\mu$ has a finite first (absolute) moment, it follows that we have
+  \begin{align*}
+    \diff{}{\xi}\Phi\left( \xi \right) &= \int_{}^{} \pd{}{\xi}e^{i \xi x}\:d\mu(x)\\
+                                       &= \int_{}^{} ixe^{i \xi x}\:d\mu(x).
+  \end{align*}
+  Similarly, we have that
+  \begin{align*}
+    \left\vert \pd{}{x}\left( i\xi e^{i \xi x} \right) \right\vert &= \xi^2,
+  \end{align*}
+  and $g\left( \xi \right) = \xi^2$ is integrable by the assumption that $\mu$ has a finite second moment, so that
+  \begin{align*}
+    \diff{^2}{\xi^2}\Phi\left( \xi \right) &= \int_{}^{} -x^2 e^{i \xi x}\:d\mu(x).
+  \end{align*}
+  By Taylor's Theorem, we have that
+  \begin{align*}
+    \Phi\left( \xi \right) &= \Phi(0) + \Phi'(0)\xi + \frac{\Phi''(0)}{2}\xi^2.
+  \end{align*}
+  Since
+  \begin{align*}
+    \Phi'(0) &= \int_{}^{} ix\:d\mu(x)\\
+             &= im\\
+    \Phi''(0) &= \int_{}^{} -x^2\:d\mu(x)\\
+              &= - \int_{}^{} \left( x-m \right)^2 + 2m\left( x-m \right) + m^2\:d\mu(x)\\
+              &= -\left( m^2 + \sigma^2 \right),
+  \end{align*}
+  it follows that we immediately get
+  \begin{align*}
+    \Phi(\xi) &= 1 + im\xi - \frac{m^2 + \sigma^2}{2} + o\left( \xi \right).
+  \end{align*}
+\end{solution}
+\begin{problem}[II.11]
+  We let $\sigma > 0$. For $n\geq 0$, let $Y_n\colon \Omega\to \R$ be given by
+  \begin{align*}
+    Y_n\left( \omega \right) &= \sum_{k=0}^{n+1} \frac{\left( X_k-m \right)}{\sigma\sqrt{n+1}}.
+  \end{align*}
+  Let $\mu_n = \left( Y_n \right)_{\ast} \mathbb{P}$. Show that $\mu_n$ converges weakly to $\mathcal{N}\left( 0,1 \right)$ --- that is, the distribution defined by
+  \begin{align*}
+    \mu(A) &= \frac{1}{\sqrt{2\pi}} \int_{A}^{} e^{-\frac{1}{2}x^2}\:dx
+  \end{align*}
+  for all Borel subsets $A$ of $\R$.
+\end{problem}
+\begin{solution}
+  Using probability notation, we observe that by independence, we have
+  \begin{align*}
+    \Phi_{\mu_n}\left( \xi \right) &= E\left[ \exp\left( i\xi Y_n \right) \right]\\
+                                   &= E\left[ \exp\left( i\left( \frac{\xi}{\sqrt{n+1}} \right)\sum_{k=0}^{n+1}\frac{X_k-m}{\sigma} \right) \right]\\
+                                   &= \prod_{k=0}^{n+1} E\left[ \exp\left( i\frac{\xi}{\sqrt{n+1}}\frac{X_k-m}{\sigma} \right) \right]\\
+                                   &= \left( 1-\frac{1}{2}\left( \frac{\xi}{\sqrt{n+1}} \right)^2 + o\left( \left( \frac{\xi}{\sqrt{n+1}} \right)^2 \right) \right)^{n+1}.
+  \end{align*}
+  Thus, taking $n\to\infty$, we use the standard limit that $\lim_{n\to\infty}\left( 1 + \frac{a}{n} \right)^{n} = e^{a}$ to obtain that
+  \begin{align*}
+    \lim_{n\to\infty} \Phi_{\mu_n}\left( \xi \right) &= e^{- \frac{\xi^2}{2}}.
+  \end{align*}
+  Since this is the characteristic function of the distribution $\mathcal{N}\left( 0,1 \right)$, we have by the Lévy continuity theorem established in II.1--II.8 that $\left( \mu_n \right)_n\to\mu$ in the weak topology.
+\end{solution}
 \end{document}

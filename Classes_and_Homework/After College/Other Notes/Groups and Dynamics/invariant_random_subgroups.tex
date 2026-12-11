@@ -1,0 +1,144 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{Notes on Invariant Random Subgroups}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+I'm going to be reading up on invariant random subgroups mostly using the corresponding section from the paper by Abért, Glasner, and Virág, along with some scaffolding from chats with Claude. None of this is my work.
+\begin{definition}
+  Suppose $\Gamma$ is a countable group. We define
+  \begin{align*}
+    \operatorname{Sub}\left( \Gamma \right) &= \set{H\subseteq \Gamma : H\text{ is a subgroup of }\Gamma}.
+  \end{align*}
+\end{definition}
+The space $\operatorname{Sub}\left( \Gamma \right)$ is endowed with the induced product topology from $\mathcal{P}\left( \Gamma \right)\cong \set{0,1}^{\Gamma}$. In fact, it is a closed subspace of $\set{0,1}^{\Gamma}$, so $\operatorname{Sub}\left( \Gamma \right)$ is compact. The topology on $\operatorname{Sub}\left( \Gamma \right)$ is often referred to as the Chabauty topology.
+\begin{definition}
+  Suppose $S\subseteq \Gamma$ is a finite symmetric generating subset. Let $H\subseteq \Gamma$ be a subgroup. The \textit{Schreier graph} $\operatorname{Sch}\left( \Gamma/H,S \right)$ is the rooted graph defined by
+  \begin{itemize}
+    \item the vertex set as the right coset space $\Gamma/H\coloneq \set{Hg : g\in \Gamma}$;
+    \item edges $\set{(Hg,Hgs) : Hg\in \Gamma/H,s\in S }$ labeled by $s$;
+    \item and root given by the trivial coset $H$.
+  \end{itemize}
+\end{definition}
+\begin{remark}
+  When $H = \set{e}$, then the Schreier graph is actually the Cayley graph $\operatorname{Cay}\left( \Gamma,S \right)$. The projection map $g\mapsto Hg$ extends to a covering map (of CW complexes) $\operatorname{Cay}\left( \Gamma,S \right)\to \operatorname{Sch}\left( \Gamma/H,S \right)$.
+\end{remark}
+\begin{proposition}
+  Let $S$ be a finite symmetric generating set for $\Gamma$. Suppose $B_n$ denotes the ball of radius $n$ centered at the identity in $\operatorname{Cay}\left( \Gamma,S \right)$, and $b_n(H)$ denotes the ball of radius $n$ centered at the coset $H = \left[ e \right]$ in the Schreier graph $\operatorname{Sch}\left( \Gamma/H,S \right)$. Then,
+  \begin{enumerate}[(i)]
+    \item membership in $b_k(H)$ is determined by $H\cap B_{2k+1}$;
+    \item membership in $H\cap B_{2k}$ is determined by $b_k(H)$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}\hfill
+  \begin{enumerate}[(i)]
+    \item We note that elements $w,w'\in \operatorname{Cay}\left( \Gamma,S \right)$ are mapped to the same vertex in $\operatorname{Sch}\left( \Gamma/H,S \right)$ if and only if $Hw = Hw'$, or that $w'w^{-1}\in H$. Moreover, there is an edge between $\left[ w \right]$ and $\left[ w' \right]$ if and only if $Hws = Hw'$, or $wsw^{'-1}\in H$.
+
+      In particular, we observe that elements of $H\cap B_{2k+1}$ determine both the vertices and the edges of $b_k(H)$ and the vertices of $b_k(H)$ determine the elements of $H\cap B_{2k+1}$.
+    \item If $w = s_1\cdots s_n$ is a word, then it corresponds to a walk from $H$ to $Hs_1\cdots s_n$. The walk returns to $H$ if and only if $w\in H$.
+
+      If $n\leq 2k$, then the distance at time $t$ is at most $\min\left( t,n-t \right)$ from the root. If the walk returns, this means that the walk stays inside $b_k(H)$. Else, if the walk doesn't return, either it ends at a different point in the ball or it exits the ball at some point along its path. Either way, $b_k(H)$ determines membership in $H\cap B_{2k}$.
+  \end{enumerate}
+\end{proof}
+Suppose $\Gamma$ has finite symmetric generating set $S$. We let
+\begin{align*}
+  \operatorname{SC}\left( \Gamma,S \right) &= \set{\operatorname{Sch}\left( \Gamma/H,S \right) : H\leq\Gamma}
+\end{align*}
+be the set of all connected Schreier graphs of $\Gamma$ with respect to $S$. Given graphs $G_1,G_2\in \operatorname{SC}\left( \Gamma,S \right)$, we may define a distance metric by saying $d\left( G_1,G_2 \right) = 1/k$, where $k$ is the largest number such that the $k$-balls about the root of $G_1$ and $G_2$ respectively are isomorphic as rooted $S$-labeled graphs. That this is a metric emerges from the fact that if all $k$-balls of graphs $G_1 = \operatorname{Sch}\left( \Gamma/H_1,S \right)$ and $G_2 = \operatorname{Sch}\left( \Gamma/H_2,S \right)$ agree, then $H_1\cap B_{2k}$ and $H_2\cap B_{2k}$ agree for all $k$, whence $H_1 = H_2$.
+
+We observe that the root $v_G$ of $G\in \operatorname{SC}\left( \Gamma,S \right)$ has degree at most $\left\vert S \right\vert$, so there are only finitely many rooted $S$-labeled graphs of radius $k$. In particular, the space $\left( \operatorname{SC}\left( \Gamma,S \right),d \right)$ is totally bounded. The space is also complete since each $k$-ball eventually stabilizes in a given $d$-Cauchy sequence. By the earlier proposition, this corresponds to the subgraphs $H_n\cap B_{2k}$ in $\operatorname{Cay}\left( G,S \right)$ stabilizing, whence their union is a subgroup.
+
+The group $\Gamma$ acts on $\operatorname{SC}\left( \Gamma,S \right)$ on the right by taking $\operatorname{Sch}\left( \Gamma/H,S \right).g = \operatorname{Sch}\left( \Gamma/H^{g},S \right)$, where $H^{g} = g^{-1}Hg$. This is equivalent to changing the root of the coset graph $\operatorname{Sch}\left( \Gamma/H,S \right)$ from $H$ to $Hg$.
+\begin{proposition}
+  The map $H\xmapsto{\Phi} \operatorname{Sch}\left( \Gamma/H,S \right)$ is a $\Gamma$-equivariant homeomorphism between $\operatorname{Sub}\left( \Gamma \right)$ and $\operatorname{SC}\left( \Gamma,S \right)$.
+\end{proposition}
+\begin{proof}
+  We observe that neighborhood bases at $H\in \operatorname{Sub}\left( \Gamma \right)$ and $G\in \operatorname{SC}\left( \Gamma,S \right)$ are given by
+  \begin{align*}
+    U_n\left( H \right) &= \set{K\in \operatorname{Sub}\left( \Gamma \right) : K\cap B_n = H\cap B_n}\\
+    V_k\left( G \right) &= \set{G' : \text{the $k$-balls about $G$ and $G'$ are isomorphic as rooted $S$-labeled graphs}}.
+  \end{align*}
+  From our work above, we know that membership in $b_k\left( H \right) = V_k\left( \operatorname{Sch}\left( \Gamma/H,S \right) \right)$ is determined by membership in $H\cap B_{2k+1} = U_{2k+1}\left( H \right)$. So, the map $\Phi$ is continuous.
+
+  That the map $\Phi$ is bijective emerges from the fact that 
+  \begin{itemize}
+    \item $\operatorname{SC}\left( \Gamma,S \right)$ is determined by $\operatorname{Sub}\left( \Gamma \right)$;
+    \item $H\leq \Gamma$ is the set of $S$-labeled walks on $\operatorname{Sch}\left( \Gamma/H,S \right)$ that return to the root, which are preserved under isomorphisms of $S$-labeled graphs.
+  \end{itemize}
+  Thus, $\Phi$ is a continuous bijection from a compact space to a Hausdorff space, hence it is a homeomorphism. The action of $\Gamma$ on $\operatorname{Sub}\left( \Gamma \right)$ is given by conjugation, so we immediately obtain that $\Phi$ is equivariant.
+\end{proof}
+\begin{definition}
+  An \textit{invariant random subgroup}, or IRS, of $\Gamma$ is a random subgroup with distribution given by a $\Gamma$-invariant Borel probability measure on $\operatorname{Sub}\left( \Gamma \right)$, where $\Gamma$ acts on $\operatorname{Sub}\left( \Gamma \right)$ by conjugation.
+
+  We may also refer to the particular $\Gamma$-invariant measure itself as an invariant random subgroup.
+\end{definition}
+\begin{proposition}
+  Suppose $\Gamma\curvearrowright \left( X,\mu \right)$ acts by probability measure-preserving transformations on the standard probability space $\left( X,\mu \right)$. Suppose $H$ is a stabilizer of a $\mu$-random point in $X$. Then, $H$ is an invariant random subgroup.
+\end{proposition}
+\begin{proof}
+  If $g\in \Gamma$ is fixed, then we notice that
+  \begin{align*}
+    H^{g} &= \operatorname{stab}_{\Gamma}\left( x.g \right)
+  \end{align*}
+  for $x$ a $\mu$-random element of $X$. Since $g$ preserves $\mu$, it follows that $x.g$ is also $\mu$-random, so $H$ and $H^{g}$ have the same distribution.
+\end{proof}
+\begin{proposition}
+  Suppose $H$ is an invariant random subgroup of the finitely generated group $\Gamma$. Then, there exists a measure-preserving action of $\Gamma$ on a standard probability space $\left( X,\mu \right)$ such that $H$ is the stabilizer of a $\mu$-random point of $X$ in $\Gamma$.
+\end{proposition}
+\begin{proof}
+  Let $S$ be a finite generating set for $\Gamma$. Define
+  \begin{align*}
+    X &= \set{\left( G,f \right) : G\in \operatorname{SC}\left( \Gamma,S \right),f\in [0,1]^{V(G)}}
+  \end{align*}
+  to be the set of Schreier graphs of $\Gamma$ with vertices labeled by elements of $[0,1]$. Equivalently, we may consider
+  \begin{align*}
+    X' &= \set{\left( H,f \right) : H\in \operatorname{Sub}\left( \Gamma \right),f\in [0,1]^{H\backslash\Gamma}},
+  \end{align*}
+  which is the set of all subgroups and $[0,1]$-valued functions on $\Gamma$ that are constant on right cosets. Endow $X$ with the product topology. The group $\Gamma$ acts by moving the root (retaining the labels on the original vertices).
+
+  Take a random subgroup $H$, and let $G = \operatorname{Sch}\left( \Gamma/H , S\right)$ be the Schreier graph of this random $H$. Label $G$ by i.i.d. uniformly random elements in $[0,1]$ chosen according to the Lebesgue measure. We obtain a probability measure $\mu$ on $X$ that is invariant under $\Gamma$.
+
+  Suppose $B$ is drawn $\mu$-randomly from $X$. Then, since the labels for the vertices of $B$ are chosen uniformly at random from $[0,1]$, the vertices are almost surely labeled differently.
+
+  So, an element $g\in \Gamma$ stabilizes $B$ if and only if moving the root along a word in $S$ representing $g$ gives an isomorphism of rooted, edge-labeled, and vertex-labeled graphs. The stabilization of vertex labels thus yields that $g$ must fix the root $H$, so $g\in H$, while $H$ necessarily stabilizes $G$ since $G = \operatorname{Sch}\left( \Gamma/H,S \right)$ is the coset graph for $H$.
+\end{proof}
+Convergence in the space of invariant random subgroups is weak* convergence in $\Prob_{\Gamma}\left( \operatorname{Sub}\left( \Gamma \right) \right)$, which is the weak*-closed subspace of $\prob\left( \operatorname{Sub}\left( \Gamma \right) \right)$. When considering finite-index subgroups, it turns out that this is equivalent to Benjamini--Schramm convergence.
+
+Given a finite graph $ G $, we will let $ \widetilde{G} $ be the random rooted graph obtained by assigning the root vertex of $G$ uniformly at random.
+\begin{definition}
+  Suppose $\left( G_n \right)_n\subseteq \operatorname{SC}\left( \Gamma,S \right)$ is a sequence of finite Schreier graphs. Let $G$ be a random graph in $\operatorname{SC}\left( \Gamma,S \right)$. We say $\left( G_n \right)_n$ converges Benjamini--Schramm to $G$ if $ \widetilde{G}_n $ converges weak* to $G$.
+\end{definition}
+\begin{remark}
+  In the original paper, Abért--Glasner--Virag use the notion of weak convergence of probability measures, but this is equal to weak* convergence since both $\operatorname{Sub}\left( \Gamma \right)$ and $\operatorname{SC}\left( \Gamma,S \right)$ are compact metrizable spaces.
+\end{remark}
+For infinite graphs, we may describe Benjamini--Schramm convergence more descriptively as follows. Suppose $G$ is a random rooted graph, $\alpha$ is a finite rooted graph, and $R > 0$. We will let $P\left( G,R,\alpha \right)$ be the probability that the $R$-ball about the root of $G$ is isomorphic to $\alpha$ (as rooted graphs). We see that $\operatorname{SC}\left( \Gamma,S \right)$ is generated by the clopen subsets
+\begin{align*}
+  U\left( R,\alpha \right) &\coloneq \set{G\in \operatorname{SC}\left( \Gamma,S \right) : \text{ the $R$-ball of $G$ about its root is equal to $\alpha$}}.
+\end{align*}
+It follows that $\left( G_n \right)_n$ converges Benjamini--Schramm to $G$ if and only if
+\begin{align*}
+  \lim_{n\to\infty} P\left( G_n,R,\alpha \right) &= P\left( G,R,\alpha \right)
+\end{align*}
+for all $R$ and $\alpha$.
+\nocite{abert_glasner_virag}
+\printbibliography
+\end{document}
