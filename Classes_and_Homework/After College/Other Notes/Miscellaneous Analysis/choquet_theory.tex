@@ -1,0 +1,61 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+\section{An Alternative Perspective on the Krein--Milman Theorem}%
+\begin{definition}
+  Suppose $X$ is a nonempty compact subset of a locally convex space $E$, and $\mu$ is a probability measure on $X$. A point $x\in E$ is said to be \textit{represented} by $\mu$ if
+  \begin{align*}
+    f(x) &= \int_{X}^{} f\:d\mu
+  \end{align*}
+  for all $f\in E^{\ast}$. In this scenario, we say that $x$ is the barycenter of $\mu$. We may write $x = \int_{X}^{} z \:d\mu(z)$.
+\end{definition}
+For any compact convex subset $K$ of a locally convex space, we know that
+\begin{align*}
+  K &= \overline{\conv}\left( \operatorname{ext}\left( K \right) \right),
+\end{align*}
+by the Krein--Milman theorem. In particular, this means that we may view any element of $K$ as a closure point of a convex combination of the extreme points.
+
+Recall that if $Y$ is a compact Hausdorff space, and $C(Y)$ is the $C^{\ast}$-algebra of continuous functions on $Y$, then the state space $X$ of $C(Y)$, corresponding to $\prob\left( Y \right)$, is a compact convex subset of $C\left( Y \right)^{\ast}\cong M(Y)$ equipped with the weak* topology. That is, given a state $L$, there is a unique probability measure $\mu$ on $Y$ such that
+\begin{align*}
+  L(f) &= \int_{Y}^{} f\:d\mu.
+\end{align*}
+Since the extreme points of $\prob\left( Y \right)$ are the Dirac masses at point in $Y$, we may view $\mu$ as a probability measure that is supported on the extreme points of $X$.
+
+Recall that a function $\phi$ on a vector space is called affine if $\phi\left( \lambda x + \left( 1-\lambda \right)y \right) = \lambda\phi(x) + \left( 1-\lambda \right)\phi(y)$ for all real $\lambda$ and all $x,y$.
+\begin{proposition}
+  Suppose $Y$ is a compact subset of a locally convex space $E$, and $X = \overline{\conv}\left( Y \right)$ is compact. If $\mu$ is a probability measure on $Y$, then there exists a unique point $x\in X$ such that $x = \int_{X}^{} z\:d\mu(z)$. The function $\mu\mapsto \int_{}^{} z\:d\mu(z)$ is an weak*-continuous affine map from $C\left( Y \right)^{\ast} \to X$. 
+\end{proposition}
+\begin{proof}
+  Our goal is to show that $X$ contains a point $x$ such that $ \int_{X}^{} f\:d\mu = f(x) $ for all $f\in E^{\ast}$. Let $H_f = \set{y : f(y) = \mu(f)}$, where we will write $\mu(f) = \int_{X}^{} f\:d\mu$. The family of $H_f$ are closed hyperplanes, so we want to show that $X\cap \bigcap\set{H_f : f\in E^{\ast}}$ is nonempty. Since $X$ is compact, this is equivalent to showing it for any finite collection $f_1,\dots,f_n\in E^{\ast}$.
+
+  Let $T\colon E\to \R^n$ be given by $Ty = \left( f_1(y),\dots,f_n(y) \right)$. Then, $T$ is linear and continuous, so $TX$ is compact and convex. It suffices to show that $p = \left( \mu\left( f_1 \right),\dots,\mu\left( f_n \right) \right)$ is an element of $TX$. If not, there is some linear functional such that $p$ and $TX$ are strictly separated. Let $a = \left( a_1,\dots,a_n \right)$ represent this linear functional. Then, $\left\langle a,p \right\rangle > \sup\set{ \left\langle a,Ty \right\rangle : y\in X }$.
+
+  Define $g\in E^{\ast}$ by taking $g = \sum_{i=1}^{n}a_if_i$. Then, $ \int_{Y}^{} g\:d\mu > \sup g(X) $. Yet, since $Y\subseteq X$, and $\mu(Y) = 1$, this is impossible.
+
+  Now, suppose $\left( \mu_{i} \right)_i$ is a net of probability measures converging weak* to the probability measure $\mu$, and set $x_i = \int_{}^{} z\:d\mu_i(z)$ and $x = \int_{}^{} z\:d\mu(z)$ as their respective barycenters. Since $X$ is compact, it suffices to show that every convergent subnet $x_j$ of $x_i$ converges to $x$. If $x_{j}\to y$, then since $\mu_j\to \mu$ weak*, it follows that $f\left( x_j \right) = \mu_j\left( f \right) \to \mu(f) = f(x)$ for all $f\in E^{\ast}$. Since $E^{\ast}$ separates the points of $X$, it follows that $y = x$.
+\end{proof}
+\nocite{lectures_on_choquet_theory}
+\printbibliography
+\end{document}

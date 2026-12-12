@@ -44,9 +44,13 @@ permalink: "/useful_resources.html"
 - [Keith Conrad's Notes](https://kconrad.math.uconn.edu/blurbs/)
 - [AMS Open Math Notes](https://www.ams.org/open-math-notes)
 - [Jesse Peterson's Notes](https://math.vanderbilt.edu/peters10/notes.html)
-- Algebra:
-  - [Conjugation and the Sylow Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/conjugation_and_sylow_theorems.pdf)
-  - [Algebraic Geometry](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Algebraic Geometry/algebraic_geometry.pdf) (partial work-through)
+- Groups and Dynamics:
+  - [Gromov's Theorem on Groups of Polynomial Growth](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gromovs_theorem.pdf)
+  - [Measure-Preserving Actions and Ergodicity](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/ergodic_group_actions.pdf) (Incomplete)
+  - [Sofic Groups](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/sofic_groups.pdf) (Incomplete)
+  - [Amenable Equivalence Relations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/amenable_equivalence_relations.pdf) (Incomplete)
+  - [Varopoulos's Theorem on Growth Rates](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/varopoulos_theorem.pdf)
+  - [Gaussian Actions](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gaussian_actions.pdf)
 - Von Neumann Algebras (all various levels of incomplete):
   - [Structure of von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_structure.pdf)
   - [Projections in von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_projections.pdf)
@@ -66,12 +70,6 @@ permalink: "/useful_resources.html"
   - [States and Representations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/states_and_representations.pdf)
   - [Fixed-Point Theorems](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/fixed_point_theorems.pdf)
   - [Generalized Limits](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Operator%20Algebras%20and%20Functional%20Analysis/Other%20Notes/banach_limits.pdf)
-- Groups and Dynamics:
-  - [Gromov's Theorem on Groups of Polynomial Growth](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gromovs_theorem.pdf)
-  - [Measure-Preserving Actions and Ergodicity](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/ergodic_group_actions.pdf) (Incomplete)
-  - [Sofic Groups](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/sofic_groups.pdf) (Incomplete)
-  - [Amenable Equivalence Relations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/amenable_equivalence_relations.pdf) (Incomplete)
-  - [Varopoulos's Theorem on Growth Rates](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/varopoulos_theorem.pdf)
 - Miscellaneous Analysis Notes:
   - [Functional Analysis Exercises](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Operator%20Algebras%20and%20Functional%20Analysis/conway_analysis_exercises.pdf)
   - [Folland Exercise Workthrough](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Summer Reading/folland_solutions.pdf)
@@ -80,7 +78,9 @@ permalink: "/useful_resources.html"
 - Topology:
   - [Urysohn's Lemma](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/urysohns_lemma.pdf)
   - [Compactness in Topological Spaces](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/compactness.pdf)
-
+- Algebra:
+  - [Conjugation and the Sylow Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/conjugation_and_sylow_theorems.pdf)
+  - [Algebraic Geometry](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Algebraic Geometry/algebraic_geometry.pdf) (partial work-through)
 ## Notes on Undergraduate Topics
 - [Real Analysis II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Real II/real_2_notes.pdf)
 - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 310/real_analysis_notes.pdf)
