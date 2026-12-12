@@ -38,7 +38,7 @@ permalink: "/useful_resources.html"
   - [Algebra](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Qualifier Prep/algebra_prep.pdf)
 - Oral Exam Prep:
     - [Functional Analysis](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Oral Exam Prep/functional_analysis.pdf)
-    - [Geometric Group Theory](https://ai-bearing.github.io/Classes_and_Homework/After College/ Other Notes/geometric_group_theory.pdf)
+    - [Geometric Group Theory](https://ai-bearing.github.io/Classes_and_Homework/After College/ Other Notes/Oral Exam Prep/geometric_group_theory.pdf)
 - [Amenability in Discrete Groups](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Honors%20Thesis/Amenability%20Text/amenability.pdf)
 - [Terence Tao's Notes](https://terrytao.wordpress.com/)
 - [Keith Conrad's Notes](https://kconrad.math.uconn.edu/blurbs/)
