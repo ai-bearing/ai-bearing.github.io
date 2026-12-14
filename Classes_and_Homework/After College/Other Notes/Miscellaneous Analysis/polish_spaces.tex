@@ -16,7 +16,7 @@
 
 \fancyhf{}
 \fancyhead[R]{Avinash Iyer}
-\fancyhead[L]{Polish Spaces}
+\fancyhead[L]{Polish and Borel Spaces}
 \fancyfoot[C]{\thepage}
 
 \setcounter{secnumdepth}{0}
@@ -34,7 +34,7 @@ If $s\in A^{n}$, then $s|_{m}\coloneq \left( s_0,\dots,s_{m-1} \right)$ when $m\
 \begin{align*}
   A^{ < \N } &= \bigcup_{n\in \N} A^{n}
 \end{align*}
-is the set of all finite sequences in $A$. Concatenating $\left( s_i \right)_{i < n}$ and $\left( t_j \right)_{j < m}$ is given by $s\frown t = \left( s_0,\dots,s_{n-1},t_0,\dots,t_{m-1} \right)$. We will write $s\frown a$ for $s\frown \left( a \right)$, where $a\in A$ is a single element.
+is the set of all finite sequences in $A$. Concatenating $\left( s_i \right)_{i < n}$ and $\left( t_j \right)_{j < m}$ is given by $s\lJoin t = \left( s_0,\dots,s_{n-1},t_0,\dots,t_{m-1} \right)$. We will write $s\lJoin a$ for $s\lJoin \left( a \right)$, where $a\in A$ is a single element.
 
 If $A^{\N}$ denotes the space of sequences, and $x\in A^{\N}$, then we let $x|_{n} = \left( x_0,\dots,x_{n-1} \right)$ be the restriction to the first $n$ coordinates. If $s\in A^{n}$ is any finite sequence, then $s\subseteq x$ is an initial segment if $x|_{n} = s$. 
 \begin{definition}
@@ -60,10 +60,237 @@ It follows that $s\subseteq t$ if and only $N_s\subseteq N_t$, and $s\perp t$ if
 \end{proposition}
 If $T$ is a tree on $A$, and $s\in A^{ < \N }$, we let
 \begin{align*}
-  T_{s} &= \set{t\in A^{ < \N } : s\frown t\in T}\\
+  T_{s} &= \set{t\in A^{ < \N } : s\lJoin t\in T}\\
   T_{[s]} &= \set{t\in T : t\subseteq s\text{ or }s\subseteq t}.
 \end{align*}
-So, $\left[ T_{\left[ s \right]} \right] = \left[ T \right]\cap N_s$ forms a basis for the topology of $\left[ T \right]$. We have that $T_{\left[ s \right]}$ is a subtree of $T$, but $T_s$ is not necessarily the case.
+So, $\left[ T_{\left[ s \right]} \right] = \left[ T \right]\cap N_s$ forms a basis for the topology of $\left[ T \right]$. We have that $T_{\left[ s \right]}$ is a subtree of $T$, but $T_s$ is not necessarily one.
+\begin{definition}
+  Let $S$ and $T$ be trees on $A$ and $B$ respectively. A map $\varphi\colon S\to T$ is said to be \textit{monotone} if $s\subseteq t$ implies $\varphi\left( s \right)\subseteq \varphi\left( t \right)$. We define
+  \begin{align*}
+    D\left( \varphi \right) &= \set{x\in \left[ S \right] : \lim_{n\to\infty}\varphi\left( x\vert_{n} \right) = \infty}.
+  \end{align*}
+  If $x\in D\left( \varphi \right)$, we set
+  \begin{align*}
+    \varphi^{\ast}\left( x \right) &= \bigcup_{n}\varphi\left( x|_{n} \right)
+  \end{align*}
+  in $\left[ T \right]$. The map $\varphi$ is called proper if $D\left( \varphi \right) = \left[ S \right]$.
+\end{definition}
+\begin{proposition}
+  The set $D\left( \varphi \right)$ is $G_{\delta}$ in $\left[ S \right]$, and $\varphi^{\ast}\colon D\left( \varphi \right)\to \left[ T \right]$ is continuous.
+
+  Conversely, if $f\colon G\to \left[ \varphi \right]$ is continuous for some $G_{\delta}$ subset $G\subseteq \left[ S \right]$, then there is a monotone $\varphi\colon S\to T$ such that $f = \varphi^{\ast}$.
+\end{proposition}
+\begin{proof}
+  We note that $x\in D\left( \varphi \right)$ if and only if for all $n$ there exists $m$ such that $\operatorname{length}\left( \varphi\left( x|_{m} \right) \right) \geq n$. If we set
+  \begin{align*}
+    U_n &= \set{x : \text{ there exists $m$ such that $\operatorname{length}\left( \varphi\left( x\vert_{m} \right) \right) \geq n$}},
+  \end{align*}
+  we have that $U_n$ is open, and $D\left( \varphi \right) = \bigcap_{n}U_n$ is thus $G_{\delta}$.
+
+  For the continuity of $\varphi^{\ast}$, we observe that the sets $\left[ T \right] \cap N_t = V_t$ form a basis for the topology of $\left[ T \right]$, and
+  \begin{align*}
+    \left( \varphi^{\ast} \right)^{-1}\left( V_t \right) &= \bigcup\set{N_s\cap D\left( \varphi \right) : s\in S, t\subseteq \varphi\left( s \right)}
+  \end{align*}
+  is open in $D\left( \varphi \right)$.
+
+  Given a $G_{\delta}$ subset $G\subseteq \left[ S \right]$, which we will assume is nonempty, we let $\left( U_n \right)_n$ be a decreasing sequence of open sets in $\left[ S \right]$ such that $G= \bigcap_{n}U_n$. For each $s\in S$, let $k(s)\in \N$ be the largest $k$ smaller than $\operatorname{length}\left( s \right)$ such that $N_s\cap \left[ S \right] \subseteq U_k$. Set $\varphi(s)$ to be the longest $u\in T$ with length at most $k(s)$ such that $f\left( N_s\cap G \right)\subseteq N_u$ if $N_s\cap G\neq \emptyset$. Else, set $\varphi(s) = \varphi\left( s|_{m} \right)$ where $m < \operatorname{length}\left( s \right)$ is the largest such that $N_{s|_{m}}\cap G \neq \emptyset$.
+
+  Then, we have that if $s\subseteq s'$, one sees that $k(s)\subseteq k(s')$ and $\varphi(s)\subseteq \varphi(s')$.
+
+  If $x\in G$, then $\lim_{n}k\left( x|_{n} \right) = \infty$ since $x\in U_N$ for each $N$, meaning there is some $n\geq N$ such that $N_{x|_{n}}\cap \left[ S \right]\subseteq U_N$, so that $k\left( x|_{n} \right)\geq N$. Moreover, $\lim_{n}\operatorname{length}\left( \varphi\left( x|_{n} \right) \right) = \infty$ since for each $N$, there is $n$ with $k\left( x|_{n} \right)\geq N$ with $\emptyset\neq f\left( N_{x|_{n}}\cap G \right)\subseteq N_{f(x)|_{N}}$, so $f\left( x \right)|_{n}\subseteq \varphi\left( x|_{n} \right)$. In particular, we have that $G\subseteq D\left( \varphi \right)$ and $f(x) = \varphi^{\ast}\left( x \right)$ for any $x\in G$. Finally, if $x\in D\left( \varphi \right)$, then $\lim_{n}k\left( x|_{n} \right) = \infty$, so for each $N$ there is $k\left( x|_{n} \right) \geq N$, meaning that $x\in N_{x|_{n}}\cap \left[ S \right]\subseteq U_N$, whence $x\in G$ and $G = D\left( \varphi \right)$.
+\end{proof}
+\begin{proposition}
+  Let $F\subseteq H$ be two closed nonempty subsets of $A^{\N}$. Then, $F$ is a retract of $H$.
+\end{proposition}
+\begin{proof}
+  Let $S$ and $T$ be pruned trees on $A$ with $\left[ S \right] = F$ and $\left[ T \right] = H$. We will define a monotone proper $\varphi\colon T\to S$ with $\varphi\left( s \right) = s$ for all $s\in S$. Then, $f = \varphi^{\ast}$ furnishes our desired retraction.
+
+  Define $\varphi\left( t \right)$ inducting on the length of $t$. Take $\varphi\left( \emptyset \right) = \emptyset$, and given $\varphi\left( t \right)$, define $\varphi\left( t\lJoin a \right)$ by letting $\varphi\left( t\lJoin a \right) = t\lJoin a$ if $t\lJoin a\in S$, and $\varphi\left( t\lJoin a \right) = \varphi\left( t \right)\lJoin b\in S$ for any such extension $\varphi(t)\lJoin b$, which exists since $S$ is pruned.
+\end{proof}
+\section{The Structure of Polish Spaces}%
+\begin{theorem}[Kuratowski's Theorem]
+  Suppose $X$ is metrizable, $Y$ is completely metrizable, $A\subseteq X$, and $f\colon A\to Y$ is continuous. Then, there is a $G_{\delta}$ subset $G$ such that $A\subseteq G\subseteq \overline{A}$ and a continuous extension $g\colon G\to Y$ of $f$.
+\end{theorem}
+\begin{proof}
+  Recall that the oscillation of the function $f\colon A\to Y$ is given by
+  \begin{align*}
+    \operatorname{osc}_f(x) &= \inf\set{\operatorname{diam}\left( f(A\cap U) \right) : U\in \mathcal{O}_U(x)}.
+  \end{align*}
+  Let
+  \begin{align*}
+    G &= \overline{A}\cap \set{x : \operatorname{osc}_f(x) = 0}.
+  \end{align*}
+  Then, $G$ is a $G_{\delta}$ set, and since $f$ is continuous on $A$, one has that $A\subseteq G\ \subseteq \overline{A}$.
+
+  Suppose $x\in G $. Since $x\in \overline{A}$, there is $\left( x_n \right)_n$ in $A$ such that $x_n\to x$. It follows that $\lim_{n} \operatorname{diam}\left( f\left( \set{x_{n+1},x_{n+2},\dots} \right) \right) = 0$, meaning that $\left( f\left( x_n \right) \right)_n$ is Cauchy, hence convergent in $Y$. Define $g(x) = \lim_{n}f\left( x_n \right)$.
+
+  Then, $g$ is well-defined and extends $f$. Finally, to verify that $g$ is continuous on $G$, it suffices to show that $\operatorname{osc}_g(x) = 0$. If $U$ is open in $X$, then $g(U)\subseteq \overline{f\left( U \right)}$, meaning that $\operatorname{diam}\left( g\left( U \right) \right)\leq \operatorname{diam}\left( f\left( U \right) \right)$, meaning that $\operatorname{osc}_g(x) \leq \operatorname{osc}_f(x)$.
+\end{proof}
+\begin{theorem}[Lavrentiev's Theorem]
+  Let $X$ and $Y$ be completely metrizable spaces. Let $A\subseteq X$ and $B\subseteq Y$ with $f\colon A\to B$ a homeomorphism. Then, $f$ can be extended to a homeomorphism $h\colon G\to H$ with $G\supseteq A$ and $H\supseteq B$ with $G,H$ $G_{\delta}$ sets.
+\end{theorem}
+\begin{proof}
+  Let $f_1\colon G_1\to Y$ and $g_1\colon H_1\to X$ be such that $G_1\supseteq A$, $H_1\supseteq B$, $G_1$ and $H_1$ are $G_{\delta}$ sets, and $f_1$ and $g_1$ are  continuous extensions of $f$ and $f^{-1}$ respectively. Let $R = \graph\left( f_1 \right)$ and 
+  \begin{align*}
+    S &= \graph^{-1}\left( g_1 \right)\\
+      &\coloneq \set{\left( x,y \right) : x = g_1(y)}.
+  \end{align*}
+  Let $G = \proj_X\left( R\cap S \right)$ and $H = \proj_Y\left( R\cap S \right)$, so that $A\subseteq G\subseteq G_1$ and $B\subseteq H\subseteq H_1$ with $x\in G$ if and only if $g_1\left( f_1(x) \right) = x$ and $y\in H$ if and only if $f_1\left( g_1(y) \right) = y$. Moreover, $h = f_1|_{G}$ is a homeomorphism of $G$ with $H$. So, it suffices to show that $G$ and $H$ are $G_{\delta}$ sets.
+
+  We see first that the map $\pi(x) = \left( x,f_1(x) \right)$ is continuous from $G_1$ into $X\times Y$, with $G = \pi^{-1}\left( S \right)$. Yet, since $S$ is closed in $X\times H_1$, it is a $G_{\delta}$ in $X\times Y$. Since inverse images of $G_{\delta}$ sets by continuous functions are $G_{\delta}$, it follows that $G$ is $G_{\delta}$ in $G_1$, so it is $G_{\delta}$ in $X$.
+\end{proof}
+\begin{theorem}
+  If $X$ is metrizable, and $Y\subseteq X$ is completely metrizable, then $Y$ is $G_{\delta}$ in $X$. Moreover, if $X$ is completely metrizable and $Y\subseteq X$ is $G_{\delta}$, then $Y$ is completely metrizable.
+\end{theorem}
+\begin{proof}
+  Let $\id_Y\colon Y\to Y$ be the map we will use Kuratowski's theorem on. Then, there is a $G_{\delta}$ subset $G$ such that $Y\subseteq G\subseteq \overline{Y}$ and a continuous extension $g\colon G\to Y$ of $\id_Y$. Since $Y$ is dense in $G$, it follows that $g = \id_G$, so $Y = G$.
+
+  Next, let $Y = \bigcap_{n}U_n$ with $U_n$ open in $X$. Let $F_n = X\setminus U_n$. Let $d$ be a complete compatible metric for $X$. Define a metric on $Y$ by taking
+  \begin{align*}
+    d'\left( x,y \right) &= d\left( x,y \right) + \sum_{n=0}^{\infty}\min\left( 2^{-n-1}, \left\vert \frac{1}{\dist\left( x,F_n \right)-\dist\left( y,F_n \right)} \right\vert \right).
+  \end{align*}
+  This is a metric compatible with the topology of $Y$. Our goal is to show that $\left( Y,d' \right)$ is complete.
+
+  Let $\left( y_i \right)_i$ be Cauchy in $\left( Y,d' \right)$. Then, it is Cauchy in $\left( X,d \right)$, so there is some $y\in X$. For each $n$, we have that 
+  \begin{align*}
+    \lim_{i,j\to\infty} \left\vert \frac{1}{\dist\left( y_i,F_n \right)} - \frac{1}{\dist\left( y_j,F_n \right)} \right\vert &= 0.
+  \end{align*}
+  So, for each $n$, $\frac{1}{\dist\left( y_i,F_n \right)}$ converges in $\R$, so $\dist\left( y_i,F_n \right)$ is bounded away from $0$. Since $\dist\left( y_i,F_n \right)\to \dist\left( y,F_n \right)$, it follows that $\dist\left( y,F_n \right)\neq 0$ for all $n$, meaning $y\notin F_n$ for all $n$, so $y\in Y$. We also have $y_i\to y$ in $\left( Y,d' \right)$.
+\end{proof}
+\begin{theorem}
+  Every separable metrizable space is homeomorphic to a subset of the Hilbert cube $[0,1]^{\N}$. In particular, the Polish spaces are the $G_{\delta}$ subsets of the Hilbert cube.
+\end{theorem}
+\begin{proof}
+  Let $\left( X,d \right)$ be a separable metric space with $d\leq 1$. Let $\left( x_n \right)_n$ be dense. Define $f\colon X\to [0,1]^{\N}$ by $f(x) = \left( d\left( x,x_n \right) \right)_n$. Then, $f$ is continuous and injective.
+
+  Thus, we must show that $f^{-1}\colon f(X)\to X$ is also continuous. Let $d\left( x(m),x_n \right)\xrightarrow{m\to\infty} d\left( x,x_n \right)$ for all $n$. Suppose $\ve > 0$, and $n$ is such that $d\left( x,x_n \right) < \ve$. Since $d\left( x(m),x_n \right)\to d\left( x,x_n \right)$, there is some $M$ such that whenever $m\geq M$, one has $d\left( x(m),x_n \right) < \ve$. Thus, if $m\geq M$, it follows that $d\left( x(m),x \right) < 2\ve$, meaning that $x(m)\xrightarrow{m\to\infty}x$.
+
+  The Lavrientiev Theorem yields the desired structural result for Polish spaces.
+\end{proof}
+\begin{theorem}
+  Every Polish space is homeomorphic to a closed subspace of $\R^{\N}$.
+\end{theorem}
+\begin{proof}
+  Suppose we are given a $G_{\delta}$ subset $G\subseteq [0,1]^{\N}$. Let $\left( U_n \right)_n$ be open subsets with $G = \bigcap_{n}U_n$. Suppose $F_n = [0,1]^{\N}\setminus U_n$.
+
+  Let $f\colon G\to \R^{\N}$  be defined by
+  \begin{align*}
+    f_{2n+1}\left( x \right) &= x_n\\
+    f_{2n}(x) &= \frac{1}{\dist\left( x, F_n\right)},
+  \end{align*}
+  where $d$ is some compatible metric on $[0,1]^{\N}$. Then, $f$ is injective and continuous.
+
+  We will verify that $f(G)$ is closed, and $f^{-1}\colon f(G)\to G$ is continuous. First, if $f\left( x(n) \right) = y(n)\to y\in \R^n$, then $x(n)\to x\in [0,1]^{\N}$, and $\frac{1}{\dist\left( x(n),F_i \right)}$ converges for each $i$, whence $\left( \dist\left( x(n),F_i \right) \right)_n$ is bounded away from zero. Thus, $\dist\left( x,F_i \right) = \lim_{n}\dist\left( x(n),F_i \right)\neq 0$, and $x\notin F_i$ for each $i$, meaning $x\in G$. This gives that $f(x) = y$.
+\end{proof}
+\begin{theorem}[Cantor Surjection Theorem]
+  Every nonempty compact metrizable space is a continuous image of the Cantor space $\Delta = \set{0,1}^{\N}$.
+\end{theorem}
+\begin{proof}
+  We will start by showing that $[0,1]^{\N}$ is a continuous image of $\Delta$. If we let $f(x) = \sum_{n=0}^{\infty}x(n)2^{-n-1}$, then this maps $\Delta$ continuously onto $[0,1]$, so $\left( x_n \right)\mapsto \left( f\left( x_n \right) \right)_{n}$ maps $\Delta^{\N}\cong \Delta$ onto $[0,1]^{\N}$. Since every compact metrizable space is homeomorphic to a compact subset of $[0,1]^{\N}$, it follows that for every compact metrizable space $X$ there is a closed $F\subseteq \Delta$ and a continuous surjection of $F$ onto $X$. Taking a retraction of $\Delta$ onto $F$ yields our desired result.
+\end{proof}
+Recall that a space $X$ is called perfect if every point in $X$ is a limit point.
+\begin{definition}
+  A \textit{Cantor scheme} on a set $X$ is a family $\set{A_s : s\in 2^{ < \N }}$ of subsets of $X$ such that
+  \begin{enumerate}[(i)]
+    \item $A_{s\lJoin 0 } \cap A_{s\lJoin 1} = \emptyset$ for any $s\in 2^{ < \N }$
+    \item $A_{s\lJoin i}\subseteq A_s$ for any $s\in 2^{ < \N }$ and $i\in \set{0,1}$.
+  \end{enumerate}
+\end{definition}
+\begin{theorem}
+  Let $X$ be a nonempty perfect Polish space. Then, there is an embedding of $\Delta$ into $X$.
+\end{theorem}
+\begin{proof}
+  Define a Cantor scheme $\set{U_s : s\in 2^{ < \N }}$ as follows:
+  \begin{enumerate}[(i)]
+    \item $U_s$ is nonempty and open;
+    \item $\operatorname{diam}\left( U_s \right)\leq 2^{-\operatorname{length}(s)}$;
+    \item $ \overline{U_{s\lJoin i}} \subseteq U_s$ for any $s\in 2^{ < \N }$ and $i\in \set{0,1}$.
+  \end{enumerate}
+  Then, for any $x\in \Delta$, we have that $\bigcap_{n}U_{x|_{n}} = \bigcap_{n} \overline{U_{x|_{n}}}$ is a singleton by completeness, which we call $\set{f(x)}$. Then, $f\colon \Delta\to X$ is an injective continuous map between a compact space and a Hausdorff space, so it is an embedding.
+
+  We define $U_s$ by induction on $\operatorname{length}\left( s \right)$ by taking $U_{\emptyset}$ to be arbitrary satisfying (i) and (ii), then letting $U_{s\lJoin 0}$ and $U_{s\lJoin 1}$ be chosen by taking $x\neq y$ (which exist by perfectness) in $U_s$ and letting $U_{s\lJoin 0}$ and $U_{s\lJoin 1}$ be sufficiently small open balls around $x$ and $y$ respectively.
+\end{proof}
+\begin{corollary}
+  If $X$ is a nonempty perfect Polish space, then the cardinality of $X$ is $2^{\aleph_0}$.
+\end{corollary}
+\begin{theorem}[Cantor--Bendixson Theorem]
+  Let $X$ be a Polish space. Then, $X$ can be written uniquely as $X = P\cup C$, where $P$ is a perfect subset of $X$ and $C$ is a countable open subset.
+\end{theorem}
+\begin{proof}
+  Let
+  \begin{align*}
+    X^{\ast} &= \set{x\in X : x\text{ is a condensation point of $X$}},
+  \end{align*}
+  where a point is a condensation point if every open neighborhood is uncountable. Let $P = X^{\ast}$, and $C = X\setminus P$. If $\set{U_n : n\in \N}$ is a basis for $X$, then $C$ is the union of all the countable such $U_n$, so $C$ is countable. Moreover, $P$ is closed. To show that $P$ is perfect, let $x\in P$ and $U$ an open neighborhood of $x$ in $X$. Then, $U$ contains uncountably many condensation points, so $U\cap P$ is uncountable.
+
+  To show uniqueness, let $X = P_1\cup C_1$ be another such decomposition. If $Y$ is a perfect Polish space, then $Y^{\ast} = Y$, since if $y\in Y$ and $U$ is an open neighborhood of $Y$, then $U\cap Y$ is a perfect nonempty Polish space, hence it has cardinality $2^{\aleph_0}$. Thus, we have $P_1^{\ast} = P_1$, so $P_1\subseteq P$. Meanwhile, if $x\in C_1$, then since $C_1$ is countable and open, $x\in C$, so $C_1\subseteq C$, whence $P = P_1$ and $C = C_1$.
+\end{proof}
+\section{Zero-Dimensional Spaces}%
+\begin{definition}
+  A topological space $X$ is called zero-dimensional if it is Hausdorff and has a base of clopen sets.
+\end{definition}
+\begin{example}
+  If $d$ is an ultrametric on a set $X$ --- that is, for all $x,y,z\in X$, $d\left( x,z \right)\leq \max\set{d\left( x,y \right),d\left( y,z \right)}$ --- then $X$ with the topology induced by $d$ is a zero-dimensional space.
+\end{example}
+\begin{theorem}[Brouwer's Theorem]
+  The Cantor space $\Delta$ is the unique (up to homeomorphism) space that is
+  \begin{itemize}
+    \item nonempty;
+    \item perfect
+    \item compact metrizable;
+    \item zero-dimensional.
+  \end{itemize}
+\end{theorem}
+\begin{proof}
+  Let $X$ be such a space, and $d$ a compatible metric. We construct a Cantor scheme on $X$ such that
+  \begin{enumerate}[(i)]
+    \item $C_{\emptyset} = X$;
+    \item $C_s$ is nonempty and clopen;
+    \item $C_s = C_{s\lJoin 0} \cup C_{s\lJoin 1}$;
+    \item $\lim_{n} \operatorname{diam}\left( C_{x|_{n}} \right) = 0$ for any $x\in \Delta$.
+  \end{enumerate}
+  Assuming this is possible, then $f\colon \Delta\to X$ will be defined such that $\set{f(x)} = \bigcap_{n}C_{x|_{n}}$. It would then be the case that $f$ is a homeomorphism from $\Delta$ onto $X$ by (iii).
+
+  We start by splitting $X = X_1\cup\cdots\cup X_n$ with $X_i\cap X_j = \emptyset$ and each $X_i$ is clopen of diameter smaller than $1/2$. Set $C_{0^{i}\lJoin 1} = X_{i+1}$ if $0\leq i \leq n-1$, $C_{0^{n-1}} = X_n$, and $C_{0^{i}} = X_{i+1}\cup\cdots\cup X_n$ when $0\leq i < n-1$. We then repeat this process within each $X_i$ using sets of diameter less than $1/3$, then use induction.
+\end{proof}
+\begin{definition}
+  A \textit{Lusin scheme} on a set $X$ is a family $\set{A_s : s\in \N^{ < \N }}$ of subsets such that
+  \begin{enumerate}[(i)]
+    \item $A_{s\lJoin i}\cap A_{s\lJoin j} = \emptyset$ if $n\in \N^{ < \N }$ with $i\neq j \in \N$;
+    \item $A_{s\lJoin i}\subseteq A_s$ for any $s\in \N^{< \N}$ and $i\in \N$.
+  \end{enumerate}
+  We say a Lusin scheme $\set{A_s : s\in \N^{ < \N }}$ on $X$ has \textit{vanishing diameter} if $\lim_{n}A_{x|_{n}} = 0$ for all $x\in \N^{\N}\eqcolon \mathcal{N}$. In the case with $\set{A_s : s\in \N^{ < \N }}$ of vanishing diameter, we define the function $f\colon D\to X$, with
+  \begin{align*}
+    D &= \set{x\in \mathcal{N} : \bigcap_{n}A_{x\vert_{n}} \neq \emptyset},
+  \end{align*}
+  and take $\set{f(x)} = \bigcap_{n}A_{x|_{n}}$. The function $f$ is called the associated map.
+\end{definition}
+\begin{proposition}
+  Let $\set{A_s : s\in \N^{ < \N }}$ be a Lusin scheme on $\left( X,d \right)$ with vanishing diameter. Then, if $f\colon D\to X$ is the associated map, the following hold:
+  \begin{enumerate}[(i)]
+    \item $f$ is injective and continuous;
+    \item if $\left( X,d \right)$ is complete and each $A_s$ is closed, then $D$ is closed;
+    \item if $A_s$ is open, then $f$ is an embedding.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  The injectivity and continuity of $f$ are immediate from the fact that diameters vanish, so one may find a sufficiently small neighborhood that can be pulled back into a neighborhood of some sequence in $\N^{ < \N }$, and the fact that metric spaces are Hausdorff.
+
+  For (ii), we note that if $x_n\in D$ and $\left( x_n \right)_n\to x$, then $\left( f\left( x_n \right) \right)_n$ is Cauchy since for any $\ve > 0$, there is $N$ such that $\operatorname{diam}\left( A_{x|_{N}} \right) < \ve$, and $M$ such that $x_n|_{N} = x|_N$ for all $n\geq M$. Thus, $f\left( x_n \right)\to y$ in $X$. Since each $A_s$ is closed, then $y\in A_{x|_{n}}$ for all $n$, so that $x\in D$ and $f(x) = y$. Finally, we obtain (iii) from the fact that $f\left( N_s\cap D \right) = f\left( D \right)\cap A_s$.
+\end{proof}
+\begin{theorem}
+  The Baire space $\mathcal{N}$ is the unique (up to homeomorphism) nonempty Polish space such that all compact subsets have empty interior.
+\end{theorem}
+\begin{proof}
+  Suppose $X$ is such a space. Let $d$ be a complete compatible metric bounded by $1$. We construct a Lusin scheme $\set{C_s : s\in \N^{ < \N }}$ such that
+  \begin{enumerate}[(i)]
+    \item $C_{\emptyset} = X$ and $C_s\neq \emptyset$ for all $s\in \N^{ < \N }$;
+    \item $C_s$ is clopen;
+    \item $C_s = \bigcup_{i\in \N}C_{s\lJoin i}$;
+    \item $\operatorname{diam}\left( C_s \right)\leq 2^{-\operatorname{length}\left( s \right)}$.
+  \end{enumerate}
+
+\end{proof}
 \nocite{classical_descriptive_set_theory}
 \printbibliography
 \end{document}

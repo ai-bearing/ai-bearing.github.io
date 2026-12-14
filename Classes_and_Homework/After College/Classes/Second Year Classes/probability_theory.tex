@@ -36,7 +36,7 @@ We will assume a lot of measure theory background, so we will instead discuss th
     Measure $\mu(A)$ & Probability $P(F)$\\
     Almost Everywhere (a.e.) & Almost Surely (a.s.)\\
     $\ds \limsup_{n\rightarrow\infty} E_n$ & $\set{E_n\text{ infinitely often}}$, $\set{E_n\text{ i.o.}}$\\
-    $\ds \liminf_{n\rightarrow\infty} E_n$ & $\set{E_n\text{ eventually}}$, $ \set{E_n\text{ ev}} $\\
+    $\ds \liminf_{n\rightarrow\infty} E_n$ & $\set{E_n\text{ eventually}}$, $ \set{E_n\text{ ev.}} $\\
     Borel Measurable Function $f\colon X\rightarrow \R$ & Random Variable $X\colon \Omega\rightarrow \R$\\
     Characteristic function $\chi_A$ & Indicator function $1_A$\\
     Integral $ \int_{}^{} f\:d\mu $ & Expectation $E[X]$\\
@@ -1347,5 +1347,81 @@ The function $F$ may not be a distribution function. In order to determine that 
 \begin{definition}
   A sequence $\left( F_n \right)_{n}$ of distribution functions is called \textit{tight} if for all $\ve > 0$, there is some $K > 0$ such that $\mu_n\left( \left[ -K,K \right] \right) = F\left( K \right) - F\left( -K^{-} \right)> 1-\ve$.
 \end{definition}
+The following is a corollary of \href{https://en.wikipedia.org/wiki/Prokhorov\%27s_theorem}{Prokhorov's Theorem}.
+\begin{theorem}[Prokhorov's Theorem]
+  Suppose $\left( \mu_n \right)_n\subseteq \prob\left( \R \right)$ is a sequence of probability measures.
+  \begin{enumerate}[(i)]
+    \item If $\left( \mu_n \right)_n\xrightarrow{w}\mu$, then $\left( \mu_n \right)_n$ is tight.
+    \item If $\left( \mu_n \right)_n$ is tight, then there exists $\mu\in \prob\left( \R \right)$ and a subsequence $\left( \mu_{n_k} \right)_k$ such that $\left( \mu_{n_k} \right)_k\xrightarrow{w} \mu$.
+  \end{enumerate}
+\end{theorem}
+\begin{corollary}
+  Suppose $\left( F_n \right)_n$ is a sequence of distribution functions.
+  \begin{enumerate}[(i)]
+    \item If $\left( F_n \right)_n\xrightarrow{w} F$ for some distribution function $F$, then $\left( F_n \right)_n$ is tight.
+    \item If $\left( F_n \right)_n$ is tight, then there exists a distribution function $F$ and a subsequence $\left( F_{n_k} \right)_k$ such that $\left( F_{n_k} \right)_k\xrightarrow{w}F$.
+  \end{enumerate}
+\end{corollary}
+\subsection{The Central Limit Theorem}%
+We will prove the central limit theorem using Lévy's method. 
+\begin{theorem}[Lévy Convergence Theorem]
+  Suppose $\left( F_n \right)_n$ is a sequence of distribution functions, and $\varphi_n$ is the characteristic function of $F_n$. Suppose $\left( \varphi_n \right)_n\xrightarrow{n\to\infty}g$ pointwise on $\R$, and $g$ is continuous at $0$. Then, $g = \varphi_{F}$ for some distribution function $F$, and $\left( F_n \right)_n\xrightarrow{w}F$.
+\end{theorem}
+\begin{proof}
+  We start by assuming that the sequence $\left( F_n \right)_n$ is tight. Then, by the corollary to Prokhorov's Theorem, there is a subsequence $\left( F_{n_k} \right)_k$ and a distribution function $F$ such that $\left( F_{n_k} \right)_k\xrightarrow{w}F$. But then, if $\theta\in \R$, we have that $\varphi_{F_{n_k}}\left( \theta \right)\to \varphi_F(\theta)$. So, $g = \varphi_F$.
 
+  Now, suppose toward contradiction that $\left( F_n \right)_{n}$ does not converge weakly to $F$. Then, there is a continuity point $x$ of $F$, a subsequence $\left( \widetilde{F}_n \right)_{n}$, and $\eta > 0$ such that $\left\vert \widetilde{F}_n(x) - F(x) \right\vert \geq \eta$ for all $n$. Since $\left( \widetilde{F}_n \right)_n$ is tight, there is a subsequence $ \widetilde{F}_{n_j} $ converging to a distribution $ \widetilde{F} $ weakly, meaning that $ \widetilde{\varphi}_{n_j}\to \widetilde{\varphi} $, whence $ \widetilde{\varphi} = \varphi_F $. Since a characteristic function determines the distribution function uniquely, it follows that $ \widetilde{F} = F $, so that $x$ is a non-atom of $ \widetilde{F} $, and thus $ \widetilde{F}_{n_j}(x)\to F(x) $, which is a contradiction.
+
+  Our final goal is to show that $\left( F_n \right)_n$ is tight. Let $\ve > 0$. Since we have that
+  \begin{align*}
+    \varphi_n(\theta) + \varphi_n\left( -\theta \right) &= \int_{\R}^{} 2\cos\left( \theta x \right)\:dF_n(x),
+  \end{align*}
+  it follows that $g\left( \theta \right) + g\left( -\theta \right)$ is real and bounded above by $2$. Since $g$ is continuous at $0$ and equal to $1$ at $0$, we may choose $\delta > 0$ such that $\left\vert 1-g(\theta) \right\vert < \frac{\ve}{4}$ whenever $\left\vert \theta \right\vert < \delta$. So,
+  \begin{align*}
+    0 &< \frac{1}{\delta}\int_{0}^{\delta} \left( 2-g(\theta)-g\left( -\theta \right) \right)\:d\theta\\
+      &\leq \frac{\ve}{2}.
+  \end{align*}
+  By dominated convergence, there is some $n_0\in \N$ such that for all $n\geq n_0$, it we have that
+  \begin{align*}
+    \frac{1}{\delta} \int_{0}^{\delta} \left( 2-\varphi_n(\theta)-\varphi_n\left( -\theta \right) \right)\:d\theta &\leq \ve.
+  \end{align*}
+  Yet, we also have that
+  \begin{align*}
+    \frac{1}{\delta} \int_{0}^{\delta} \left( 2-\varphi_n\left( \theta \right)-\varphi_n\left( -\theta \right) \right)\:d\theta &= \frac{1}{\delta} \int_{-\delta}^{\delta} \left( \int_{\R}^{} \left( 1-e^{i\theta x} \right)\:dF_n(x) \right)\:d\theta\\
+                                                                                                                                         &= \int_{\R}^{} \left( \frac{1}{\delta} \int_{-\delta}^{\delta} \left( 1-e^{i\theta x} \right)\:d\theta \right)\:dF_n(x),
+  \end{align*}
+  where we use the fact that $\left\vert 1-e^{i\theta x} \right\vert \leq 2$ to exchange the order of integration. So, for any $n\geq n_0$, we have
+  \begin{align*}
+    \ve &\geq 2 \int_{\R}^{} \left( 1-\frac{\sin\left( \delta x \right)}{\delta x} \right)\:dF_n(x)\\
+        &\geq 2 \int_{\left\vert x \right\vert \geq 2/\delta}^{} \left( 1-\frac{1}{\left\vert \delta x \right\vert} \right)\:dF_n(x)\\
+        &\geq \int_{\left\vert x \right\vert > 2/\delta}^{} 1\:dF_n\\
+        &= \mu_n\left( \set{x : \left\vert x \right\vert > 2/\delta} \right),
+  \end{align*}
+  whence $\left( F_n \right)_n$ is tight.
+\end{proof}
+\begin{theorem}[Central Limit Theorem]
+  Let $\left( X_n \right)_n$ be an i.i.d. sequence of random variables distributed as $X$, with $E\left[ X \right] = 0$ and $\operatorname{var}\left( X \right) = \sigma^2 < \infty$. Let $S_n = X_1 + \cdots + X_n$ and
+  \begin{align*}
+    G_n &= \frac{S_n}{\sigma\sqrt{n}}.
+  \end{align*}
+  Then, for any $x\in \R$, we have that $P\left( G_n\leq x \right)$ converges to
+  \begin{align*}
+    \Phi\left( x \right) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{x} e^{-y^2/2}\:dy.
+  \end{align*}
+\end{theorem}
+\begin{proof}
+  Let $\theta\in \R$ be fixed. By Taylor's Theorem with the Peano remainder, we have
+  \begin{align*}
+    \varphi_{G_n}(\theta) &= \varphi_{S_n}\left( \frac{\theta}{\sqrt{n}} \right)\\
+                          &= \varphi\left( \frac{\theta}{\sigma\sqrt{n}} \right)^n\\
+                          &= \left( 1-\frac{1}{2}\frac{\theta^2}{n} + o\left( \frac{\theta^2}{\sigma^2 n} \right) \right)^n
+  \end{align*}
+  So, taking logarithms, we have
+  \begin{align*}
+    \ln\left( \varphi_{G_n}(\theta) \right) &= n\ln\left( 1-\frac{1}{2}\frac{\theta^2}{n} + o\left( \frac{\theta^2}{n} \right) \right)\\
+                                            &= n\left( -\frac{1}{2}\frac{\theta^2}{n} + o\left( \frac{\theta^2}{n} \right) \right)\\
+                                            &\to -\frac{1}{2}\theta^2.
+  \end{align*}
+  So, $\varphi_{G_n}(\theta)\to e^{-\theta^2/2}$, and $\theta\mapsto e^{-\theta^2/2}$ is the characteristic function of the normal distribution, so by the Lévy convergence theorem, we obtain the desired result.
+\end{proof}
 \end{document}

@@ -1,0 +1,76 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{Kolmogorov Extension Theorem}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+In classic statements like the Central Limit Theorem, the notion of independent and identically distributed random variables plays a central part. Why might they exist? The answer is found in the \textit{Kolmogorov Extension Theorem}. We will discuss various formulations of it and proofs herein, as well as its consequences (namely, the Bernoulli shifts).
+\section{The Countable Case}%
+Given a family $\set{\left( X_k,\mathcal{B}_k,\mu_k \right) : k\in \N}$ of standard probability spaces and a family of Borel connecting maps $\varphi_k\colon X_{k+1}\to X_k$, we may equip each of these spaces with a compact zero-dimensional Polish topology such that each connecting map is continuous. The existence of such a topology follows from the theory of \href{https://ai_bearing.github.io/Classes_and_Homework/After\%20College/Other\%20Notes/Miscellaneous\%20Analysis/polish_spaces.pdf}{Polish spaces}. We define
+\begin{align*}
+  X_{\infty} &= \set{\left( x_k \right)_k\in \prod_{k=1}^{\infty}X_k : \varphi_k\left( x_{k+1} \right) = x_k},
+\end{align*}
+which is the space of compatible sequences, to be the \textit{inverse limit} (or projective limit) of the family $X_k$, written $X_{\infty} = \varprojlim X_k$. The universal property of projective limits says that there is a unique family of maps $\varphi_{k,\infty}\colon X_{\infty}\to X_k$ such that $\varphi_{k,\infty}\left( \left( x_k \right)_{k} \right) = x_k$, and for any collection of continuous maps $f_k\colon Y\to X_k$ with $Y$ a compact Hausdorff space, there is a unique continuous map $f\colon Y\to X_{\infty}$ such that $f\circ \varphi_{k,\infty} = f_k$. The Kolmogorov Extension Theorem in this case is as follows.
+\begin{theorem}
+  Suppose we are given a family of standard probability spaces $\set{\left( X_k,\mathcal{B}_k,\mu_k \right) : k\in \N}$ and a family of Borel connecting maps $\varphi_k\colon X_{k+1}\to X_k$ such that $\left( \varphi_{k+1} \right)_{\ast}\mu_{k+1} = \mu_k$. Then, there is a unique Borel probability measure $\mu_{\infty}$ on $X_{\infty} = \varprojlim X_k$ such that $\left( \varphi_{k,\infty} \right)_{\ast}\mu_{\infty} = \mu_k$ for all $k$.
+\end{theorem}
+Equipping each $X_k$ with a compact zero-dimensional Polish topology, we see that the product $\prod_{k=0}^{\infty}X_k$ is compact itself, and analogously for the inverse limit $X_{\infty} = \varprojlim X_k$ by the fact that inverse limits of compact Hausdorff spaces are compact (the fact that the spaces are Hausdorff enables a sequence of compatible elements in the product to have a compatible limit). Let $\varphi_{k,\infty}$ be the family of continuous projection maps on the compact space $X_{\infty}$.
+
+Define the algebra of ``cylindrical'' functions
+\begin{align*}
+  \mathcal{A} &= \set{f\in C\left( X_{\infty} \right) : \text{ there exists $f_k\in C\left( X_k \right)$ such that $f = f_k\circ \varphi_{k,\infty}$}}
+\end{align*}
+This is a unital $\ast$-subalgebra of $C\left( X_{\infty} \right)$ that separates points. The fact that it separates points emerges from the fact that if $\left( x_k \right)_{k}\neq \left( y_k \right)_{k}$ in $X_{\infty}$, there is some index $j$ such that $x_j\neq y_j$, so we may take the function on $X_j$ separating the points $x_j$ and $y_j$, then ``amplify'' it back to $C\left( X_{\infty} \right)$. So, $\mathcal{A}$ is norm-dense in $C\left( X_{\infty} \right)$.
+
+Define a linear functional $L\colon \mathcal{A}\to \C$ by taking
+\begin{align*}
+  L(f) &= \int_{X_k}^{} f_k\:d\mu_k,
+\end{align*}
+when $f = f_k\circ \varphi_{k,\infty}$. That this is well-defined emerges from the fact that if $f = f_k\circ \varphi_{k,\infty}$ and $f = f_j\circ \varphi_{j,\infty}$ with $j\geq k$, then
+\begin{align*}
+  f_k\circ \varphi_{k,\infty} &= f_k\circ \left( \varphi_k\circ\cdots\circ \varphi_{j-1} \right)\circ \varphi_{j,\infty}\\
+                              &= f_j\circ \varphi_{j,\infty}
+\end{align*}
+so since $\varphi_{j,\infty}$ is surjective, we have that
+\begin{align*}
+  f_k\circ \left( \varphi_k\circ\cdots\circ \varphi_{j-1} \right) &= f_j.
+\end{align*}
+Thus, using the properties of the pushforward measure, we get
+\begin{align*}
+  L(f) &= \int_{}^{} f_k\:d\mu_k\\
+       &= \int_{}^{} f_k\circ \left( \varphi_k\circ\cdots\cdots \varphi_{j-1} \right)\:d\mu_k\\
+       &= \int_{}^{} f_j\:d\mu_j.
+\end{align*}
+Extending $L$ to $C\left( X_{\infty} \right)$ by density, the Riesz Representation Theorem yields a unique measure $\mu_{\infty}$ such that for all $f\in C\left( X_{\infty} \right)$,
+\begin{align*}
+  L(f) &= \int_{}^{} f\:d\mu_{\infty}.
+\end{align*}
+Moreover, since $1\in \mathcal{A}$ and $L(1) = 1$, and $L(f)\geq 0$ whenever $f\geq 0$ in $\mathcal{A}$, we must have that $\mu_{\infty}$ is in fact a probability measure. By the way we have defined $L$, it must be the case that for any $f\in C\left( X_k \right)$, we have that
+\begin{align*}
+  L\left( f\circ \varphi_{k} \right) &= \int_{}^{} f\circ \varphi_k\:d\mu_{\infty}\\
+                                     &= \int_{}^{} f\:d\left( \varphi_{k} \right)_{\ast}\mu_{\infty}\\
+                                     &= \int_{}^{} f\:d\mu_k.
+\end{align*}
+Since $k\in \N$ was arbitrary, as was $f\in C\left( X_k \right)$, it follows that $\left( \varphi_{k} \right)_{\ast}\mu_{\infty} = \mu_k$. This yields our desired result.
+\nocite{measure_theory_bogachev}
+\printbibliography
+\end{document}

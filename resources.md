@@ -51,6 +51,7 @@ permalink: "/useful_resources.html"
   - [Amenable Equivalence Relations](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/amenable_equivalence_relations.pdf) (Incomplete)
   - [Varopoulos's Theorem on Growth Rates](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/varopoulos_theorem.pdf)
   - [Gaussian Actions](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/gaussian_actions.pdf)
+  - [Factor Maps](https://ai-bearing.github.com/Classes_and_Homework/After%20College/Other%20Notes/Groups%20and%20Dynamics/factor_maps.pdf)
 - Von Neumann Algebras (all various levels of incomplete):
   - [Structure of von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_structure.pdf)
   - [Projections in von Neumann Algebras](https://ai-bearing.github.io/Classes_and_Homework/After%20College/Other%20Notes/Operator%20Algebras%20and%20Functional%20Analysis/vna_projections.pdf)
