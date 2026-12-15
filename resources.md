@@ -82,6 +82,7 @@ permalink: "/useful_resources.html"
 - Algebra:
   - [Conjugation and the Sylow Theorems](https://ai-bearing.github.io/Classes_and_Homework/After College/Other Notes/Miscellaneous%20Non-Analysis/conjugation_and_sylow_theorems.pdf)
   - [Algebraic Geometry](https://ai-bearing.github.io/Classes_and_Homework/College/Y4/Y4S2, Algebraic Geometry/algebraic_geometry.pdf) (partial work-through)
+
 ## Notes on Undergraduate Topics
 - [Real Analysis II](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S2, Real II/real_2_notes.pdf)
 - [Real Analysis](https://ai-bearing.github.io/Classes_and_Homework/College/Y3/Y3S1, Math 310/real_analysis_notes.pdf)
