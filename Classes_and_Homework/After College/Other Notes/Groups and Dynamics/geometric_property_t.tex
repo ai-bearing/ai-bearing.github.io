@@ -1,0 +1,484 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{`Geometric' Property (T)}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+We start by ``recalling'' the definition of Property (T).
+\begin{definition}
+  Suppose $G$ is a locally compact group, and $\left( \pi,\mathscr{H} \right)$ is a unitary representation of $G$, and let $Q\subseteq G$. We say $\xi\in \mathscr{H}$ is $\left( Q,\ve \right)$-invariant if
+  \begin{align*}
+    \sup_{x\in Q}\norm{\pi(x)\xi - \xi} < \ve\norm{\xi}.
+  \end{align*}
+  We say $Q$ is a \textit{Kazhdan set} if there exists $\ve > 0$ such that any unitary representation with a $\left( Q,\ve \right)$-invariant vector has a nonzero invariant vector. If $G$ has a compact Kazhdan set, then we say $G$ has Property (T).
+\end{definition}
+These notes are focused on understanding the geometric criteria for Property (T). Specifically, they are notes on \cite[Ch. 2--5]{kazhdan_property_t}.
+\section{Cohomology}%
+Consider a real Hilbert space $\mathscr{H}$. By the Mazur--Ulam theorem, we know that any affine isometry of $\mathscr{H}$ is given by addition of a vector $\xi \in \mathscr{H}^0$, specifying an origin on $\mathscr{H}$, along with an element of $\mathcal{O}\left( \mathscr{H}^0 \right)$, the orthogonal group of $\mathscr{H}^0$. That is, we may write
+\begin{align*}
+  \operatorname{Isom}\left( \mathscr{H} \right) &\cong \mathcal{O}\left( \mathscr{H}^0 \right) \ltimes \mathscr{H}^0.
+\end{align*}
+An affine isometric action $\alpha\colon G\to \operatorname{Isom}\left( \mathscr{H} \right)$ is then a group homomorphism such that $x\mapsto \alpha_gx$ is continuous for all $x\in \mathscr{H}$. 
+\begin{definition}
+  We say the group $G$ has Property (FH) if every affine isometric action of $G$ on a real Hilbert space has a fixed point.
+\end{definition}
+We remark that it is possible to write any such $\alpha$ as
+\begin{align*}
+  \alpha_gx &= \pi_gx + \pi_g b(g),
+\end{align*}
+where $b(g)\in \mathscr{H}^0$ is a \textit{cocycle} associated with $\pi$. Since $\alpha$ is a homomorphism, $b$ satisfies the cocycle identity
+\begin{align*}
+  b\left( gh \right) &= b(g) + \pi_gb(h).
+\end{align*}
+The cocycles are denoted $Z^1\left( G,\pi \right)$. If there exists $\xi\in \mathscr{H}^0$ such that $b(g) = \left( \pi_g-1 \right)\xi$, then we call such a $b$ a \textit{coboundary}. The coboundaries are denoted $B^1\left( G,\pi \right)$. The quotient space
+\begin{align*}
+  H^1\left( G,\pi \right) &= \frac{Z^1\left( G,\pi \right)}{B^1\left( G,\pi \right)}
+\end{align*}
+is called the first cohomology of $G$ with coefficients in $\pi$.
+\begin{lemma}
+  Let $\pi$ be an orthogonal representation of $G$ on a real Hilbert space $\mathscr{H}^0$. Let $b\in Z^1\left( G,\pi \right)$ with associated affine isometric action $\alpha$. Then, the following are equivalent:
+  \begin{enumerate}[(i)]
+    \item $b\in B^1\left( G,\pi \right)$;
+    \item $\alpha$ has a fixed point in $\mathscr{H}$;
+    \item $\alpha$ is conjugate to $\pi$ by a translation.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Suppose $b\in B^1\left( G,\pi \right)$. Then, there exists $\xi\in \mathscr{H}^0$ such that $b(g) = \left( \pi_g-1 \right)\xi$. So,
+  \begin{align*}
+    \alpha_gx &= \pi_g\left( x + \xi \right) - \xi
+  \end{align*}
+  for all $g\in G$ and $x\in \mathscr{H}$. So, $-\xi$ is fixed by $\alpha$.
+
+  If $\alpha$ has a fixed point $-\xi$, then $b(g) = \left( \pi_g-1 \right)\xi$, so $\alpha_gx = \pi_g\left( x + \xi \right) - \xi$, showing (iii).
+
+  Finally, if there exists $\xi\in \mathscr{H}^0$ such that $\alpha$ is conjugate to $\pi$ by $T_{\xi}$, then $b(g) = \left( \pi_g-1 \right)\xi$, so $b\in B^1\left( G,\pi \right)$.
+\end{proof}
+
+\begin{lemma}[Lemma of the Center]
+  Suppose $\mathscr{H}$ is a real or complex Hilbert space, and $X$ is a nonempty bounded subset of $\mathscr{H}$. Among all closed balls of $ \mathscr{H} $ containing $X$, there  exists a unique one of minimal radius.
+\end{lemma}
+
+\begin{proposition}
+  Let $\pi$ be an orthogonal representation of $G$ on a real Hilbert space $ \mathscr{H} $. Let $b\in Z^1\left( G,\pi \right)$, and let $\alpha$ be the associated isometric action. The following are equivalent:
+  \begin{enumerate}[(i)]
+    \item $b\in B^1\left( G,\pi \right)$;
+    \item $b$ is bounded;
+    \item all the orbits of $\alpha$ are bounded;
+    \item some orbit of $\alpha$ is bounded;
+    \item $\alpha$ has a fixed point in $ \mathscr{H} $.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  We know that (i) and (v) are equivalent by what we've shown before. That (v) implies (iv) is evident from the fact that the fixed point is itself an orbit. That (ii), (iii), and (iv) are equivalent follows from the fact that, for every $g\in G$ and every $x\in \mathscr{H}$, we have that
+  \begin{align*}
+    \alpha_gx &= \pi_gx + b(g)\\
+    \norm{\pi_gx} &= \norm{x},
+  \end{align*}
+  so that boundedness of $b$ implies boundedness of the orbits of $\alpha$. Finally, it remains to show that (iv) implies (v). Suppose $\alpha$ has a bounded orbit $X$. Let $x_0$ be the center of $X$. Then, for every $g\in G$, the center of $\alpha_g(X)$ is $\alpha_gx_0$. Since $\alpha_g(X) = X$, we have that $\alpha_gx_0 = x_0$. Thus, $x_0$ is a fixed point for $\alpha$.
+\end{proof}
+\begin{corollary}
+  Let $G$ be a topological group. The following are equivalent:
+  \begin{enumerate}[(i)]
+    \item $G$ has property (FH);
+    \item $H^1\left( G,\pi \right) = 0$ for all orthogonal representations $\pi$ of $G$.
+  \end{enumerate}
+\end{corollary}
+\subsection{Actions on Trees and Structural Consequences}%
+Let $G$ be a topological group. If we have
+\begin{enumerate}[(i)]
+  \item an action of $G$ by homeomorphisms on a topological space $X$;
+  \item an orthogonal representation $\pi$ on a real Hilbert space $ \mathscr{H} $;
+  \item and a continuous map $c\colon X\times X\to \mathscr{H}$ such that
+    \begin{align*}
+      c\left( x,y \right) + c\left( y,z \right) &= c\left( x,z \right)\\
+      \pi_gc\left( x,y \right) &= c\left( g.x,g.y \right),
+    \end{align*}
+\end{enumerate}
+then we will construct a family of affine actions of $G$ on $ \mathscr{H} $ as follows.
+\begin{proposition}\hfill
+  \begin{enumerate}[(i)]
+    \item For any $x\in X$, the map
+      \begin{align*}
+        b_x\colon G &\to \mathscr{H}\\
+        g &\mapsto c\left( g.x,x \right)
+      \end{align*}
+      is contained in $Z^1\left( G,\pi \right)$.
+    \item For any $x_0,x_1\in X$, the affine isometric actions $\alpha_{x_0}$ and $\alpha_{x_1}$ of $G$ with linear part $\pi$ associated to $b_{x_0}$ and $b_{x_1}$ are conjugate under translation $T_{c\left( x_0,x_1 \right)}$. That is, $b_{x_0}$ and $b_{x_1}$ define the same class in $H^1\left( G,\pi \right)$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}\hfill
+  \begin{enumerate}[(i)]
+    \item We have
+      \begin{align*}
+        b_x\left( gh \right) &= c\left( gh.x \right)\\
+                             &= c\left( gh.x,g.x \right) + c\left( g.x,x \right)\\
+                             &= \pi_gc\left( h.x,x \right) + c\left( g.x,x \right)\\
+                             &= \pi_gb_x\left( h \right) + b_x(g).
+      \end{align*}
+      So, $b_x$ satisfies the cocycle relation.
+    \item We have
+      \begin{align*}
+        T_{c\left( x_0,x_1 \right)} \alpha_{x_0}(g) T_{c\left( x_0,x_1 \right)}^{-1}\xi &= \pi_g\left( \xi - c\left( x_0,x_1 \right) \right) + c\left( g.x_0,x_0 \right) + c\left( x_0,x_1 \right)\\
+                              &= \pi_g\xi - c\left( g.x_0,g.x_1 \right) + c\left( g.x_0,x_1 \right)\\
+                              &= \pi_g\xi + c\left( g.x_1,x_1 \right)\\
+                              &= \alpha_{x_1}(g)\xi.
+      \end{align*}
+  \end{enumerate}
+\end{proof}
+We may then apply this to the special case of an action of a group $G$ on a tree $X = \left( \mathbf{V}, \mathbf{E} \right)$. We view edges in $ \mathbf{E} $ to be oriented with source $e^{-}$ and range $e^{+}$. The reversed edges $\hat{e}$ are defined to have $\hat{e}^{-} = e^{+}$ and $\hat{e}^{+} = e^{-}$. We will let non-boldfaced $E = \set{\set{e,\hat{e}} : e\in E}$ be the collection of ``geometric'' (i.e., unoriented) edges.
+\begin{lemma}
+  Let $G$ be a group acting on a tree $X$. If $G$ has a bounded orbit, then $G$ fixes either a vertex or a geometric edge of $X$.
+\end{lemma}
+\begin{proof}
+  Let $O$ be a bounded $G$-orbit in $X$. Let $X_0\subseteq X$ be the convex hull of $O$. Then, $X_0$ is a $G$-invariant bounded subtree of $X$. Let $N\in \N$ be the diameter of $X_0$.
+
+  We will introduce inductively a sequence of subtrees $X_j$ for each $j=1,\dots,M$, where $M = \lfloor (N-1)/2\rfloor$ as follows. Assume that $X_j$ is defined, and define $X_j$ to be obtained by removing every vertex in $X_{j-1}$ adjacent to exactly one vertex as well as the corresponding edge. That is, ``pruning'' the leaves off $X_{j-1}$. Then, $X_j$ is $G$-invariant for each $j$ with diameter $N = 2j$ for each $j=1,\dots,M$. So, $X_M$ has either $1$ or $2$ vertices.
+\end{proof}
+Suppose $X$ is a topological group acting on $X = \left( \mathbf{V}, \mathbf{E} \right)$. Let $ \mathscr{H} $ be the Hilbert space of square-summable functions $\xi\colon \mathbf{E}\to \R$ such that $\xi\left( \hat{e} \right) = -\xi\left( e \right)$ for all $e\in \mathbf{E}$, and inner product defined by
+\begin{align*}
+  \iprod{\xi}{\eta} &= \frac{1}{2}\sum_{e\in E} \xi(e)\eta(e).
+\end{align*}
+Then, the action of $G$ on $X$, viewed as an action on the edges, induces an orthogonal representation $\pi_X\colon G\to \mathcal{O}\left( \mathscr{H} \right)$.
+
+Take a tree $X = \left( \mathbf{V}, \mathbf{E} \right)$, and let $\left[ x,y \right]$ be the edges along the unique path between elements $x$ and $y$. An edge $e\in \left[ x,y \right]$ points from $x$ to $y$ if $d\left( e^{-},x \right) = d\left( e^+,x \right) - 1$. We will write $z\in \left[ x,y \right]$ if $z$ is the source of some $e\in \left[ x,y \right]$.
+
+Define $c\colon \mathbf{V}\times \mathbf{V}\to \mathscr{H}$ by taking
+\begin{align*}
+  c\left( x,y \right)\left( e \right) &= \begin{cases}
+    0 & e\notin \left[ x,y \right]\\
+    1 & e\in \left[ x,y \right]\text{ and $e$ points from $x$ to $y$}\\
+    -1 & e\in \left[ x,y \right]\text{ and $e$ points from $y$ to $x$}.
+  \end{cases}
+\end{align*}
+Then, $c$ is $G$-equivariant, and $c\left( x,y \right) + c\left( y,z \right) = c\left( x,z \right)$ for all $x,y,z\in \mathbf{V}$ since there is a unique vertex simultaneously on $\left[ x,y \right]$, $\left[ y,z \right]$, and $\left[ x,z \right]$. Moreover,
+\begin{align*}
+  \norm{c\left( x,y \right)}^2 &= \frac{1}{2}\sum_{e\in E} c\left( x,y \right)(e)^2\\
+                               &= d\left( x,y \right).
+\end{align*}
+\begin{proposition}
+  Let $G$ be a topological group acting on a tree $X$. Suppose $G$ fixes no vertex and no geometric edge of $X$. Then, $H^1\left( G,\pi_X \right)\neq 0$.
+\end{proposition}
+\begin{proof}
+  Let $x_0\in V$ be a base vertex. The map $g\mapsto c\left( g.x_0,x_0 \right)$ is a $1$-cocycle with respect to $\pi_X$.
+
+  Suppose toward contradiction that $H^1\left( G,\pi_X \right) = 0$. Then, we have that $g\mapsto \norm{c\left( g.x_0,x_0 \right)}^2 = d\left( g.x_0,x_0 \right)$ is a bounded function on $G$. So, $G$ has a bounded orbit in $V$, meaning that $G$ fixes either a vertex or geometric edge of $X$, contradicting the hypothesis.
+\end{proof}
+We say a group has Property (FA) if every action of $G$ on a tree has either a fixed vertex or a fixed geometric edge. The term (FA) stands for `points fixes sur les arbres.'
+\begin{theorem}
+  Any topological group with property (FH) has property (FA).
+\end{theorem}
+We will now turn our attention to understanding the consequences of Property (FH).
+\begin{proposition}
+  Suppose $G$ is a topological group that is the union of a strictly increasing sequence of open subgroups $H_n$. Let $\pi_n$ be the quasiregular representation of $G$ on $\ell^2_{\R}\left( G/H \right)$. Then,
+  \begin{align*}
+    H^1\left( G,\bigoplus_{n\in \N}\pi_n \right) &\neq 0.
+  \end{align*}
+\end{proposition}
+\begin{proof}
+  Define a graph with vertices
+  \begin{align*}
+    \mathbf{V} &= \coprod_{n\in \N}G/H_n
+  \end{align*}
+  and edges
+  \begin{align*}
+    \mathbf{E} &= \set{ \set{gH_n,gH_{n+1}} : n\in \N, g\in G }
+  \end{align*}
+  The graph $X$ is connected. Given $gH_m,hH_n\in V$, we have $k\geq m,n$ such that $g^{-1}h\in H_k$, so $gH_m$ and $hH_m$ are connected to $gH_k = hH_k$.
+
+  For every $gH_n\in V$, the vertex $gH_{n+1}$ is the unique vertex in $G/H_{n+1}$ adjacent to $gH_n$, so that $X$ is a tree.
+
+  The action of $G$ by left translation on $G/H_n$ induces an action by automorphisms on $X$. Since $\left( H_n \right)_{n\in \N}$ is strictly increasing, it follows that $G$ fixes no vertex and no geometric edge of $X$. So, $H^1\left( G,\pi_X \right)\neq 0$.
+
+  Finally, $\pi_X\cong \bigoplus_{n\in \N}\pi_n$ as the $G$-equivariant map $gH_n\mapsto \left( gH_n,gH_{n+1} \right)$ induces a $G$-equivariant orthogonal bijection 
+  \begin{align*}
+    \bigoplus_{n\in \N} \ell^2_{\R}\left( G/H_n \right) &\to \mathscr{H}.
+  \end{align*}
+\end{proof}
+\begin{corollary}
+  Suppose $G$ is a $\sigma$-compact locally compact group with property (FH). Then, $G$ is compactly generated.
+\end{corollary}
+\begin{proof}
+  Since $G$ is a $\sigma$-compact locally compact group, there is a sequence $\left( K_n \right)_n$ of compact neighborhoods of $e$ whose union is $G$. The subgroups $H_n$ generated by $K_n$ are open in $G$ whose union equals $G$. So, $G = H_n$ for some $n$.
+\end{proof}
+\begin{proposition}
+  Suppose $G$ is a $\sigma$-compact locally compact group, and $\pi$ is an orthogonal representation of $G$ on a real Hilbert space $ \mathscr{H} $ without invariant vectors. Then, if $\pi$ has almost invariant vectors, then $H^1\left( G, \pi^{(\infty)} \right) \neq 0$.
+\end{proposition}
+\begin{proof}
+  Suppose $\left( Q_n \right)_n$ is an increasing sequence of compact subsets of $G$ whose union is $G$. Since $\pi$ has almost invariant vectors, there exists for each $n$ a unit vector $\xi_n\in \mathscr{H}$ such that
+  \begin{align*}
+    \norm{\pi_g\xi_n - \xi_n}^2 &< \frac{1}{2^{n}}.
+  \end{align*}
+  For each $g\in G$, set
+  \begin{align*}
+    b(g) &= \bigoplus_{n\in \N} n\left( \pi_g\xi_n - \xi_n \right).
+  \end{align*}
+  Notice that $b(g)\in \mathscr{H}^{(\infty)}$, as for any $g\in G$, there is $N$ such that $g\in Q_N$, so that $\norm{\pi_g\xi_n - \xi_n}^2 < 2^{-n}$ for all $n\geq N$, whence
+  \begin{align*}
+    \sum_{n = N}^{\infty}n^2\norm{\pi_g\xi_n-\xi_n}^2 &\leq \sum_{n=N}^{\infty} n^22^{-n}\\
+                                                      &< \infty.
+  \end{align*}
+  Analogously, $\sum_{n=1}^{\infty}n^2\norm{\pi_g\xi_n-\xi_n}^2$ is uniformly convergent on compact subsets of $G$, so that $b$ is continuous, and $b$ necessarily satisfies the cocycle identity.
+
+  We claim that $b$ is unbounded. Since $\pi$ has no nonzero invariant vectors, for each $n$ there is an element $g_n\in G$ such that $\norm{\pi_{g_n}\xi_n-\xi_n}\geq 1$. Thus,
+  \begin{align*}
+    \norm{b\left( g_n \right)} &\geq n\norm{\pi_{g_n}\xi_n-\xi_n}\\
+                               &\geq n.
+  \end{align*}
+  Thus, $b\notin B^1\left( G,\pi^{(\infty)} \right)$.
+\end{proof}
+Since any unitary representation can be turned into an orthogonal representation by taking real components, we obtain the following corollary.
+\begin{corollary}
+  Any $\sigma$-compact locally compact group with property (FH) has property (T).
+\end{corollary}
+\subsection{The Delorme--Guichardet Theorem}%
+We start by recalling Schoenberg's Theorem, which says that a real-valued continuous function $\psi\colon G\to \R$ with $\psi(e) = 0$ and $\psi\left( g^{-1} \right) = \psi(g)$ is of conditionally negative type if and only if $\exp\left( -t\psi \right)$ is of positive type for every $t\geq 0$.
+\begin{proposition}
+  Let $\pi$ be an orthogonal representation of $G$ on a real Hilbert space $ \mathscr{H} $. Let $b\in Z^1\left( G,\pi \right)$, and let $\alpha$ be the corresponding isometric action. Fix $t > 0$. Then, there exists a complex Hilbert space $\mathscr{H}_t$, a continuous map $\Phi_t$ from $ \mathscr{H} $ to the unit sphere of $ \mathscr{H}_t $, and a unitary representation of $G$ on $\mathscr{H}_t$ such that
+  \begin{enumerate}[(i)]
+    \item $ \iprod{\Phi_t(\xi)}{\Phi_t(\eta)} = \exp\left( -t\norm{\xi-\eta}^2 \right) $ for all $\xi,\eta\in \mathscr{H}$;
+    \item $ \pi_t(g)\Phi_t(\xi) = \Phi_t\left( \alpha_g\xi \right) $;
+    \item the linear span of $\Phi_t\left( \mathscr{H} \right)$ is dense in $ \mathscr{H}_t $.
+  \end{enumerate}
+  The pair $\left( \mathscr{H}_t,\pi_t \right)$ is unique up to isomorphism. Moreover,
+  \begin{enumerate}[(i)]
+    \item if $\left( \xi_n \right)_n$ is a sequence in $ \mathscr{H} $ tending to infinity, then $ \left( \Phi_t\left( \xi_n \right) \right)_n $ tends weakly to zero in $\mathscr{H}_t$;
+    \item the action $\alpha$ has a fixed point in $\mathscr{H}$ if and only if the representation $\pi_t$ has a nonzero fixed vector in $ \mathscr{H}_t $.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Let $ \mathbb{G} = G\ltimes \mathscr{H} $ be the semidirect product of $G$ with the additive group of $ \mathscr{H} $ with action given by
+  \begin{align*}
+    \left( g,\xi \right)\left( h,\eta \right) &= \left( gh,\pi_g\eta + \xi \right).
+  \end{align*}
+  Let $\Pi$ be the orthogonal representation of $ \mathbb{G} $ on $ \mathscr{H} $ given by $\Pi\left( g,\xi \right) = \pi_g$. Define a $1$-cocycle $B$ on $ \mathbb{G} $ by
+  \begin{align*}
+    B\left( g,\xi \right) &= b(g) + \xi.
+  \end{align*}
+  Let $\Psi$ be the corresponding function of conditionally negative type on $ \mathbb{G} $ given by
+  \begin{align*}
+    \Psi\left( g,\xi \right) &= \norm{B\left( g,\xi \right)}^2\\
+                             &= \norm{b(g) + \xi}^2.
+  \end{align*}
+  By Schoenberg's Theorem, $\exp\left( -t\Psi \right)$ is of positive type on $ \mathbb{G} $. Let $\left( \mathscr{H}_t,\Pi_t,\xi_t \right)$ be the GNS construction associated to $\exp\left( -t\Psi \right)$. We have that
+  \begin{align*}
+    \exp\left( -t\Psi \right)\left( t,\xi \right) &= \iprod{\Pi_t\left( g,\xi \right)\xi_t}{\xi_t}.
+  \end{align*}
+  Let $\pi_t$ be the unitary representation of $G$ obtained by the restriction of $\Pi_t$ to $G$. That is, $\pi_t(g) = \Pi_t\left( g,0 \right)$.
+
+  Define $\Phi_t\colon \mathscr{H}\to \mathscr{H}_t$ by $\Phi_t\left( \xi \right) = \Pi_t\left( e,\xi \right)\left( \xi_t \right)$ for any $\xi\in \mathscr{H}$. Then, for any $\xi,\eta\in \mathscr{H}$, we have
+  \begin{align*}
+    \iprod{\Phi_t\left( \xi \right)}{\Phi_t\left( \eta \right)} &= \iprod{\Pi_t\left( e,\xi \right)\left( \xi_t \right)}{\Pi_t\left( e,\eta \right)\left( \xi_t \right)}\\
+                                                                &= \iprod{\Pi_t\left( e,\eta \right)^{-1}\Pi_t\left( e,\xi \right)\left( \xi_t \right)}{\xi_t}\\
+                                                                &= \iprod{\Pi_t\left( e,\xi-\eta \right)\left( \xi_t \right)}{\xi_t}\\
+                                                                &= \exp\left( -t\Psi \right)\left( e,\xi-\eta \right)\\
+                                                                &= \exp\left( -t\norm{\xi-\eta}^2 \right).
+  \end{align*}
+  This shows (i). Next, for any $g\in G$, we have that
+  \begin{align*}
+    \iprod{\Phi_t\left( b(g) \right)}{\pi_t\left( g \right)\xi_t} &= \iprod{\Pi_t\left( g,0 \right)^{-1}\Pi_t\left( e,b(g) \right)\left( \xi_t \right)}{\xi_t}\\
+                                                                  &= \iprod{\Pi_t\left( g^{-1},\pi\left( g^{-1} \right)b(g) \right)\left( \xi_t \right)}{\xi_t}\\
+                                                                  &= \iprod{\Pi_t\left( g^{-1},-b\left( g^{-1} \right) \right)\left( \xi_t \right)}{\xi_t}\\
+                                                                  &= \exp\left( -t\Psi \right)\left( \iprod{g^{-1}}{-b\left( g^{-1} \right)} \right)\\
+                                                                  &= 1.
+  \end{align*}
+  Since $\Phi_t\left( b(g) \right)$ and $\pi_t\left( g \right)\xi_t$ are unit vectors, it follows that $\Phi_t\left( b(g) \right) = \pi_t\left( g \right)\xi_t$. So, for all $g\in G$ and $\xi\in \mathscr{H}$, we have
+  \begin{align*}
+    \pi_t\left( g \right)\Phi_t\left( \xi \right) &= \Pi_t\left( g,0 \right)\Pi_t\left( e,\xi \right)\left( \xi_t \right)\\
+                                                  &= \Pi_t\left( g,\pi_g\xi \right)\left( \xi_t \right)\\
+                                                  &= \Pi_t\left( e,\pi_g\xi \right)\Pi_t\left( g,0 \right)\left( \xi_t \right)\\
+                                                  &= \Pi_t\left( e,\pi_g\xi \right)\pi_t\left( g \right)\xi_t\\
+                                                  &= \Pi_t\left( e,\pi_g\xi \right)\Phi_t\left( b(g) \right)\\
+                                                  &= \Pi_t\left( e,\pi_g\xi \right)\Pi_t\left( e,b(g) \right)\left( \xi_t \right)\\
+                                                  &= \Pi_t\left( e,\pi(g)\xi + b(g) \right)\xi_t\\
+                                                  &= \Phi_t\left( \alpha(g)\xi \right).
+  \end{align*}
+  Moreover, we have
+  \begin{align*}
+    \Pi_t\left( g,\xi \right)\xi_t &= \Pi_t\left( e,\xi \right)\pi_t\left( g \right)\xi_t\\
+                                   &= \Pi_t\left( e,\xi \right)\Phi_t\left( b(G) \right)\\
+                                   &= \Pi_t\left( e,\xi \right)\Pi_t\left( e,b(g) \right)\xi_t\\
+                                   &= \Pi_t\left( e,b(g)+\xi \right)\xi_t\\
+                                   &= \Phi_t\left( b(g) + \xi \right).
+  \end{align*}
+  Since $\xi_t$ is cyclic for $\Pi_t$, it follows that the linear span of $\Phi_t\left( \mathscr{H} \right)$ is dense in $ \mathscr{H}_t $, giving (ii). The uniqueness follows from uniqueness of the GNS construction.
+
+  Let $\left( \xi_n \right)_n$ be a sequence in $ \mathscr{H} $ diverging to infinity. Then, by (i), we have that
+  \begin{align*}
+    \iprod{\Phi_t\left( \xi_n \right)}{\Phi_t\left( \xi \right)} &= \exp\left( -t\norm{\xi_n-\xi}^2 \right).
+  \end{align*}
+  So, $\lim_{n} \iprod{\Phi_t\left( \xi_n \right)}{\Phi_t\left( \xi \right)} = 0$ since $t $ is positive. Since the linear span of the $\Phi_t\left( \xi \right)$ is dense, and $\left( \Phi_t\left( \xi_n \right) \right)_{n}$ is bounded, we obtain that $\Phi_t\left( \xi_n \right)\to 0$ in the weak topology.
+
+  Suppose $\alpha$ has a fixed point $\xi\in \mathscr{H}$. Then, $\Phi_t\left( \xi \right)$ is a fixed unit vector for $\pi_t\left( G \right)$.
+
+  Conversely, suppose $\alpha$ has no fixed point in $ \mathscr{H} $. Then, all the orbits of $\alpha$ are unbounded. Let $\zeta\in \mathscr{H}_t$ be a fixed vector for $\pi_t\left( G \right)$. We will show that $\zeta = 0$. Given arbitrary $\xi\in \mathscr{H}$, let $\left( g_n \right)_n$ be such that $\lim_{n}\norm{\alpha_{g_n}\xi} = \infty$. Since the sequence $ \left( \Phi_t\left( \alpha_{g_n}\xi \right) \right)_{n} $ converges weakly to zero, we obtain that
+  \begin{align*}
+    \iprod{\Phi_t\left( \xi \right)}{\zeta} &= \lim_{n} \iprod{\Phi_t\left( \xi \right)}{\pi_t\left( g_n^{-1} \right)\xi}\\
+                                            &= \lim_{n} \iprod{\pi_t\left( g_n \right)\Phi_t\left( \xi \right)}{\zeta}\\
+                                            &= \lim_{n} \iprod{\Phi_t\left( \alpha_{g_n}\xi \right)}{\zeta}\\
+                                            &= 0,
+  \end{align*}
+  since $\zeta$ is fixed by $\pi_t\left( G \right)$. Since the $\Phi_t\left( \xi \right)$ are a total subset, we obtain the desired result.
+\end{proof}
+We note that $Z^1\left( G,\pi \right)$ can be equipped with the topology of uniform convergence in compact sets. In particular, we will relate the existence of almost invariant vectors with the closure (or lack thereof) of $B^1\left( G,\pi \right)\subseteq Z^1\left( G,\pi \right)$.
+\begin{proposition}
+  Let $G$ be a locally compact group, and let $\pi$ be an orthogonal representation of $G$ on a real Hilbert space $ \mathscr{H} $ with no nonzero invariant vectors.
+  \begin{enumerate}[(i)]
+    \item If $\pi$ does not have almost invariant vectors, then $B^1\left( G,\pi \right)$ is closed in $Z^1\left( G,\pi \right)$.
+    \item If $G$ is $\sigma$-compact, then the converse holds. That is, if $\pi$ has almost invariant vectors, then $B^1\left( G,\pi \right)$ is not closed in $Z^1\left( G,\pi \right)$, so that $H^1\left( G,\pi \right)\neq 0$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Let $\Phi\colon \mathscr{H}\to B^1\left( G,\pi \right)$ be defined by $\xi\mapsto \pi\left( \cdot \right)\xi - \xi$. We have that $\Phi$ is linear, continuous, and surjective. Since $\pi$ has no nonzero invariant vectors, we have that $\Phi$ is also injective.
+  \begin{enumerate}[(i)]
+    \item Suppose $\pi$ doesn't have almost invariant vectors. Then, there exists a compact subset $Q$ of $G$ and $\ve > 0$ such that
+      \begin{align*}
+        p_{Q}\left( \Phi\left( \xi \right) \right) &\coloneq \sup_{g\in Q} \norm{\pi_g\xi - \xi}\\
+                                                   &\geq \ve\norm{\xi}.
+      \end{align*}
+      Let $\left( \xi_i \right)_i$ be a net of vectors converging to $b\in Z^1\left( G,\pi \right)$. Then, there exists a subsequence such that $\lim_{n}p_Q\left( \Phi\left( \xi_n \right)-b \right) = 0$. Since $\left( \xi_n \right)_n$ is Cauchy, it converges to some $\xi\in \mathscr{H}$. Then, $\Phi\left( \xi \right) = b$, so that $B^1\left( G,\pi \right)$ is closed.
+    \item Suppose $B^1\left( G,\pi \right)$ is closed in $Z^1\left( G,\pi \right)$. Since $G$ is $\sigma$-compact, we have that $Z^1\left( G,\pi \right)$ and $B^1\left( G,\pi \right)$ are Fréchet spaces. By the open mapping theorem, we have that $\Phi$ is bounded below. Thus, there exists a compact subset $Q$ of $G$ and some $\ve > 0$ such that
+      \begin{align*}
+        p_Q\left( \Phi\left( \xi \right) \right) &= \sup_{g\in Q} \norm{\pi_g\xi-\xi}\\
+                                                 &\geq \ve\norm{\xi}
+      \end{align*}
+      for all $\xi\in \mathscr{H}$. Thus, $\pi$ does not have almost invariant vectors.
+  \end{enumerate}
+\end{proof}
+\begin{theorem}[Delorme--Guichardet Theorem]
+  Let $G$ be a topological group.
+  \begin{enumerate}[(i)]
+    \item If $G$ has (T), then $G$ has (FH).
+    \item If $G$ is a $\sigma$-compact locally compact group, and $G$ has (FH), then $G$ has (T).
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\hfill
+  \begin{enumerate}[(i)]
+    \item Suppose $G$ does not have (FH). Then, there exists an affine isometric action $\alpha$ of $G$ without fixed points. For any $t > 0$, let $\left( \mathscr{H}_t,\Phi_t,\pi_t \right)$ be the GNS construction associated to $\alpha$ where we have that $ \iprod{\Phi_t\left( \xi \right)}{\Phi_t\left( \eta \right)} = \exp\left( -t\norm{\xi-\eta}^2 \right) $ and $\pi_t(g)\Phi_t\left( \xi \right) = \Phi_t\left( \alpha_g\xi \right)$. Set
+        \begin{align*}
+          \pi &\coloneq \bigoplus_{n=1}^{\infty} \pi_{1/n}
+        \end{align*}
+      The representation $\pi_t$ has no nonzero invariant vectors for any $t > 0$. So, $\pi$ has no nonzero invariant vectors. Conversely, $\pi$ does have almost invariant vectors. So, $G$ does not have (T).
+    \item Suppose $G$ is a $\sigma$-compact locally compact group that does not have (T). Then, there exists a unitary representation $\pi$ of $G$ on a complex Hilbert space $ \mathscr{H} $ that has almost invariant vectors, but has no nonzero invariant vectors. Viewing this as an orthogonal representation on a real Hilbert space, we have that the realification $\pi_{\R}$ has almost invariant vectors and no invariant vectors. Thus, $H^1\left( T,\pi_{\R} \right)\neq 0$, whence $G$ has (FH).
+  \end{enumerate}
+\end{proof}
+\subsection{Reduced Cohomology}%
+Given an orthogonal representation $\pi$ of a topological group $G$, the space $Z^1\left( G,\pi \right)$ of cocycles with coefficients in $\pi$ can be equipped with the topology of uniform convergence on compact subsets. This allows us to study the \textit{reduced} cohomology
+\begin{align*}
+  \overline{H^1}\left( G,\pi \right) &= \frac{Z^1\left( G,\pi \right)}{ \overline{B^1\left( G,\pi \right)} },
+\end{align*}
+where we take the closure of $B^1\left( G,\pi \right)$ in $Z^1\left( G,\pi \right)$. 
+\begin{definition}
+  Let $\alpha$ be an affine isometric action of $G$ on $ \mathscr{H} $. We say $\alpha$ has almost fixed points if for every compact $Q\subseteq G$ and every $\ve > 0$, there exists $x\in \mathscr{H}$ such that 
+  \begin{align*}
+    \sup_{g\in Q}\norm{\alpha_gx - x} &< \ve.
+  \end{align*}
+\end{definition}
+\begin{proposition}
+  Let $\pi$ be an orthogonal representation of the topological group $G$ on a real Hilbert space $ \mathscr{H} $. Let $b\in Z^1\left( G,\pi \right)$ with associated affine isometric action $\alpha$. The following are equivalent:
+  \begin{enumerate}[(i)]
+    \item $b\in \overline{B^1\left( G,\pi \right)}$;
+    \item $\alpha$ has almost fixed points.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Let $Q$ be a compact subset of $G$ and let $\ve > 0$. For any $g\in G$ and $\xi\in \mathscr{H}$, we have
+  \begin{align*}
+    \norm{b(g) - \left( \pi_g\xi - \xi \right)} &= \norm{\alpha_g\left( -\xi \right) - \left( -\xi \right)}.
+  \end{align*}
+  If $b\in \overline{B^1\left( G,\pi \right)}$, there exists $\xi\in \mathscr{H}$ such that
+  \begin{align*}
+    \norm{b(g) - \left( \pi_g\xi - \xi \right)} &< \ve
+  \end{align*}
+  for all $g\in Q$, so that $\alpha$ has almost fixed points. Conversely, if $\alpha$ has almost fixed points, then there exists $\xi\in \mathscr{H}$ such that
+  \begin{align*}
+    \norm{\alpha_g\left( -\xi \right) - \left( -\xi \right)} &< \ve
+  \end{align*}
+  for all $g\in Q$, so that $b\in \overline{B^1\left( G,\pi \right)}$.
+\end{proof}
+Given a function $\psi$ of conditionally negative type, there is a real Hilbert space $ \mathscr{H}_{\psi} $ and an affine isometric action $\alpha_{\psi}$ such that $\psi(g) = \norm{\alpha_{\psi}(g)(0)}^2$, and the linear span of the $\alpha_{\psi}(g)(0)$ is dense in $ \mathscr{H}_{\psi} $. Let $\pi_{\psi}$ be the linear part of $\alpha_{\psi}$ and $b_{\psi}$ the corresponding cocycle. That is, $b_{\psi}(g) = \alpha_{\psi}(g)(0)$. We will call $\left( \mathscr{H}_{\psi},\pi_{\psi},b_{\psi} \right)$ the triple associated to $\psi$.
+\begin{lemma}
+  Let $\psi$ be a function of conditionally negative type on $G$, and let $\left( \mathscr{H}_{\psi},\pi_{\psi},b_{\psi} \right)$ be the associated triple. For any $g,h\in G$, we have
+  \begin{align*}
+    \iprod{b_{\psi}(g)}{b_{\psi}(h)} &= \frac{1}{2}\left( \psi(g) + \psi(h) - \psi\left( h^{-1}g \right) \right).
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  By the parallelogram identity, we have
+  \begin{align*}
+    \iprod{\alpha_{\psi}(g)(0)}{\alpha_{\psi}(h)(0)} &= \frac{1}{2}\left( \norm{\alpha_{\psi}(g)(0)}^2 + \norm{\alpha_{\psi}(h)(0)}^2 - \norm{\alpha_{\psi}(g)(0) - \alpha_{\psi}(h)(0)}^2 \right)\\
+                                                     &= \frac{1}{2}\left( \norm{\alpha_{\psi}(g)(0)}^2 + \norm{\alpha_{\psi}(h)(0)}^2 - \norm{\alpha_{\psi}\left( h^{-1}g \right)(0)}^2 \right)\\
+                                                     &= \frac{1}{2}\left( \psi(g) + \psi(h) - \psi\left( h^{-1}g \right) \right).
+  \end{align*}
+\end{proof}
+\begin{proposition}
+  Suppose $\psi$ is a function of conditionally negative type on $G$, and $\left( \mathscr{H}_{\psi},\pi_{\psi},b_{\psi} \right)$ is the associated triple. The following are equivalent:
+  \begin{enumerate}[(i)]
+    \item $b_{\psi}\in \overline{B^1\left( G,\pi \right)}$;
+    \item for all compact subsets $Q$ of $G$ and every $\ve > 0$, there exist $a_1,\dots,a_n \in \R$ with $\sum_{i=1}^{n}a_i = 1$ and $g_1,\dots,g_n\in G$ such that
+      \begin{align*}
+        \sum_{i,j=1}^{n}a_ia_j \left( \psi\left( g_j^{-1}gg_i \right)-\psi\left( g_j^{-1}g_i \right) \right) &< \ve
+      \end{align*}
+      for all $g\in Q$.
+  \end{enumerate}
+  Moreover, if $G$ is compactly generated and locally compact, with $Q$ a compact generating set of $G$, then it is sufficient to verify (ii) on the generating set $Q$.
+\end{proposition}
+\begin{proof}
+  We only need to show that (ii) holds if and only if the action $\alpha_{\psi}$ has almost fixed points. We have for any $a_1,\dots,a_n\in \R$ with $\sum_{i=1}^{n}a_i = 1$ and any $g,g_1,\dots,g_n\in G$ that
+  \begin{align*}
+    \norm{\alpha_{\psi}(g)\left( \sum_{i=1}^{n}a_ib_{\psi}\left( g_i \right) \right) - \sum_{i=1}^{n}a_ib_{\psi}\left( g_i \right)}^2 &= \norm{\sum_{i=1}^{n}a_i\left( b_{\psi}\left( gg_i \right)-b_{\psi}\left( g_i \right) \right)}^2\\
+                                                     &= \sum_{i,j=1}^{n}a_ia_j\left( \psi\left( g_j^{-1}gg_i \right) - \psi\left( g_j^{-1}g_i \right) \right).
+  \end{align*}
+  If the condition is satisfied, then $\sum_{i=1}^{n}a_ib_{\psi}\left( g_i \right)$ is a point in $ \mathscr{H}_{\psi} $ moved under $\alpha_{\psi}(g)$ by less than $\ve$ for all $g\in Q$. So, $\alpha_{\psi}$ has almost fixed points, giving (ii) implies (i).
+
+  Conversely, assume that $\alpha_{\psi}$ has almost fixed points. Let $ \mathcal{C} $ be the convex hull of $\set{b_{\psi}(g) : g\in G}$. Then, $ \mathcal{C} $ is invariant under $\alpha_{\psi}(G)$. The closure $ \overline{\mathcal{C}} $ is a closed convex subset of $ \mathscr{H}_{\psi} $. By the Hilbert projection theorem, it follows that for every $\xi\in \mathscr{H}_{\psi}$ there is a unique vector $P_{\mathcal{C}}\left( \xi \right)\in \overline{\mathcal{C}}$ of minimal distance from $\xi$, and $ P_{\mathcal{C}} $ is a contractive map. Since $ \overline{\mathcal{C}} $ is $\alpha_{\psi}(G)$-invariant, it follows that $P_{\mathcal{C}}$ is $\alpha_{\psi}(G)$-equivariant.
+
+  Let $Q$ be compact. Find $\xi\in \mathscr{H}_{\psi}$ such that
+  \begin{align*}
+    \norm{\alpha_{\psi}(g)\xi - \xi} &< \sqrt{\ve}
+  \end{align*}
+  for all $g\in Q$. So, we have
+  \begin{align*}
+    \norm{\alpha_{\psi}P_{\mathcal{C}}\xi - P_{\mathcal{C}}\xi} &< \sqrt{\ve}.
+  \end{align*}
+  For any $\eta\in \mathcal{C}$ close enough to $P_{\mathcal{C}}\left( \xi \right)$, we have that
+  \begin{align*}
+    \norm{\alpha_{\psi}(g)\eta - \eta} &< \sqrt{\ve}
+  \end{align*}
+  for all $g\in Q$. Writing
+  \begin{align*}
+    \eta &= \sum_{i=1}^{n}a_i b_{\psi}\left( g_i \right)
+  \end{align*}
+  as a convex combination for some $g_1,\dots,g_n\in G$, we obtain that
+  \begin{align*}
+    \sum_{i,j=1}^{n} a_ia_j \left( \psi\left( g_j^{-1}gg_i \right) - \psi\left( g_j^{-1}g_i \right) \right) &< \ve.
+  \end{align*}
+  Finally, we will show that if $Q$ is a generating set, (i) holds. Let $K$ be an arbitrary compact subset of $G$ and $\ve > 0$. Then, $K\subseteq \left( Q \cup Q^{-1} \right)^{n}$ for some $n$, so we may find $v\in \mathscr{H}$ such that $\norm{\alpha_{\psi}(g)v-v} < \ve/n$. Since $\alpha_{\psi}\left( g^{-1} \right)$ is an isometry, the inequality holds for all $g\in Q^{-1}$. Thus, for any $g\in K$, there is $g_1,\dots,g_n\in Q\cup Q^{-1}$ such that $g = g_1g_2\cdots g_n$. By the triangle inequality and isometry, we obtain that
+  \begin{align*}
+    \norm{\alpha_{\psi}(g)v-v} &< n\frac{\ve}{n}\\
+                               &= \ve.
+  \end{align*}
+  So, $\alpha_{\psi}$ has almost fixed points.
+\end{proof}
+\nocite{kazhdan_property_t}
+\printbibliography
+\end{document}

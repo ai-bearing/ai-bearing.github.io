@@ -91,7 +91,7 @@ We note in the following statement that in most settings (i.e., standard probabi
 \begin{definition}
   A family of subsets $\mathcal{K}$ is called a \textit{compact approximating class} for $ \mu $ if
   \begin{itemize}
-    \item it is a compact class, in the sense that if $\bigcap_{n=1}^{\infty}K_n = \emptyset$ for some family of $K_n\in \mathcal{K}$, then there is some $N$ such that $\bigcap_{n=1}^{N}K_n = \emptyset$;
+    \item it is a compact class, in the sense that if $\bigcap_{n=1}^{\infty}K_n = \emptyset$ for some countable family of $K_n\in \mathcal{K}$, then there is some $N$ such that $\bigcap_{n=1}^{N}K_n = \emptyset$;
     \item for every $A\in \mathcal{A}$ and every $\ve > 0$, there exists $K_{\ve}\in \mathcal{K}$ and $A_{\ve}\in \mathcal{A}$ such that $A_{\ve}\subseteq K_{\ve}\subseteq A$ and $\mu\left( A\setminus A_{\ve} \right) < \ve$
   \end{itemize}
 \end{definition}
@@ -366,6 +366,55 @@ It's useful to note that if there exist regular conditional measures $\mu\left( 
 \begin{theorem}
   Let $\left( X,\mathcal{F},\mu \right)$ be a probability space, and let $\mathcal{B}$ be a sub-$\sigma$-algebra in $\mathcal{F}$ such that $\mu|_{\mathcal{B}}$ is complete. Suppose there is a compact class $\mathcal{K}\subseteq \mathcal{F}$ closed under finite unions and countable intersections containing $\emptyset$ and approximating $\mu$. Then, there is a disintegration $\set{\left( \mathcal{F}_x,\mu\left( \cdot,x \right) \right) : x\in X}$ with respect to $\mathcal{B}$ such that for every $x\in X$, $\mu\left( \cdot,x \right)$ is a probability measure, the class $\mathcal{K}$ belongs to $\mathcal{F}_x$, and approximates $\mu\left( \cdot,x \right)$ on $\mathcal{F}_x$.
 \end{theorem}
+\begin{proof}
+  Let $L$ be a lifting on $\left( X,\mathcal{B},\mu|_{\mathcal{B}} \right)$. For every $A\in \mathcal{F}$, fix a conditional expectation $E\left[ 1_A|\mathcal{B} \right]$. Finally, set
+  \begin{align*}
+    \beta_x\left( K \right) &= L\left( E\left[ 1_K|\mathcal{B} \right] \right)(x).
+  \end{align*}
+  By the properties of conditional expectations and liftings, we have that $\beta_x$ is monotone, satisfies
+  \begin{align*}
+    \beta_x\left( \emptyset \right) &= 0
+    \beta_x\left( E_1\cup E_2 \right) + \beta_x\left( E_1\cap E_2 \right) &= \beta_x\left( E_1 \right) + \beta_x\left( E_2 \right)\\
+    \beta\left( X \right) &= 1.
+  \end{align*}
+  So, by a standard extension argument, there is a function $\zeta_x$ on $\mathcal{K}$ such that $\zeta_x\geq \beta_x$, $\zeta_x\left( X \right) = 1$, and $\zeta_x\left( K \right) + \left( \zeta_x \right)_{\ast}\left( X\setminus K \right) = 1$ for all $K\in \mathcal{K}$. Take the $\sigma$-algebra of measurable subsets
+  \begin{align*}
+    \mathcal{F}_x &= \set{E\in \mathcal{F} : \left( \zeta_x \right)_{\ast}\left( E \right) + \left( \zeta_x \right)_{\ast}\left( X\setminus E \right) = 1},
+  \end{align*}
+  and define $\mu\left( \cdot,x \right)$ as the restriction of the inner measure $\left( \zeta_x \right)_{\ast}$ to $\mathcal{F}_x$. By the Carathéodory Extension Theorem, we have that $\mathcal{F}_x$ is a $\sigma$-algebra and $\mu\left( \cdot,x \right)$ is a countably additive measure on $\mathcal{F}_x$, with $\mathcal{K}$ contained in $\mathcal{F}_x$ approximating the measure $\mu\left( \cdot,x \right)$.
+
+  We claim that $\set{\mu\left( \cdot,x \right) : x\in X}$ is our desired disintegration. Let $A\in \mathcal{F}$. There are increasing sequences $\set{K_n : n\in \N}$ and $\set{L_n : n\in \N}$ such that $K_n\subseteq A$, $L_n\subseteq X\setminus A$, $\mu\left( K_n \right)\to \mu\left( A \right)$, and $\mu\left( L_n \right) \to \mu\left( X\setminus A \right)$. For any $B\in \mathcal{B}$, monotone convergence gives
+  \begin{align*}
+    \mu\left( B\cap A \right) &= \lim_{n\to\infty} \mu\left( B\cap K_n \right)\\
+                              &= \lim_{n\to\infty} \int_{B}^{} E\left[ 1_{K_n}| \mathcal{B} \right]\:d\mu(x)\\
+                              &= \lim_{n\to\infty} \int_{B}^{} \beta_x\left( K_n \right)\:d\mu(x)\\
+                              &= \int_{B}^{} \lim_{n\to\infty} \beta_x\left( K_n \right)\:d\mu(x).
+  \end{align*}
+  Similarly, we may verify
+  \begin{align*}
+    \mu\left( B\cap A \right) &= \mu\left( B \right) - \mu\left( B\cap \left( X\setminus A \right) \right)\\
+                              &= \int_{B}^{} \lim_{n\to\infty}\left( 1-\beta_x\left( L_n \right) \right)\:d\mu(x).
+  \end{align*}
+  We have the inequalities
+  \begin{align*}
+    \lim_{n\to\infty} \beta_x\left( K_n \right) &\leq \left( \zeta_x \right)_{\ast}\left( A \right)\\
+                                                &\leq 1- \left( \zeta_x \right)_{\ast}\left( X\setminus A \right)\\
+                                                &\leq 1-\lim_{n\to\infty} \beta_x\left( L_n \right).
+  \end{align*}
+  So, for $\mu|_{\mathcal{B}}$-a.e. $x$, we have that $\left( \zeta_x \right)_{\ast}\left( A \right) = 1 - \left( \zeta_x \right)\left( X\setminus A \right)$ and
+  \begin{align*}
+    \int_{B}^{} \left( \zeta_x \right)_{\ast}\left( A \right)\:d\mu(x) &= \mu\left( B\cap A \right).
+  \end{align*}
+  So, we have that for $\mu|_{\mathcal{B}}$-a.e. $x$, it is the case that $A\in \mathcal{F}_x$ and
+  \begin{align*}
+    \mu\left( A,x \right) &= \left( \zeta_x \right)_{\ast}\left( A \right)\\
+                          &= \lim_{n\to\infty} \beta_x\left( K_n \right).
+  \end{align*}
+  Thus, $\mu\left( A,x \right)$ is measurable with respect to $\mu|_{\mathcal{B}}$, and we obtain the desired equality
+  \begin{align*}
+    \mu\left( A\cap B \right) &= \int_{B}^{} \mu\left( A,x \right)\:d\mu(x).
+  \end{align*}
+\end{proof}
 \nocite{measure_theory_bogachev,einsiedler_and_ward}
 \printbibliography
 \end{document}

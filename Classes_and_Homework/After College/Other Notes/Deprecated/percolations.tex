@@ -1,0 +1,158 @@
+\documentclass[10pt]{mypackage}
+
+\usepackage[uprightgreeks,noDcommand,nofligatures]{kpfonts}
+\renewcommand{\coloneq}{\coloneqq}
+\renewcommand{\eqcolon}{\eqqcolon}
+%\usepackage{dsfont}
+%\renewcommand{\mathbb}{\mathds}
+%\usepackage{homework}
+\usepackage{notes}
+
+\usepackage[ backend=bibtex, style = alphabetic, sorting=ynt ]{biblatex}
+\addbibresource{../all_references.bib}
+
+\usepackage{parskip}
+\frenchspacing
+
+\fancyhf{}
+\fancyhead[R]{Avinash Iyer}
+\fancyhead[L]{Networks and Percolations}
+\fancyfoot[C]{\thepage}
+
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+\RaggedRight
+\section{Networks of Markov Chains}%
+\begin{center}
+  \renewcommand{\arraystretch}{2}
+  \begin{tabular}{c|c}
+    Term & Definition\\
+    \hline
+    Conductance between $x,y\in X$ & $c\left( x,y \right) \coloneq m(x)p\left( x,y \right)$\\
+    Resistance between $x,y\in X$ & $\ds r\left( x,y \right) = \frac{1}{c\left( x,y \right)}$\\
+    Resistance along edge $e\in E$ & $\ds r\left( e \right) = \frac{1}{c\left( e^{+},e^{-} \right)}$\\
+    Harmonic Function & $\ds f(x) = \sum_{x\sim y}p\left( x,y \right)f(y)$\\
+    Voltage $v$ & $v$ is harmonic outside $A\cup Z$\\
+    Current & $i\left( x,y \right) = c\left( x,y \right)\left( v(x)-v(y) \right)$\\
+    $L^2\left( X,m \right)$ & $\ds \set{f\in \R^X : \sum_{x\in X}m(x)f(x)^2 < \infty},~\iprod{f}{g}_X = \sum_{x\in E} m(x)f(x)g(x)$\\
+    $L^2\left( E,r \right)$ & $\ds \set{u\in \R^E : \sum_{e\in E} r(e)u(e)^2 < \infty},~\iprod{u}{v}_E = \sum_{e\in E}r(e)u(e)v(e)$\\
+    Discrete Gradient $\nabla\colon \R^X\to \R^E$ & $\ds\nabla f(e) = \frac{1}{r(e)}\left( f\left( e^+ \right) - f\left( e^{-} \right) \right)$\\
+    Adjoint Discrete Gradient $\nabla^{\ast}\colon \R^E\to \R^X$ & $\ds \nabla^{\ast}u(x) = \frac{1}{m(x)} \left( \sum_{e^{+}=x}u(e) - \sum_{e^{-}=x}u(e) \right)$
+  \end{tabular}
+\end{center}
+Consider a Markov chain $\left( X,P \right)$. Recall that $X$ is reversible if there is a function $m\colon X\to (0,\infty)$ such that $m\left( x \right)p\left( x,y \right) = m(y)p\left( y,x \right)$ for all $x,y\in X$. We define $c\left( x,y \right)\coloneq m\left( x \right)p\left( x,y \right)$ to be the \textit{conductance}. We let $x\sim y$ in $X$ if $p\left( x,y \right) > 0$, and note that this defines an equivalence relation.
+
+Given such a Markov chain and stopping times $T_A$ and $T_Z$, where $A$ and $Z$ are disjoint subsets of $X$, we may consider the function
+\begin{align*}
+  F(x) &= \mathbb{P}_x\left( T_A < T_Z \right).
+\end{align*}
+Then, we observe that $F|_{A} = 1$, $F|_{Z} = 0$, and for any $x\notin A\cup Z$, we have
+\begin{align*}
+  F(x) &= \sum_{x\sim y} p\left( x,y \right) F(y).
+\end{align*}
+In the reversible case, we may thus write
+\begin{align*}
+  F(x) &= \frac{1}{m(x)} \sum_{x\sim y}c\left( x,y \right)F(y).
+\end{align*}
+Recall that the simple random walk occurs when one assigns weight $m\equiv 1$, so that $p\left( x,y \right) = p\left( y,x \right)$, and thus we may write
+\begin{align*}
+  F(x) &= \frac{1}{\deg\left( x \right)} \sum_{x\sim y} F(y),
+\end{align*}
+where $\deg\left( x \right)$ is the degree of the vertex $x$ in the graph description of $\left( X,P \right)$.
+
+A function $f\colon X\to (0,\infty)$ is called harmonic at $x$ if
+\begin{align*}
+  f\left( x \right) &= \sum_{x\sim y} p\left( x,y \right)f(y).
+\end{align*}
+This is analogous to the mean value property for harmonic functions that appears in e.g. complex analysis and potential theory.
+
+Given subsets $A$ and $Z$ of a network, a function like $F$ that is harmonic outside $A\cup Z$ is called a voltage. We will specify the voltage to be $1$ on $A$ and $0$ on $Z$. Given such a voltage function, we may define a current
+\begin{align*}
+  i\left( x,y \right) &= c\left( x,y \right)\left( v(x)-v(y) \right).
+\end{align*}
+Analogously, we define the ``resistance'' to be given by $r\left( x,y \right) = \frac{1}{c\left( x,y \right)}$. We observe that $i\left( x,y \right) = -i\left( y,x \right)$. Whenever $v$ is harmonic at a vertex, then we observe that
+\begin{align*}
+  0 &= v(x)\sum_{x\sim y} c\left( x,y \right) - \sum_{x\sim y} c\left( x,y \right)v(y)\\
+    &= \sum_{x\sim y}i\left( x,y \right).
+\end{align*}
+More generally, a function $\theta\colon X\times X\to (0,\infty)$ is called a \textit{flow} between $A$ and $Z$ if $\theta\left( x,y \right) = -\theta\left( y,x \right)$ and $\sum_{x\sim y}\theta\left( x,y \right) = 0$ for all $x\notin A\cup Z$.
+
+Suppose $v$ is a voltage. When we let $A = \set{a}$ be a singleton, we may wonder what the probability is that a random walk at $a$ will hit $Z$ before it returns to $a$. We let $T_a^{+}$ be the stopping time \textit{after} starting the random walk at $a$. That is, we want to find $ \mathbb{P}_a\left( T_Z < T_a^{+} \right) $. If we let $v(a)$ be the voltage at $a$ and $0$ at $Z$, then since $v$ is linear in $v(a)$ by the superposition principle, it follows that $ \mathbb{P}_x\left( T_a < T_Z \right) = \frac{v(x)}{v(a)} $, so that
+\begin{align*}
+  \mathbb{P}_a\left( T_Z < T_a^{+} \right) &= \sum_{x} p\left( a,x \right) \left( 1- \mathbb{P}_x\left( T_a < T_z \right) \right)\\
+                                           &= \sum_{x} \frac{c\left( a,x \right)}{m(x)} \left( 1- \frac{v(x)}{v(a)} \right)\\
+                                           &= \frac{1}{v(a)m(a)} \sum_{x} c\left( a,x \right)\left( v(a)-v(x) \right)\\
+                                           &= \frac{1}{v(a)m(a)}\sum_{x} i\left( a,x \right).
+\end{align*}
+So, we have
+\begin{align*}
+  v\left( a \right) &= \frac{\sum_{x}i\left( a,x \right)}{m(a) \mathbb{P}_a\left( T_Z < T_a^{+} \right)}.
+\end{align*}
+The sum $\sum_{x}i\left( a,x \right)$ is the total amount of the current flowing into the circuit at $a$, so we may regard the entire circuit between $a$ and $Z$ as a single conductor of effective conductance $C_{\operatorname{eff}} \coloneq m(a) \mathbb{P}_a\left( T_a^{+} < T_Z \right)$. We define $\mathcal{C}\left( a\leftrightarrow Z \right)$ to be this quantity. The effective resistance $\mathcal{R}\left( a\leftrightarrow Z \right)$ is the reciprocal of effective conductance. If $a\in Z$, then $\mathcal{R}\left( a\leftrightarrow Z \right)\coloneq 0$.
+
+The number of visits to $a$ before hitting $Z$ is a geometric variable with mean $ \mathbb{P}_a\left( T_a^{+} < T_Z \right)^{-1} = m(a) \mathcal{R}\left( a\leftrightarrow Z \right) $. We may write it as $m(a)v(a)$ when unit current is flowing from $a$ to $Z$ and voltage is $0$ on $Z$.
+
+The \textit{Green's function} for the walk absorbed at $Z$ is defined as follows. Suppose $ \mathcal{G}_Z\left( a,x \right) $ is the expected number of visits to $x$ strictly before hitting $Z$ upon a random walk started at $a$. In particular, $\mathcal{G}_Z\left( a,x \right) = 0$ for any $x\in Z$, and
+\begin{align*}
+  \mathcal{G}_Z\left( a,a \right) &= \mathbb{P}_a\left( T_a^{+} < T_Z \right)\\
+                                  &= m(a) \mathcal{R}\left( a\leftrightarrow Z \right).
+\end{align*}
+If we scale such that the total current flow is $1$, we have that if we define a voltage on $\set{a}\cup Z$ such that a unit current flows from $a$ to $Z$ with voltage $0$ on $Z$, then $v(x) = \frac{\mathcal{G}_Z\left( a,x \right)}{m(x)}$.
+\section{Percolations}%
+Consider an infinite locally finite graph $\mathcal{G} = \left( V,E \right)$. Let $\Gamma\subseteq \aut\left( \mathcal{G} \right)$ be a countable discrete subgroup that acts transitively on $\mathcal{G}$. In the special case when $\mathcal{G} = \operatorname{Cay}\left( \Gamma,S \right)$ for some finitely generated group $\Gamma$, we regard $\Gamma$ as a discrete subgroup of $\aut\left( \mathcal{G} \right)$.
+
+Let $\set{0,1}^{E}$ be the standard Borel space of all subsets of $E$. We will regard elements as functions $\omega\colon E\to \set{0,1}$. The group $\Gamma$ acts on $\set{0,1}^{E}$ by saying that $g.\omega(e) = \omega\left( g^{-1}.e \right)$. A $\Gamma$-invariant \textit{bond percolation} $ \mathbb{P} $ on $\mathcal{G}$ is a $\Gamma$-invariant probability measure on $\set{0,1}^{E}$.
+
+The percolation $ \mathbb{P} $ is ergodic if the probability measure-preserving action $\Gamma\curvearrowright \left( \set{0,1}^{E}, \mathbb{P} \right)$ is ergodic. For instance, if $\Gamma$ has infinite orbits, the action is ergodic, following from the fact that if $A,B\subseteq \set{0,1}^{E}$ are Borel cylinder subsets, then there is a finite subset $F\subseteq \Gamma$ such that $ \mathbb{P}\left( g.A\cap B \right)\neq \mathbb{P}\left( A \right) \mathbb{P}\left( B \right)$ for any $g\in F$ (i.e., ones where $g$ does not translate coordinates enough to make $A$ and $B$ probabilistically independent), so that for all $g\in \Gamma\setminus F$, we have that $ \mathbb{P}\left( g.A\cap B \right) =  \mathbb{P}\left( A \right) \mathbb{P}\left( B \right)$. Bootstrapping yields that $ \mathbb{P} $ is mixing, so that $ \mathbb{P} $ is ergodic.
+
+An element $\omega$ can be regarded as a $\set{0,1}^{E}$-valued random variable with law given by $ \mathbb{P} $. Given a measurable subset $A\subseteq \set{0,1}^{E}$ and an edge $e\in E$, we will define
+\begin{align*}
+  \Pi_{e}A &\coloneq \set{\max\left(\omega, 1_{\set{e}}\right) : \omega\in A}\\
+  \Pi_{\lnot e}A &\coloneq \set{ \omega 1_{E\setminus \set{e}} : \omega\in A }.
+\end{align*}
+Equivalently, given an element $\omega\in A$, which we view as a subset of $E$, we take the union of $\omega$ with $\set{e}$ in $\Pi_{e}A$, while we subtract the $\set{e}$ in the case $\Pi_{\lnot e}A$. We say the percolation $ \mathbb{P} $ is insertion tolerant if $ \mathbb{P}\left( \Pi_{e}A \right) > 0 $ when $ \mathbb{P}\left( A \right) > 0 $, and we say it is deletion tolerant if $ \mathbb{P}\left( \Pi_{\lnot e}A \right) > 0 $ if $ \mathbb{P}\left( A \right) > 0 $.
+
+Fix $0\leq p \leq 1$. The Bernoulli $(p)$ bond percolation is the product measure $ \mathbb{P}_p\coloneq \left( \left( 1-p \right)\delta_0 + p\delta_1\right)^{\otimes E} $. That is, we independently choose edges of $ \mathcal{G} $ to be kept with probability $p$ and removed with probability $\left( 1-p \right)$. This percolation is $\Gamma$-invariant. If the action of $\Gamma$ on $E$ has infinite orbits, then $ \mathbb{P}_p $ is ergodic. Moreover, $ \mathbb{P}_p $ is insertion and deletion tolerant whenever $p\neq 0$ and $p\neq 1$.
+
+The random subgraph of $G$ that remains after the Bernoulli $(p)$ bond percolation is usually denoted $\omega$. Connected components of $\omega$ are called clusters. Given a vertex $x\in G$, we are often curious if the cluster of $x$, denoted $C\left( \omega;x \right)$ is infinite diameter. Finding an upper bound on this question can be found in basically complete generality. 
+
+We call any random subgraph $\omega$ a general percolation. If $\Pi$ is a set of edges, we say the edges of $\Pi$ \textit{separate $x$ from infinity} if $\Pi$ leaves $x$ in a component with finite diameter. Let $\set{x\leftrightarrow e}$ denote the event that $e$ is in the cluster of $x$, and $\set{x\leftrightarrow\infty}$ the event that $x$ is in a cluster of infinite diameter.
+\begin{proposition}
+  Given a general percolation on $G$, we have
+  \begin{align*}
+    P\left( x\leftrightarrow\infty \right) &\leq \inf\set{\sum_{e\in \Pi} P\left( x\leftrightarrow e \right) : \text{$\Pi$ separates $x$ from infinity}}.
+  \end{align*}
+\end{proposition}
+\begin{proof}
+  If $\Pi$ separates $x$ from infinity, then we have that
+  \begin{align*}
+    \set{x\leftrightarrow\infty} &\subseteq \bigcup_{e\in \Pi} \set{x\leftrightarrow e}.
+  \end{align*}
+\end{proof}
+We note that by the Kolmogorov Zero-One Law, we have that 
+\begin{align*}
+  \mathbb{P}_p\left( \text{$\omega$ has a cluster of infinite diameter} \right) &\in \set{0,1}.
+\end{align*}
+This probability is increasing in $p$. Rigorously, we let $U(e)$ be an i.i.d. uniform $[0,1]$ random variable indexed by the edges of $G$. Let $\omega_p$ denote the graph consisting of all vertices of $G$ and edges with $U(e) < p$. Then, the law of $\omega_p$ is precisely $ \mathbb{P}_p $. We call this the \textit{standard coupling} of the Bernoulli percolation.
+
+When $p\leq q$, it follows that the event that $\omega_p$ contains a cluster of infinite diameter is contained in the event that $\omega_q$ has a cluster of infinite diameter. The \textit{critical probability} is then defined as
+\begin{align*}
+  p_c\left( G \right) &\coloneq \sup\set{p : \mathbb{P}_p\left( \text{there exists an infinite-diameter cluster} \right) = 0}.
+\end{align*}
+If $G$ is a connected graph and $x$ is any vertex, then we may write
+\begin{align*}
+  p_c\left( G \right) &= \sup\set{p : \mathbb{P}_p\left( x\leftrightarrow\infty \right) = 0}.
+\end{align*}
+Consider some $(q)$ bond percolation on a $(p)$ bond percolation on $G$, and call this final percolation $\omega$. That is, we let $U(e)$ be the i.i.d. random variables uniformly distributed on $[0,1]$, and let $\omega_p$ be the edges with $U(e) < p$. Independent of $U$, we let $V(e)$ be i.i.d. random variables uniformly distributed on $[0,1]$, and we let $\omega_{q}$ be the edges preserved if $V(e) < q$. It follows that an edge is in the final percolation if it is preserved with probability $pq$. That is, the final iterated percolation is given by the percolation $ \mathbb{P}_{pq} $. If we consider a tail event such as the existence of an infinite cluster, it follows then that, defining
+\begin{align*}
+  f\left( \omega,q \right) &= \mathbb{P}_q\left( \text{$\omega$ has an infinite cluster} \right),
+\end{align*}
+we use Fubini's Theorem to find that
+\begin{align*}
+  \mathbb{P}_{pq}\left( \text{$G$ has an infinite cluster} \right) &= \int_{}^{} f\left( \omega,q \right)\:d \mathbb{P}_p(\omega),
+\end{align*}
+so that upon splitting into cases, we have that $p_c\left( \omega \right) = \frac{p_c(G)}{p}$ for $ \mathbb{P}_p $-almost every $\omega$.
+\nocite{kerr_and_li,topics_in_groups_and_geometry,woess_random_walks,lyons_and_peres,houdayer2011invariantpercolationmeasuredtheory}
+\printbibliography
+\end{document}
