@@ -16,7 +16,7 @@
 
 \fancyhf{}
 \fancyhead[R]{Avinash Iyer}
-\fancyhead[L]{`Geometric' Property (T)}
+\fancyhead[L]{Geometric Aspects of Property (T)}
 \fancyfoot[C]{\thepage}
 
 \setcounter{secnumdepth}{0}
@@ -30,8 +30,13 @@ We start by ``recalling'' the definition of Property (T).
     \sup_{x\in Q}\norm{\pi(x)\xi - \xi} < \ve\norm{\xi}.
   \end{align*}
   We say $Q$ is a \textit{Kazhdan set} if there exists $\ve > 0$ such that any unitary representation with a $\left( Q,\ve \right)$-invariant vector has a nonzero invariant vector. If $G$ has a compact Kazhdan set, then we say $G$ has Property (T).
+
+  We define the \textit{Kazhdan constant} associated to a compact set $Q$ and a representation $\pi$ to be given by
+  \begin{align*}
+    \kappa\left( G,Q,\pi \right) &= \inf\set{\max_{x\in Q}\norm{\pi(x)\xi-\xi} : \xi\in \mathscr{H},\norm{\xi}=1}.
+  \end{align*}
 \end{definition}
-These notes are focused on understanding the geometric criteria for Property (T). Specifically, they are notes on \cite[Ch. 2--5]{kazhdan_property_t}.
+These notes are focused on understanding geometric notions of Property (T). Specifically, they are notes on \cite[Ch. 2--6]{kazhdan_property_t}.
 \section{Cohomology}%
 Consider a real Hilbert space $\mathscr{H}$. By the Mazur--Ulam theorem, we know that any affine isometry of $\mathscr{H}$ is given by addition of a vector $\xi \in \mathscr{H}^0$, specifying an origin on $\mathscr{H}$, along with an element of $\mathcal{O}\left( \mathscr{H}^0 \right)$, the orthogonal group of $\mathscr{H}^0$. That is, we may write
 \begin{align*}
@@ -589,6 +594,7 @@ Next, we show that reduced cohomology is preserved under direct integrals.
   Moreover, the family of functions $\varphi_M$ taking $g\mapsto \norm{\pi(g)\xi_M - \xi_M}$ is equicontinuous.
 \end{lemma}
 \section{Spectral Criterion}%
+\subsection{Random Walk Overview}%
 We recall that if $\left( X,P \right)$ is an irreducible Markov chain with probability kernel $p\colon X\times X\to \R_{+}$, a \textit{stationary measure} (or invariant measure) for $\left( X,P \right)$ is a map $m\colon X\to (0,\infty)$ such that
 \begin{align*}
   m(x)p\left( x,y \right) &= m(y)p\left( y,x \right).
@@ -618,6 +624,195 @@ We may view functions on $ \mathbf{E}_P $ as functions on $X\times X$ by taking 
   \iprod{F_1}{F_2} &= \frac{1}{2}\sum_{\left( x,y \right)\in X^2} \iprod{F_1\left( x,y \right)}{F_2\left( x,y \right)}\frac{1}{c\left( x,y \right)}.
 \end{align*}
 We define the (weighted) discrete boundary $d\colon \Omega^0_{\mathscr{H}}\to \Omega^1_{\mathscr{H}}$ by $\left( df \right)\left( e \right) = c(e)\left( f\left( e^{+} \right) - f\left( e^{-} \right) \right)$.
+\begin{proposition}\hfill
+  \begin{enumerate}[(i)]
+    \item The operator $d$ is bounded, and satisfies $\norm{d}\leq \sqrt{2}$.
+    \item The adjoint of $d$ is given by $d^{\ast}\colon \Omega^1_{\mathscr{H}}\to \Omega^0_{\mathscr{H}}$, with
+      \begin{align*}
+        d^{\ast}F\left( y \right) &= \frac{1}{m(y)} \sum_{x\in X} F\left( x,y \right).
+      \end{align*}
+    \item The discrete Laplacian $\Delta$ is given by $\Delta = d^{\ast}d$, and satisfies, for any $f\in \Omega^0_{\mathscr{H}}$,
+      \begin{align*}
+        \iprod{\Delta f}{f} &= \frac{1}{2}\sum_{x,y\in X} \norm{f(y)-f(x)}^2 m(x)p\left( x,y \right)\\
+        \left( \Delta f \right)\left( x \right) &= f(x) - \sum_{x\sim y} f(y)p\left( x,y \right).
+      \end{align*}
+      Here, the notation $x\sim y$ refers to the adjacent vertices of $x$ in the graph $\mathcal{G}_P$.
+    \item Defining the Markov operator $M\in \mathcal{B}\left( \Omega^0_{\mathscr{H}} \right)$ by
+      \begin{align*}
+        \left( Mf \right)(x) &= \sum_{x\sim y}f(y)p\left( x,y \right),
+      \end{align*}
+      we have that $\norm{M}\leq 1$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  We start by observing that for any $f\in \Omega^0_{\mathscr{H}}$, we have that
+  \begin{align*}
+    \left\vert \sum_{\left( x,y \right)\in X^2} \iprod{f(y)}{f(x)}c\left( x,y \right) \right\vert &\leq \left( \sum_{\left( u,y \right)\in X^2} \norm{f(y)}^2c\left( u,y \right) \right)^{1/2} \left( \sum_{\left( x,v \right)\in X^2}\norm{f(x)}^2c\left( x,v \right) \right)^{1/2}\\
+                                            &= \left( \sum_{y\in X}\norm{f(y)}^2v\left( y \right) \right)^{1/2}\left( \sum_{x\in X}\norm{f(x)}^2v\left( x \right) \right)^{1/2}\\
+                                            &= \norm{f}^2.
+  \end{align*}
+  So, we have
+  \begin{align*}
+    \iprod{df}{df} &= \frac{1}{2}\sum_{\left( x,y \right)\in X^2} \iprod{f(y)}{f(y)}c\left( x,y \right) + \frac{1}{2}\sum_{\left( x,y \right)\in X^2} \iprod{f(x)}{f(x)} c\left( x,y \right) - \re\left( \sum_{\left( x,y \right)\in X^2} \iprod{f(y)}{f(x)}c\left( x,y \right) \right)\\
+                   &\leq \frac{1}{2}\norm{f}^2 + \frac{1}{2}\norm{f}^2 + \norm{f}^2\\
+                   &= 2\norm{f}^2.
+  \end{align*}
+  We notice then that
+  \begin{align*}
+    \iprod{Mf}{f} &= \sum_{x\in X} \iprod{\left( Mf \right)(x)}{f(x)} m(x)\\
+                  &= \sum_{x\in X}\sum_{y\sim x} \iprod{f(y)}{f(x)} c\left( x,y \right),
+  \end{align*}
+  so by the earlier inequality, it follows that $\norm{M}\leq 1$.
+\end{proof}
+We now specialize to the case of finite sets. If $X$ is a finite set of cardinality $n$, and $m$ is a stationary measure for $p$, then we define
+\begin{align*}
+  \Omega^0_{\mathscr{H}}\left( X \right)_0 &= \set{f\in \Omega^0_{\mathscr{H}} : \sum_{x\in X}f(x)m(x) = 0}\\
+                                           &= \C1^{\perp}.
+\end{align*}
+When $\mathscr{H} = \C$, then the operator $\Delta$ on has exactly $n$ real eigenvalues (with multiplicity) due to the fact that $\Delta$ is self-adjoint, and we order them as
+\begin{align*}
+  0 = \lambda_0 \leq \lambda_1\leq\cdots\leq \lambda_{n-1}.
+\end{align*}
+We have that $\lambda_1 > 0$ if and only if $p$ is irreducible --- i.e., when the graph $\mathcal{G}_P$ is connected.
+
+When we consider an arbitrary Hilbert space $ \mathscr{H} $, we have that the Laplacian is given by the tensor product of the Laplacian for $\C$-valued functions with the identity on $ \mathscr{H} $, so that a number $\lambda\in \R$ that is an eigenvalue of some multiplicity $N$ in the scalar case is an eigenvalue of multiplicity $N\dim\left( \mathscr{H} \right)$.
+\begin{proposition}
+  Suppose $X$ is a finite set, $p$ a reversible irreducible random walk on $X$, $m$ a stationary measure for $p$, and $ \mathscr{H} $ a Hilbert space. Let $\lambda_1$ be the smallest (strictly) positive eigenvalue of the Laplacian $\Delta$ acting on $\Omega^{0}_{\C}$. Then, we have
+  \begin{align*}
+    \lambda_1 &= \inf\set{ \frac{1}{2\norm{f}^2}\sum_{\left( x,y \right)\in X^2} \norm{f(y)-f(x)}m(x)p(x,y) : f\in \Omega^0_{\mathscr{H}}(X)_0,f\neq 0 },
+  \end{align*}
+  and
+  \begin{align*}
+    \sum_{\left( x,y \right)\in X^2}\norm{f(y)-f(x)}^2 m(x)m(y) &\leq \frac{1}{\lambda_1}\sum_{z\in X}m(z)\sum_{\left( x,y \right)\in X^2}\norm{f(y)-f(x)}^2m(x)p(x,y)
+  \end{align*}
+  for all $f\in \Omega^0_{\mathscr{H}}$.
+\end{proposition}
+\begin{proof}
+  Since $p$ is irreducible, we see that the space $\Omega^0_{\mathscr{H}}(X)_0 = E_0^{\perp}$, where $E_0$ is the eigenspace for the eigenvalue $\lambda_0 = 0$. From the standard results of finite-dimensional linear algebra, this gives the desired expression for $\lambda_1$.
+
+  To obtain the inequality, we assume without loss of generality that $f\in \Omega^0_{\mathscr{H}}\left( X \right)_0$. We have shown that
+  \begin{align*}
+    2\lambda_1\norm{f}^2 &\leq \sum_{\left( x,y \right)\in X^2} \norm{f(y)-f(x)}^2 m(x)p\left( x,y \right),
+  \end{align*}
+  while since $\sum_{x\in X}f(x)m(x) = 0$, we have
+  \begin{align*}
+    \sum_{\left( x,y \right)\in X^2} \norm{f(y)-f(x)}^2m(x)m(y) &= 2\left( \sum_{x\in X}\norm{f(x)}^2m(x) \right)\left( \sum_{y\in X}m(y) \right) - 2\re \iprod{\sum_{y\in X}f(y)m(y)}{\sum_{x\in X}f(x)m(x)}\\
+                                                                &= 2\norm{f}^2 \sum_{x\in X}m(x).
+  \end{align*}
+  We thus obtain the desired inequality.
+\end{proof}
+\subsection{Equivariant Random Walks}%
+Suppose $X$ is a set, and $G$ is a unimodular locally compact group acting on $X$. Suppose $p$ is a reversible random walk on $X$ with stationary measure $m$. We will assume that
+\begin{enumerate}[(i)]
+  \item the action is continuous --- that is, the stabilizer subgroups $\Stab_G(x)$ are open for all $x\in X$;
+  \item the action is proper --- that is, the subset $\set{g\in G : g.F\cap F'\neq \emptyset}$ is compact for all pairs $\left( F,F' \right)$ of finite subsets of $X$, and in particular, the stabilizer subgroups are compact;
+  \item the action is cofinite --- that is, the orbit space $G\backslash X$ is finite;
+  \item $p\left( g.x,g.y \right) = p\left( x,y \right)$ and $m\left( g.x \right) = m(x)$ for all $g\in G$ and all $x,y\in X$.
+\end{enumerate}
+We will fix a Haar measure $dg$ on $G$ that is both left and right-invariant (by unimodularity). We will let $\left\vert G_x \right\vert$ be the Haar measure of the compact open subgroups $G_x \coloneq \stab_G\left( x \right)$.
+
+A \textit{fundamental domain} of the action of $G$ on $X$ is a subset $T$ of $X$ such that $X = \bigsqcup_{x\in G}G.x$; such a subset $T$ is finite, and its cardinality is given by the cardinality of $G\backslash X$. 
+\begin{lemma}
+  Let $\Phi\colon X\times X\to \C$ be a $G$-invariant function for the diagonal action of $G$ on $X^2$. Assume the series $\sum_{v\in X}\Phi\left( x,v \right)$ and $\sum_{u\in X}\Phi\left( u,y \right)$ are absolutely convergent for all $x,y\in X$. Then, we have that
+  \begin{align*}
+    \sum_{\left( x,y \right)\in G\backslash X^2} \frac{1}{\left\vert G_x\cap G_y \right\vert} \Phi\left( x,y \right) &= \sum_{x\in T} \frac{1}{\left\vert G_x \right\vert}\sum_{y\in X}\Phi\left( x,y \right)\\
+                             &= \sum_{y\in T}\frac{1}{\left\vert G_y \right\vert}\sum_{x\in X}\Phi\left( x,y \right).
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  For each $x\in T$, choose a fundamental domain $U_x$ for the action of $G_x$ on $X$. Then, we have that $T\times U_x\subseteq X^2$ is a fundamental domain for the action of $G$ on $X^2$. 
+\end{proof}
+\section{Construction of Expander Graphs}%
+Suppose $\mathcal{G} = \left( V, E \right)$ is a locally finite simple graph --- that is, if $e = \left( x,y \right)\in E$, then so is $\hat{e} = \left( y,x \right)$. Given a subset $A\subseteq V$, the \textit{boundary} of $A$ is given by
+\begin{align*}
+  \partial A &= \set{y\in V\setminus A: \text{ there exists $x\in A$ such that $x\sim y$}}.
+\end{align*}
+The isoperimetric constant is the number
+\begin{align*}
+  h\left( \mathcal{G} \right) &= \min\set{ \frac{\left\vert \partial A \right\vert}{ \min\left( \left\vert A \right\vert, \left\vert V\setminus A \right\vert \right) } : A\subsetneq V, 0 < \left\vert A \right\vert < \infty }.
+\end{align*}
+\begin{definition}
+  Suppose $k\in \N$ is a fixed integer, and $\ve > 0$ is constant. A family $\mathcal{G}_n = \left( V_n, E_n \right)$ of finite connected graphs is called $\left( k,\ve \right)$-expanders if
+  \begin{enumerate}[(i)]
+    \item $\lim_{n\to\infty} \left\vert V_n \right\vert = \infty$;
+    \item $\deg\left( x \right) \leq k$ for all $n\in \N$ and all $x\in V_n$;
+    \item $h\left( \mathcal{G}_n \right)\geq \ve$ for all $n\in \N$.
+  \end{enumerate}
+  We call $\ve$ the expanding constant for the $\mathcal{G}_n$.
+\end{definition}
+\begin{remark}
+  If $\mathcal{G} = \left( V,E \right)$ is a finite connected $k$-regular graph, and $\Delta$ is the Laplace operator on $\ell^2\left( V \right)$ associated to the simple random walk on $\mathcal{G}$, then it can be shown that
+  \begin{align*}
+    \frac{\lambda_1}{2} \leq h\left( \mathcal{G} \right)\leq \sqrt{2k\lambda_1},
+  \end{align*}
+  where $\lambda_1$ is the second-smallest eigenvalue of the operator.
+\end{remark}
+Suppose now that $\Gamma$ is a finitely generated group with finite symmetric generating set $S$, and let $\Gamma$ act on a set $V$. The \textit{Schreier graph} $ \operatorname{Sch}\left( V,S \right) $ is the graph with vertices $V$ and taking $\left( x,y \right)\in E$ if and only if $y = s.x$ for some $s\in S$.
+
+Notice that if $H$ is a subgroup of $\Gamma$, then $\Gamma$ acts naturally on the space of left cosets $\Gamma/H$, and the corresponding Schreier graph is connected. Moreover, every connected Schreier graph is of this form by the orbit-stabilizer theorem.
+
+With notation as above, we may define the quasiregular representation $\pi_V\colon \Gamma\to \mathcal{U}\left( \ell^2\left( V \right) \right)$ by taking
+\begin{align*}
+  \pi_V\left( s \right)\xi\left( x \right) &= \xi\left( s^{-1}.x \right)
+\end{align*}
+for all $\xi\in \ell^2\left( V \right)$, $x\in V$, and $s\in \Gamma$.
+
+We will assume that $V$ is finite. Then, the constant functions are in $\ell^2\left( V \right)$, and we define
+\begin{align*}
+  \ell^2_0\left( V \right) &= \C1^{\perp},
+\end{align*}
+and the representation $\pi_V^0$ of $\Gamma$ restricted to $\ell^2_0\left( V \right)$ has no nonzero invariant vectors.
+
+We recall that the Kazhdan constant is defined by
+\begin{align*}
+  \kappa\left( \Gamma,S,\pi_V^0 \right) &= \inf\set{\max_{s\in X}\norm{\pi_V(s)\xi-\xi} : \xi\in\ell^2_0\left( V \right),\norm{\xi}=1}.
+\end{align*}
+\begin{lemma}
+  We have that
+  \begin{align*}
+    h\left( \operatorname{Sch}\left( V,S \right) \right) &\geq \frac{1}{4}\kappa\left( \Gamma,S,\pi^0_V \right)^2.
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  Let $A$ be a proper nonempty subset of $V$. We will show that there exists a unit vector $\xi\in \ell^2_0\left( V \right)$ such that
+  \begin{align*}
+    \frac{\left\vert \partial A \right\vert}{\min\left( \left\vert A \right\vert, \left\vert V\setminus A \right\vert \right)} &\geq \frac{1}{4}\max_{s\in S}\norm{\pi_V(s)\xi-\xi}^2.
+  \end{align*}
+  Define $B = V\setminus A$, $n = \left\vert V \right\vert$, $a = \left\vert A \right\vert$, $b = \left\vert B \right\vert$, and define $f\colon V\to \C$ by
+  \begin{align*}
+    f(x) &= \begin{cases}
+      b & x\in A\\
+      -a & x\in B.
+    \end{cases}
+  \end{align*}
+  Then, $f\in \ell^2_0\left( V \right)$ with $\norm{f}^2 = nab$. Fixing $s\in S$, we have
+  \begin{align*}
+    f\left( s^{-1}.x \right)-f\left( x \right) &= \begin{cases}
+      b + a & s^{-1}.x\in A,x\in B\\
+      -a-b & s^{-1}.x\in B,x\in A\\
+      0 & \text{else}.
+    \end{cases}
+  \end{align*}
+  In particular, we have that $\norm{\pi_V(s)f-f}^2 = n^2\left\vert E_s \right\vert$, where
+  \begin{align*}
+    E_s &= \left( B\cap s.A \right)\cup \left( A\cap s.B \right).
+  \end{align*}
+  Since $\left\vert E_s \right\vert \leq 2\left\vert \partial A \right\vert$, we have that if
+  \begin{align*}
+    \xi = \frac{1}{\sqrt{nab}} f,
+  \end{align*}
+  then $\norm{\xi}=1$ and
+  \begin{align*}
+    \left\vert \partial A \right\vert &\geq \frac{1}{2}\left\vert E_s \right\vert\\
+                                      &= \frac{1}{2n^2}\norm{\pi_V(s)f-f}^2\\
+                                      &= \frac{nab}{2n^2}\norm{\pi_V(s)\xi-\xi}^2\\
+                                      &= \frac{ab}{2n}\norm{\pi_V(s)\xi-\xi}^2.
+  \end{align*}
+  Since $\min\left( \left\vert A \right\vert,\left\vert V\setminus A \right\vert \right) \leq \frac{2ab}{n}$, we obtain that
+  \begin{align*}
+    \frac{\left\vert A \right\vert}{\min\left( \left\vert A \right\vert,\left\vert V\setminus A \right\vert \right)} &\geq \frac{1}{4}\max_{s\in S}\norm{\pi_V(s)\xi-\xi}^2.
+  \end{align*}
+\end{proof}
 \nocite{kazhdan_property_t}
 \printbibliography
 \end{document}
